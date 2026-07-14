@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.0.0...v1.1.0) (2026-07-14)
+
+
+### Features
+
+* add public per-doctor landing page with booking CTA and QR code ([#6](https://github.com/mks-zakaria/sehaty-landing/issues/6)) ([ece8dc2](https://github.com/mks-zakaria/sehaty-landing/commit/ece8dc2fddeb6df2e5eb0204bcd0bcda8f32f9d8))
+
 # 1.0.0 (2026-07-14)
 
 
