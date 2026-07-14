@@ -1,8 +1,13 @@
 import { APP_URL } from '@/lib/env';
 
 interface BookCtaProps {
-  /** Doctor slug; when set, deep-links to the booking flow for that doctor. */
+  /** Doctor slug; when set, deep-links to the doctor's page in the booking app. */
   slug?: string;
+  /**
+   * Optional referral/campaign tag propagated to the booking app as `?ref=`.
+   * Named `refCode` (not `ref`) because `ref` is a reserved React prop.
+   */
+  refCode?: string;
   label?: string;
   className?: string;
 }
@@ -10,15 +15,19 @@ interface BookCtaProps {
 /**
  * Primary call-to-action linking to the booking app.
  * The landing site is public/SEO; booking happens in the app (APP_URL).
+ * With a `slug`, it deep-links to `${APP_URL}/dr/{slug}` (the patient app's
+ * doctor page), optionally carrying a `?ref=` passthrough for attribution.
  */
 export function BookCta({
   slug,
+  refCode,
   label = 'Réserver un rendez-vous',
   className = '',
 }: BookCtaProps) {
-  const href = slug
-    ? `${APP_URL}/book?doctor=${encodeURIComponent(slug)}`
-    : `${APP_URL}/book`;
+  let href = slug ? `${APP_URL}/dr/${encodeURIComponent(slug)}` : `${APP_URL}/book`;
+  if (refCode) {
+    href += `?ref=${encodeURIComponent(refCode)}`;
+  }
 
   return (
     <a

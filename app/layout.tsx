@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/env';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -8,9 +9,7 @@ export const metadata: Metadata = {
   },
   description:
     'Sehaty vous aide à trouver un médecin de confiance près de chez vous et à réserver votre rendez-vous en ligne, simplement.',
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.sehaty.ma',
-  ),
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({
