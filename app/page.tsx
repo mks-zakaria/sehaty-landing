@@ -52,10 +52,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      <footer className="border-t border-slate-100 py-8 text-center text-sm text-slate-400">
-        © {new Date().getFullYear()} Sehaty
-      </footer>
     </main>
   );
 }
