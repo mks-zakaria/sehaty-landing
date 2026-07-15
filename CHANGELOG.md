@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.1.0...v1.2.0) (2026-07-15)
+
+
+### Features
+
+* add legal pages (terms, privacy/09-08, review policy, right-of-reply) ([#8](https://github.com/mks-zakaria/sehaty-landing/issues/8)) ([7d07b98](https://github.com/mks-zakaria/sehaty-landing/commit/7d07b9851330389469088a8ae4b5faa99355fce2))
+
 # [1.1.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.0.0...v1.1.0) (2026-07-14)
 
 
