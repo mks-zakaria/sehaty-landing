@@ -7,10 +7,64 @@
   --foreground: #1b3d5e;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1624;
+    --foreground: #e2e8f0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* --- Aurora hero background (CSS only, calm medical blues + mint) --- */
+.aurora {
+  background:
+    radial-gradient(42rem 26rem at 12% -4%, rgba(90, 173, 232, 0.28), transparent 62%),
+    radial-gradient(38rem 24rem at 88% 6%, rgba(52, 179, 160, 0.18), transparent 60%),
+    radial-gradient(52rem 32rem at 50% 112%, rgba(43, 115, 179, 0.14), transparent 62%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .aurora {
+    background:
+      radial-gradient(42rem 26rem at 12% -4%, rgba(90, 173, 232, 0.14), transparent 62%),
+      radial-gradient(38rem 24rem at 88% 6%, rgba(52, 179, 160, 0.1), transparent 60%),
+      radial-gradient(52rem 32rem at 50% 112%, rgba(43, 115, 179, 0.12), transparent 62%);
+  }
+}
+
+/* Staggered entrance delays for .animate-rise siblings */
+.rise-1 { animation-delay: 80ms; }
+.rise-2 { animation-delay: 160ms; }
+.rise-3 { animation-delay: 240ms; }
+.rise-4 { animation-delay: 320ms; }
+
+/* Sticky bottom CTA: respect device safe areas (notch / home indicator) */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Readable typographic defaults for the long-form legal pages. */
