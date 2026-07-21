@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.2.0...v1.3.0) (2026-07-21)
+
+
+### Features
+
+* **landing:** 2026 redesign (aurora hero, glass nav, dark mode, SEO) ([f424ab2](https://github.com/mks-zakaria/sehaty-landing/commit/f424ab2366c3aa8a6566bef03a3470451eb0afeb))
+
 # [1.2.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.1.0...v1.2.0) (2026-07-15)
 
 
