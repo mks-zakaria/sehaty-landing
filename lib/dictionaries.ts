@@ -1,0 +1,348 @@
+import type { Locale } from './i18n';
+
+/**
+ * Landing-site copy in French, Arabic (MSA) and Moroccan Darija. The dynamic
+ * doctor data (name, specialties, bio) comes from the API unchanged — only the
+ * surrounding chrome is translated here.
+ */
+export interface Dictionary {
+  nav: { features: string; howItWorks: string; openApp: string; home: string };
+  hero: {
+    badge: string;
+    titleLead: string;
+    titleHighlight: string;
+    subtitle: string;
+    ctaBook: string;
+    ctaHow: string;
+    trustVerified: string;
+    trust247: string;
+    trustEverywhere: string;
+  };
+  features: {
+    heading: string;
+    subheading: string;
+    items: { title: string; body: string }[];
+  };
+  steps: {
+    heading: string;
+    subheading: string;
+    items: { title: string; body: string }[];
+  };
+  closing: { heading: string; subtitle: string; cta: string };
+  footer: { copyright: string; legalNav: string };
+  legalLinks: {
+    terms: string;
+    privacy: string;
+    reviewPolicy: string;
+    rightOfReply: string;
+  };
+  doctor: {
+    officialPage: string;
+    fee: string;
+    languages: string;
+    book: string;
+    presentation: string;
+    location: string;
+    viewOnMap: string;
+    sharePage: string;
+    qrHint: string;
+    qrAlt: string;
+    poweredBy: string;
+    verified: string;
+    reviews: (n: number) => string;
+    notFound: string;
+  };
+  legal: {
+    backHome: string;
+    lastUpdatedLabel: string;
+    draftTitle: string;
+    draftBody: string;
+    contactQuestion: string;
+  };
+  switcher: { label: string };
+}
+
+const fr: Dictionary = {
+  nav: {
+    features: 'Fonctionnalités',
+    howItWorks: 'Comment ça marche',
+    openApp: 'Ouvrir l’app',
+    home: 'Accueil',
+  },
+  hero: {
+    badge: 'Votre santé, simplement',
+    titleLead: 'Trouvez et réservez',
+    titleHighlight: 'votre médecin',
+    subtitle:
+      'Recherchez un médecin de confiance près de chez vous, consultez ses disponibilités et réservez votre rendez-vous en ligne en quelques secondes.',
+    ctaBook: 'Prendre rendez-vous',
+    ctaHow: 'Comment ça marche',
+    trustVerified: 'Médecins vérifiés',
+    trust247: 'Réservation 24h/24',
+    trustEverywhere: 'Partout au Maroc',
+  },
+  features: {
+    heading: 'Tout pour prendre soin de vous',
+    subheading:
+      'De la recherche du bon spécialiste jusqu’au rappel de votre rendez-vous, Sehaty s’occupe de tout.',
+    items: [
+      {
+        title: 'Trouvez le bon médecin',
+        body: 'Recherchez par spécialité et par ville, avec les avis de vrais patients pour choisir en confiance.',
+      },
+      {
+        title: 'Au plus près de chez vous',
+        body: 'Localisez les médecins autour de vous sur la carte et rejoignez le cabinet en un clic.',
+      },
+      {
+        title: 'Réservez en ligne',
+        body: 'Choisissez un créneau qui vous convient, sans appel téléphonique ni file d’attente.',
+      },
+      {
+        title: 'Soyez rappelé',
+        body: 'Recevez des rappels automatiques pour ne jamais manquer un rendez-vous.',
+      },
+    ],
+  },
+  steps: {
+    heading: 'Comment ça marche',
+    subheading: 'Trois étapes suffisent pour obtenir votre rendez-vous.',
+    items: [
+      { title: 'Cherchez', body: 'Indiquez une spécialité ou un nom de médecin, et votre ville.' },
+      { title: 'Choisissez', body: 'Comparez les profils, les avis et les disponibilités en temps réel.' },
+      { title: 'Réservez', body: 'Confirmez votre créneau en quelques secondes — c’est tout.' },
+    ],
+  },
+  closing: {
+    heading: 'Prêt à prendre rendez-vous ?',
+    subtitle: 'Rejoignez les patients qui réservent leurs consultations en ligne avec Sehaty.',
+    cta: 'Prendre rendez-vous',
+  },
+  footer: {
+    copyright: 'Sehaty — votre santé, simplement.',
+    legalNav: 'Liens légaux',
+  },
+  legalLinks: {
+    terms: 'Conditions d’utilisation',
+    privacy: 'Politique de confidentialité',
+    reviewPolicy: 'Politique des avis',
+    rightOfReply: 'Droit de réponse',
+  },
+  doctor: {
+    officialPage: 'Page officielle',
+    fee: 'Tarif de consultation',
+    languages: 'Langues parlées',
+    book: 'Prendre rendez-vous',
+    presentation: 'Présentation',
+    location: 'Localisation',
+    viewOnMap: 'Voir sur la carte',
+    sharePage: 'Partagez cette page',
+    qrHint: 'Scannez ou affichez ce QR code pour ouvrir votre page Sehaty.',
+    qrAlt: 'QR code vers cette page',
+    poweredBy: 'Propulsé par',
+    verified: 'Vérifié',
+    reviews: (n) => `(${n} avis)`,
+    notFound: 'Médecin introuvable',
+  },
+  legal: {
+    backHome: '← Retour à l’accueil',
+    lastUpdatedLabel: 'Dernière mise à jour',
+    draftTitle: 'Brouillon — en attente de revue juridique',
+    draftBody:
+      'Ce document est un modèle rédigé en langage clair. Il est fourni à titre indicatif, n’a pas encore été validé par un conseil juridique et ne constitue pas un avis juridique. Le texte définitif, revu par un juriste, prévaudra une fois publié.',
+    contactQuestion: 'Une question sur ce document ? Écrivez-nous à',
+  },
+  switcher: { label: 'Langue' },
+};
+
+const ar: Dictionary = {
+  nav: {
+    features: 'المميزات',
+    howItWorks: 'كيف يعمل',
+    openApp: 'افتح التطبيق',
+    home: 'الرئيسية',
+  },
+  hero: {
+    badge: 'صحتك، ببساطة',
+    titleLead: 'ابحث واحجز موعدك',
+    titleHighlight: 'مع طبيبك',
+    subtitle:
+      'ابحث عن طبيب موثوق قريب منك، اطّلع على أوقات توفّره، واحجز موعدك عبر الإنترنت في ثوانٍ معدودة.',
+    ctaBook: 'حجز موعد',
+    ctaHow: 'كيف يعمل',
+    trustVerified: 'أطباء موثّقون',
+    trust247: 'حجز على مدار الساعة',
+    trustEverywhere: 'في كل أنحاء المغرب',
+  },
+  features: {
+    heading: 'كل ما تحتاجه للعناية بصحتك',
+    subheading:
+      'من البحث عن الأخصائي المناسب إلى التذكير بموعدك، صحتي تتكفّل بكل شيء.',
+    items: [
+      {
+        title: 'اعثر على الطبيب المناسب',
+        body: 'ابحث حسب التخصص والمدينة، مع آراء مرضى حقيقيين لتختار بثقة.',
+      },
+      {
+        title: 'الأقرب إليك',
+        body: 'حدّد مواقع الأطباء من حولك على الخريطة وتوجّه إلى العيادة بنقرة واحدة.',
+      },
+      {
+        title: 'احجز عبر الإنترنت',
+        body: 'اختر الوقت الذي يناسبك، دون مكالمات هاتفية ولا انتظار في الطابور.',
+      },
+      {
+        title: 'تذكير تلقائي',
+        body: 'توصّل بتذكيرات تلقائية حتى لا تفوّت أي موعد.',
+      },
+    ],
+  },
+  steps: {
+    heading: 'كيف يعمل',
+    subheading: 'ثلاث خطوات تكفي للحصول على موعدك.',
+    items: [
+      { title: 'ابحث', body: 'أدخل تخصصًا أو اسم طبيب، ومدينتك.' },
+      { title: 'اختر', body: 'قارن بين الملفات والآراء والأوقات المتاحة مباشرةً.' },
+      { title: 'احجز', body: 'أكّد موعدك في ثوانٍ معدودة — وهذا كل شيء.' },
+    ],
+  },
+  closing: {
+    heading: 'مستعدّ لحجز موعدك؟',
+    subtitle: 'انضمّ إلى المرضى الذين يحجزون استشاراتهم عبر الإنترنت مع صحتي.',
+    cta: 'حجز موعد',
+  },
+  footer: {
+    copyright: 'صحتي — صحتك، ببساطة.',
+    legalNav: 'روابط قانونية',
+  },
+  legalLinks: {
+    terms: 'شروط الاستخدام',
+    privacy: 'سياسة الخصوصية',
+    reviewPolicy: 'سياسة الآراء',
+    rightOfReply: 'حق الرد',
+  },
+  doctor: {
+    officialPage: 'الصفحة الرسمية',
+    fee: 'ثمن الاستشارة',
+    languages: 'اللغات المتحدَّث بها',
+    book: 'حجز موعد',
+    presentation: 'نبذة',
+    location: 'الموقع',
+    viewOnMap: 'عرض على الخريطة',
+    sharePage: 'شارك هذه الصفحة',
+    qrHint: 'امسح أو اعرض رمز QR هذا لفتح صفحتك على صحتي.',
+    qrAlt: 'رمز QR لهذه الصفحة',
+    poweredBy: 'مشغّل بواسطة',
+    verified: 'موثَّق',
+    reviews: (n) => `(${n} رأي)`,
+    notFound: 'الطبيب غير موجود',
+  },
+  legal: {
+    backHome: '← العودة إلى الصفحة الرئيسية',
+    lastUpdatedLabel: 'آخر تحديث',
+    draftTitle: 'مسودة — في انتظار المراجعة القانونية',
+    draftBody:
+      'هذه الوثيقة نموذج محرَّر بلغة واضحة. تُقدَّم على سبيل الاستئناس، ولم تتم المصادقة عليها بعد من طرف مستشار قانوني، ولا تشكّل رأيًا قانونيًا. النص النهائي، بعد مراجعته من طرف قانوني، هو الذي يُعتمد بمجرد نشره.',
+    contactQuestion: 'عندك سؤال حول هذه الوثيقة؟ راسلنا على',
+  },
+  switcher: { label: 'اللغة' },
+};
+
+const ary: Dictionary = {
+  nav: {
+    features: 'الخدمات',
+    howItWorks: 'كيفاش خدّام',
+    openApp: 'حلّ التطبيق',
+    home: 'الرئيسية',
+  },
+  hero: {
+    badge: 'صحتك، بلا تعقيد',
+    titleLead: 'قلّب واحجز',
+    titleHighlight: 'الطبيب ديالك',
+    subtitle:
+      'قلّب على طبيب مضمون قريب منك، شوف فوقاش خدّام، واحجز الموعد ديالك أونلاين فشي ثواني.',
+    ctaBook: 'احجز موعد',
+    ctaHow: 'كيفاش خدّام',
+    trustVerified: 'أطباء مضمونين',
+    trust247: 'الحجز 24 ساعة',
+    trustEverywhere: 'فكل المغرب',
+  },
+  features: {
+    heading: 'كولشي باش تعتاني بصحتك',
+    subheading:
+      'من قلّبان على الأخصائي المزيان حتى للتذكير بالموعد، صحتي كتقاد ليك كولشي.',
+    items: [
+      {
+        title: 'لقا الطبيب اللي باغي',
+        body: 'قلّب حسب التخصص والمدينة، مع آراء ديال مرضى بصح باش تختار بثقة.',
+      },
+      {
+        title: 'اللي قريب ليك',
+        body: 'شوف الأطباء اللي حداك على الخريطة وسير للكابيني بنقرة وحدة.',
+      },
+      {
+        title: 'احجز أونلاين',
+        body: 'ختار الوقت اللي كيناسبك، بلا تليفون وبلا ما تسنّى فالطابور.',
+      },
+      {
+        title: 'كيتذكّروك',
+        body: 'كتوصلك تذكيرات أوتوماتيك باش عمرك ما تفوّت موعد.',
+      },
+    ],
+  },
+  steps: {
+    heading: 'كيفاش خدّام',
+    subheading: 'ثلاث خطوات وصافي، عندك الموعد ديالك.',
+    items: [
+      { title: 'قلّب', body: 'دخّل تخصص ولا سميّة ديال طبيب، والمدينة ديالك.' },
+      { title: 'ختار', body: 'قارن بين البروفيلات والآراء والأوقات المتاحة دغيا.' },
+      { title: 'احجز', body: 'أكّد الموعد ديالك فشي ثواني — وصافي.' },
+    ],
+  },
+  closing: {
+    heading: 'واجد باش تحجز؟',
+    subtitle: 'انضم للمرضى اللي كيحجزو الاستشارات ديالهم أونلاين مع صحتي.',
+    cta: 'احجز موعد',
+  },
+  footer: {
+    copyright: 'صحتي — صحتك، بلا تعقيد.',
+    legalNav: 'روابط قانونية',
+  },
+  legalLinks: {
+    terms: 'شروط الاستعمال',
+    privacy: 'سياسة الخصوصية',
+    reviewPolicy: 'سياسة الآراء',
+    rightOfReply: 'حق الرد',
+  },
+  doctor: {
+    officialPage: 'الصفحة الرسمية',
+    fee: 'ثمن الكشف',
+    languages: 'اللغات اللي كيهضر بيهم',
+    book: 'احجز موعد',
+    presentation: 'تعريف',
+    location: 'الموقع',
+    viewOnMap: 'شوف فالخريطة',
+    sharePage: 'شارك هاد الصفحة',
+    qrHint: 'سكانّي ولا وري هاد الكود QR باش تحلّ الصفحة ديالك ف صحتي.',
+    qrAlt: 'كود QR لهاد الصفحة',
+    poweredBy: 'مقدّم من طرف',
+    verified: 'مضمون',
+    reviews: (n) => `(${n} رأي)`,
+    notFound: 'الطبيب ماكاينش',
+  },
+  legal: {
+    backHome: '← رجوع للرئيسية',
+    lastUpdatedLabel: 'آخر تحديث',
+    draftTitle: 'مسودة — كنتسناو المراجعة القانونية',
+    draftBody:
+      'هاد الوثيقة نموذج مكتوب بلغة واضحة. كتجيك على سبيل الإرشاد، ومازال ما تصادق عليها حتى مستشار قانوني، وماشي رأي قانوني. النص النهائي، من بعد ما يشوفو شي قانوني، هو اللي غادي يتعتمد ملي يتنشر.',
+    contactQuestion: 'عندك شي سؤال على هاد الوثيقة؟ كتب لنا على',
+  },
+  switcher: { label: 'اللغة' },
+};
+
+const dictionaries: Record<Locale, Dictionary> = { fr, ar, ary };
+
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}

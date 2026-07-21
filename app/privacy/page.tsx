@@ -1,22 +1,23 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
+import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
+import type { Locale } from '@/lib/i18n';
+import { getLocale } from '@/lib/locale.server';
 
-const LAST_UPDATED = '15 juillet 2026';
+interface LegalContent {
+  title: string;
+  intro: string;
+  lastUpdated: string;
+  body: ReactNode;
+}
 
-export const metadata: Metadata = {
+const fr: LegalContent = {
   title: 'Politique de confidentialité',
-  description:
-    'La politique de confidentialité de Sehaty, conforme à l’esprit de la loi 09-08 relative à la protection des données personnelles et aux principes de la CNDP : données collectées, finalités, base légale, durée de conservation, sécurité et droits des personnes.',
-  alternates: { canonical: '/privacy' },
-};
-
-export default function PrivacyPage() {
-  return (
-    <LegalShell
-      title="Politique de confidentialité"
-      intro="Comment Sehaty collecte, utilise et protège vos données personnelles."
-      lastUpdated={LAST_UPDATED}
-    >
+  intro:
+    'Comment Sehaty collecte, utilise et protège vos données personnelles.',
+  lastUpdated: '15 juillet 2026',
+  body: (
+    <>
       <p>
         Sehaty accorde une grande importance à la protection de votre vie
         privée. Cette politique décrit les données que nous traitons et vos
@@ -176,6 +177,186 @@ export default function PrivacyPage() {
         Pour toute question relative à vos données personnelles, contactez-nous
         à <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
       </p>
+    </>
+  ),
+};
+
+const ar: LegalContent = {
+  title: 'سياسة الخصوصية',
+  intro: 'كيف تجمع صحتي بياناتك الشخصية وتستعملها وتحميها.',
+  lastUpdated: '15 يوليوز 2026',
+  body: (
+    <>
+      <p>
+        تولي صحتي أهمية كبيرة لحماية خصوصيتك. تصف هذه السياسة البيانات التي
+        نعالجها وحقوقك. وهي تندرج في روح{' '}
+        <strong>القانون رقم 09-08</strong> المتعلّق بحماية الأشخاص الذاتيين تجاه
+        معالجة المعطيات ذات الطابع الشخصي، ومبادئ{' '}
+        <strong>
+          اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP)
+        </strong>
+        .
+      </p>
+
+      <h2>1. المسؤول عن المعالجة</h2>
+      <p>
+        المسؤول عن معالجة البيانات هو صحتي. لأي سؤال يتعلّق ببياناتك، راسلنا على{' '}
+        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+      </p>
+
+      <h2>2. البيانات التي نجمعها</h2>
+      <p>حسب استعمالك للمنصة، يمكن أن نعالج&nbsp;:</p>
+      <ul>
+        <li>
+          <strong>بيانات الهوية</strong>&nbsp;: الاسم الشخصي والعائلي،
+          وبالنسبة للأطباء معلومات الملف المهني (التخصص، المدينة، اللغات،
+          التعريف).
+        </li>
+        <li>
+          <strong>بيانات الاتصال</strong>&nbsp;: رقم الهاتف (المستعمل للاتصال
+          والمصادقة)، وعند الاقتضاء البريد الإلكتروني.
+        </li>
+        <li>
+          <strong>بيانات المواعيد</strong>&nbsp;: الطبيب المختار، التاريخ
+          والوقت، وحالة الموعد.
+        </li>
+        <li>
+          <strong>البيانات الصحية (بيانات حساسة)</strong>&nbsp;: العناصر
+          السريرية المرتبطة بموعد أو بوصفة طبية يُدخلها الطبيب في إطار العلاج.
+        </li>
+        <li>
+          <strong>الآراء</strong>&nbsp;: النقطة والتعليق اللذان تنشرهما بعد
+          موعد.
+        </li>
+        <li>
+          <strong>البيانات التقنية</strong>&nbsp;: معلومات ضرورية بشكل صارم
+          لاشتغال الخدمة وأمنها (مثل سجلّات الاتصال).
+        </li>
+      </ul>
+
+      <h2>3. غايات المعالجة</h2>
+      <p>نستعمل بياناتك من أجل&nbsp;:</p>
+      <ul>
+        <li>إنشاء وتدبير حسابك، ومصادقتك عبر رمز (OTP) يُرسَل بالهاتف&nbsp;؛</li>
+        <li>إتاحة البحث عن الأطباء وحجز المواعيد&nbsp;؛</li>
+        <li>تمكين الطبيب من ضمان التتبّع، وعند الاقتضاء، تحرير الوصفات&nbsp;؛</li>
+        <li>نشر الآراء والإشراف عليها&nbsp;؛</li>
+        <li>إرسال إشعارات مفيدة إليك (تذكيرات، تأكيدات)&nbsp;؛</li>
+        <li>ضمان الأمن، والوقاية من الاحتيال، واحترام التزاماتنا القانونية.</li>
+      </ul>
+
+      <h2>4. الأساس القانوني والموافقة</h2>
+      <p>
+        تستند المعالجة حسب الحالات إلى&nbsp;: <strong>موافقتك</strong> (خاصة
+        بالنسبة للبيانات الصحية، وهي بيانات حساسة)، و<strong>تنفيذ الخدمة</strong>{' '}
+        التي تطلبها (حجز موعد)، واحترام <strong>التزاماتنا القانونية</strong>.
+        وعندما يقتضي القانون ذلك، تخضع معالجة البيانات الحساسة للإجراءات المطلوبة
+        لدى اللجنة الوطنية (CNDP). ويمكنك سحب موافقتك في أي وقت، دون أن يؤثّر ذلك
+        على مشروعية المعالجات التي تمت من قبل.
+      </p>
+
+      <h2>5. الطابع الحساس للبيانات الصحية</h2>
+      <p>
+        تستفيد البيانات الصحية من حماية معزّزة. ويقتصر الولوج إليها على الأشخاص
+        الذين يحتاجونها في إطار العلاج (أساسًا الطبيب المعني، وتحت مسؤوليته،
+        مساعِده/مساعِدته). صحتي لا تبيع أبدًا بياناتك ولا تستعملها لأغراض
+        إشهارية.
+      </p>
+
+      <h2>6. تقاسم البيانات</h2>
+      <p>
+        لا تُتقاسم بياناتك إلا مع&nbsp;: الطبيب المعني بموعدك، والمزوّدين
+        التقنيين الذين يساعدوننا في تشغيل الخدمة (الاستضافة، إرسال الرسائل
+        القصيرة) في الحدود الصارمة لمهمتهم، والسلطات عندما يفرض القانون ذلك.
+        ونفرض على مزوّدينا ضمانات السرية والأمن.
+      </p>
+
+      <h2>7. مدة الاحتفاظ</h2>
+      <p>
+        نحتفظ ببياناتك ما دام حسابك نشطًا وما دام ذلك ضروريًا للغايات الموصوفة،
+        ثم خلال مدد الاحتفاظ التي يقتضيها القانون (خاصة بالنسبة للبيانات المرتبطة
+        بالتزامات قانونية). وبعد ذلك، تُحذف البيانات أو تُجعل مجهولة الهوية.
+      </p>
+
+      <h2>8. الأمن</h2>
+      <p>
+        نضع تدابير تقنية وتنظيمية مناسبة لحماية بياناتك&nbsp;: مراقبة الولوج،
+        وتشفير التبادلات، والمصادقة برمز لمرة واحدة، والتسجيل. وبما أنه لا يوجد
+        نظام معصوم من الخطأ، ندعوك إلى حماية معرّفاتك.
+      </p>
+
+      <h2>9. حقوقك</h2>
+      <p>
+        وفقًا للقانون 09-08، تتوفر لديك الحقوق التالية على بياناتك&nbsp;:
+      </p>
+      <ul>
+        <li>
+          <strong>حق الولوج</strong>&nbsp;: معرفة البيانات التي تخصّك والمعالَجة.
+        </li>
+        <li>
+          <strong>حق التصحيح</strong>&nbsp;: تصحيح بيانات غير دقيقة أو ناقصة.
+        </li>
+        <li>
+          <strong>حق الحذف (المحو)</strong>&nbsp;: طلب حذف بياناتك، مع مراعاة
+          التزاماتنا القانونية بالاحتفاظ.
+        </li>
+        <li>
+          <strong>حق الاعتراض</strong>&nbsp;: الاعتراض، لسبب مشروع، على معالجة
+          بياناتك.
+        </li>
+      </ul>
+
+      <h2>10. كيف تمارس حقوقك</h2>
+      <p>
+        لممارسة هذه الحقوق، راسلنا على{' '}
+        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a> مع توضيح طلبك.
+        وقد نطلب منك ما يثبت هويتك من أجل حماية حسابك، ونجيب في الآجال التي ينصّ
+        عليها القانون. ويمكنك أيضًا اللجوء إلى <strong>اللجنة الوطنية (CNDP)</strong>{' '}
+        إذا رأيت أن حقوقك غير محترمة.
+      </p>
+
+      <h2>11. التعديلات</h2>
+      <p>
+        يمكن أن تتطوّر هذه السياسة. وفي حالة تغيير مهم، سنُخبرك بذلك بوسيلة
+        مناسبة.
+      </p>
+
+      <h2>12. الاتصال</h2>
+      <p>
+        لأي سؤال يتعلّق ببياناتك الشخصية، راسلنا على{' '}
+        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+      </p>
+    </>
+  ),
+};
+
+const ary: LegalContent = {
+  title: 'سياسة الخصوصية',
+  intro: 'كيفاش صحتي كتجمع البيانات الشخصية ديالك وكتستعملها وكتحميها.',
+  lastUpdated: '15 يوليوز 2026',
+  body: ar.body,
+};
+
+const CONTENT: Record<Locale, LegalContent> = { fr, ar, ary };
+
+export async function generateMetadata(
+  _props: unknown,
+  _parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const c = CONTENT[await getLocale()];
+  return {
+    title: c.title,
+    description:
+      'La politique de confidentialité de Sehaty, conforme à l’esprit de la loi 09-08 relative à la protection des données personnelles et aux principes de la CNDP : données collectées, finalités, base légale, durée de conservation, sécurité et droits des personnes.',
+    alternates: { canonical: '/privacy' },
+  };
+}
+
+export default async function PrivacyPage() {
+  const c = CONTENT[await getLocale()];
+  return (
+    <LegalShell title={c.title} intro={c.intro} lastUpdated={c.lastUpdated}>
+      {c.body}
     </LegalShell>
   );
 }

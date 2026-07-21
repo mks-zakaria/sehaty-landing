@@ -24,7 +24,7 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function VerifiedBadge() {
+function VerifiedBadge({ label }: { label: string }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-brand-mint/30 bg-brand-mint/10 px-2.5 py-0.5 text-xs font-semibold text-brand-mint-deep dark:border-brand-mint/25 dark:bg-brand-mint/15 dark:text-brand-mint">
       <svg
@@ -39,7 +39,7 @@ function VerifiedBadge() {
           clipRule="evenodd"
         />
       </svg>
-      Vérifié
+      {label}
     </span>
   );
 }
@@ -47,9 +47,11 @@ function VerifiedBadge() {
 export function DoctorHeader({
   doctor,
   rating,
+  labels,
 }: {
   doctor: Doctor;
   rating?: RatingSummary | null;
+  labels: { verified: string; reviews: (n: number) => string };
 }) {
   const isVerified = doctor.verification_status?.toUpperCase() === 'VERIFIED';
   const location = [doctor.address, doctor.city].filter(Boolean).join(', ');
@@ -79,7 +81,7 @@ export function DoctorHeader({
           <h1 className="text-2xl font-bold tracking-tight text-brand-dark sm:text-3xl dark:text-white">
             {doctor.full_name}
           </h1>
-          {isVerified && <VerifiedBadge />}
+          {isVerified && <VerifiedBadge label={labels.verified} />}
         </div>
 
         {doctor.specialties.length > 0 && (
@@ -120,7 +122,7 @@ export function DoctorHeader({
               {rating.average.toFixed(1)}
             </span>
             <span className="text-slate-400 dark:text-slate-500">
-              ({rating.count} avis)
+              {labels.reviews(rating.count)}
             </span>
           </p>
         )}

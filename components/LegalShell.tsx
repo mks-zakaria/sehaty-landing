@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { getLocale } from '@/lib/locale.server';
+import { getDictionary } from '@/lib/dictionaries';
 
 interface LegalShellProps {
   /** Page title shown as the H1. */
@@ -13,15 +15,20 @@ interface LegalShellProps {
 /**
  * Shared visual shell for the public legal pages (Terms, Privacy, Review
  * Policy, Right-of-Reply). Renders a consistent header with the title, a
- * "Dernière mise à jour" line and a prominent draft/legal-review banner so
- * every legal page carries the same disclaimer in the same place.
+ * "last updated" line and a prominent draft/legal-review banner so every legal
+ * page carries the same disclaimer in the same place. Async server component:
+ * the chrome (back-link, labels, draft banner, contact line) is read from the
+ * dictionary for the active locale (French, Arabic or Darija). RTL is handled
+ * globally via `<html dir>`; alignment uses logical Tailwind classes.
  */
-export function LegalShell({
+export async function LegalShell({
   title,
   intro,
   lastUpdated,
   children,
 }: LegalShellProps) {
+  const t = getDictionary(await getLocale());
+
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
       <nav className="mb-8 text-sm">
@@ -29,7 +36,7 @@ export function LegalShell({
           href="/"
           className="font-medium text-brand hover:text-brand-dark"
         >
-          ← Retour à l’accueil
+          {t.legal.backHome}
         </Link>
       </nav>
 
@@ -39,7 +46,7 @@ export function LegalShell({
         </h1>
         <p className="mt-3 text-lg text-slate-600">{intro}</p>
         <p className="mt-4 text-sm text-slate-400">
-          Dernière mise à jour&nbsp;: {lastUpdated}
+          {t.legal.lastUpdatedLabel}&nbsp;: {lastUpdated}
         </p>
       </header>
 
@@ -48,20 +55,15 @@ export function LegalShell({
         role="note"
         className="mt-8 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
       >
-        <p className="font-semibold">Brouillon — en attente de revue juridique</p>
-        <p className="mt-1 leading-relaxed">
-          Ce document est un modèle rédigé en langage clair. Il est fourni à
-          titre indicatif, n’a pas encore été validé par un conseil juridique
-          et ne constitue pas un avis juridique. Le texte définitif, revu par un
-          juriste, prévaudra une fois publié.
-        </p>
+        <p className="font-semibold">{t.legal.draftTitle}</p>
+        <p className="mt-1 leading-relaxed">{t.legal.draftBody}</p>
       </div>
 
       <article className="legal-prose mt-10">{children}</article>
 
       <footer className="mt-12 border-t border-slate-100 pt-6 text-sm text-slate-400">
         <p>
-          Une question sur ce document&nbsp;? Écrivez-nous à{' '}
+          {t.legal.contactQuestion}{' '}
           <a
             href="mailto:contact@sehaty.ma"
             className="font-medium text-brand hover:text-brand-dark"

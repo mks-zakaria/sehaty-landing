@@ -7,6 +7,8 @@ import {
   specialtiesLabel,
 } from '@/lib/doctors';
 import { landingUrl } from '@/lib/env';
+import { getLocale } from '@/lib/locale.server';
+import { getDictionary } from '@/lib/dictionaries';
 import { DoctorHeader } from '@/components/DoctorHeader';
 import { DoctorQr } from '@/components/DoctorQr';
 import { BookCta } from '@/components/BookCta';
@@ -31,10 +33,13 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const doctor = await getDoctor(slug);
+  const [doctor, dict] = await Promise.all([
+    getDoctor(slug),
+    getLocale().then(getDictionary),
+  ]);
 
   if (!doctor) {
-    return { title: 'Médecin introuvable' };
+    return { title: dict.doctor.notFound };
   }
 
   const specialties = specialtiesLabel(doctor);
@@ -75,10 +80,12 @@ export default async function DoctorPage({
   const { slug } = await params;
   const { ref } = await searchParams;
 
-  const [doctor, rating] = await Promise.all([
+  const [doctor, rating, dict] = await Promise.all([
     getDoctor(slug),
     getDoctorRating(slug),
+    getLocale().then(getDictionary),
   ]);
+  const t = dict.doctor;
 
   if (!doctor) {
     notFound();
@@ -120,7 +127,7 @@ export default async function DoctorPage({
                 clipRule="evenodd"
               />
             </svg>
-            Page officielle
+            {t.officialPage}
           </span>
         </div>
       </header>
@@ -128,14 +135,18 @@ export default async function DoctorPage({
       {/* Extra bottom padding on mobile so the sticky CTA bar never hides content */}
       <main className="mx-auto max-w-3xl px-4 pb-32 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
         <div className="animate-rise rounded-3xl border border-slate-200/70 bg-white p-6 shadow-lift sm:p-8 dark:border-ink-700 dark:bg-ink-800">
-          <DoctorHeader doctor={doctor} rating={rating} />
+          <DoctorHeader
+            doctor={doctor}
+            rating={rating}
+            labels={{ verified: t.verified, reviews: t.reviews }}
+          />
 
           {/* Key facts */}
           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             {feeLabel && (
               <div className="rounded-2xl border border-brand/10 bg-brand/5 p-4 dark:border-brand-light/10 dark:bg-brand-light/5">
                 <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Tarif de consultation
+                  {t.fee}
                 </dt>
                 <dd className="mt-1 text-lg font-semibold text-brand-dark dark:text-white">
                   {feeLabel}
@@ -145,7 +156,7 @@ export default async function DoctorPage({
             {doctor.languages.length > 0 && (
               <div className="rounded-2xl border border-brand/10 bg-brand/5 p-4 dark:border-brand-light/10 dark:bg-brand-light/5">
                 <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Langues parlées
+                  {t.languages}
                 </dt>
                 <dd className="mt-1 text-lg font-semibold text-brand-dark dark:text-white">
                   {doctor.languages.join(', ')}
@@ -160,7 +171,7 @@ export default async function DoctorPage({
             <BookCta
               slug={doctor.slug}
               refCode={refTag}
-              label="Prendre rendez-vous"
+              label={t.book}
               className="w-full sm:w-auto"
             />
           </div>
@@ -168,7 +179,7 @@ export default async function DoctorPage({
           {doctor.bio?.trim() && (
             <section className="mt-10">
               <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
-                Présentation
+                {t.presentation}
               </h2>
               <p className="mt-2 whitespace-pre-line leading-relaxed text-slate-600 dark:text-slate-300">
                 {doctor.bio}
@@ -179,7 +190,7 @@ export default async function DoctorPage({
           {doctor.address && (
             <section className="mt-10">
               <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
-                Localisation
+                {t.location}
               </h2>
               <p className="mt-2 text-slate-600 dark:text-slate-300">
                 {[doctor.address, doctor.city].filter(Boolean).join(', ')}
@@ -203,7 +214,7 @@ export default async function DoctorPage({
                       clipRule="evenodd"
                     />
                   </svg>
-                  Voir sur la carte
+                  {t.viewOnMap}
                 </a>
               )}
             </section>
@@ -211,16 +222,19 @@ export default async function DoctorPage({
 
           {/* Shareable QR pointing at this same public page */}
           <section className="mt-10">
-            <DoctorQr url={canonicalUrl} />
+            <DoctorQr
+              url={canonicalUrl}
+              labels={{ title: t.sharePage, hint: t.qrHint, alt: t.qrAlt }}
+            />
           </section>
         </div>
 
         <p className="mt-6 text-center text-sm text-slate-400 dark:text-slate-500">
-          Propulsé par{' '}
+          {t.poweredBy}{' '}
           <span className="font-semibold text-brand dark:text-brand-light">
             Sehaty
           </span>{' '}
-          — votre santé, simplement.
+          — {dict.footer.copyright.replace(/^Sehaty\s*[—–-]\s*/, '')}
         </p>
       </main>
 
