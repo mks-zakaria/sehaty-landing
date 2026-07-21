@@ -1,22 +1,22 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
+import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
+import type { Locale } from '@/lib/i18n';
+import { getLocale } from '@/lib/locale.server';
 
-const LAST_UPDATED = '15 juillet 2026';
+interface LegalContent {
+  title: string;
+  intro: string;
+  lastUpdated: string;
+  body: ReactNode;
+}
 
-export const metadata: Metadata = {
+const fr: LegalContent = {
   title: 'Conditions d’utilisation',
-  description:
-    'Les conditions d’utilisation de Sehaty : qui peut utiliser la plateforme, la nature de la marketplace, l’absence de conseil médical, les paiements hors ligne, l’usage acceptable et le droit applicable.',
-  alternates: { canonical: '/terms' },
-};
-
-export default function TermsPage() {
-  return (
-    <LegalShell
-      title="Conditions d’utilisation"
-      intro="Les règles qui encadrent l’utilisation de la plateforme Sehaty."
-      lastUpdated={LAST_UPDATED}
-    >
+  intro: 'Les règles qui encadrent l’utilisation de la plateforme Sehaty.',
+  lastUpdated: '15 juillet 2026',
+  body: (
+    <>
       <p>
         Ces conditions d’utilisation (les «&nbsp;Conditions&nbsp;») régissent
         l’accès et l’utilisation de la plateforme Sehaty (le
@@ -146,6 +146,162 @@ export default function TermsPage() {
         Pour toute question relative à ces Conditions, contactez-nous à{' '}
         <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a>.
       </p>
+    </>
+  ),
+};
+
+const ar: LegalContent = {
+  title: 'شروط الاستخدام',
+  intro: 'القواعد التي تؤطّر استخدام منصة صحتي.',
+  lastUpdated: '15 يوليوز 2026',
+  body: (
+    <>
+      <p>
+        تحكم شروط الاستخدام هذه («&nbsp;الشروط&nbsp;») الولوج إلى منصة صحتي
+        («&nbsp;الخدمة&nbsp;») واستخدامها، المتاحة عبر هذا الموقع والتطبيق.
+        باستخدامك لصحتي، فإنك توافق على هذه الشروط. وإذا كنت لا توافق عليها،
+        فيُرجى عدم استخدام الخدمة.
+      </p>
+
+      <h2>1. من يمكنه استخدام صحتي</h2>
+      <p>تتوجّه الخدمة إلى ثلاثة أصناف من المستخدمين&nbsp;:</p>
+      <ul>
+        <li>
+          <strong>المرضى</strong>، الذين يبحثون عن طبيب، ويطّلعون على الملفات،
+          ويحجزون المواعيد.
+        </li>
+        <li>
+          <strong>الأطباء</strong>، الذين يعرضون ملفهم، ويدبّرون أوقات توفّرهم،
+          ويتوصّلون بطلبات المواعيد.
+        </li>
+        <li>
+          <strong>المساعِدون/المساعِدات</strong>، الذين يساعدون الطبيب في تدبير
+          أجندته ومواعيده، تحت مسؤولية هذا الطبيب.
+        </li>
+      </ul>
+      <p>
+        يجب أن تتوفر لديك الأهلية القانونية للتعاقد وأن تقدّم معلومات صحيحة عند
+        إنشاء حسابك. ويمكن أن تخضع حسابات الأطباء لعملية تحقّق.
+      </p>
+
+      <h2>2. ما هي صحتي (وما ليست عليه)</h2>
+      <p>
+        صحتي هي <strong>منصة وساطة</strong> تربط بين المرضى والأطباء. ويقتصر
+        دورنا على تسهيل الربط بينهما وحجز المواعيد.
+      </p>
+      <p>
+        <strong>
+          صحتي لا تقدّم أي استشارة أو تشخيص أو علاج طبي.
+        </strong>{' '}
+        المعلومات المتاحة على المنصة لا تعوّض استشارة مهني صحة. وفي حالة الطوارئ،
+        اتصل بمصالح الطوارئ المختصة.
+      </p>
+
+      <h2>3. المواعيد بين المريض والطبيب</h2>
+      <p>
+        يشكّل الموعد المحجوز عبر صحتي التزامًا{' '}
+        <strong>مباشرًا بين المريض والطبيب</strong>. صحتي ليست طرفًا في العلاقة
+        العلاجية. ويبقى الطبيب وحده مسؤولًا عن العمل الطبي، وعن توفّره، وعن جودة
+        العلاجات المقدَّمة. أما المريض فمسؤول عن صحة المعلومات التي يقدّمها وعن
+        حضوره في الموعد.
+      </p>
+
+      <h2>4. الاشتراكات والأداءات</h2>
+      <p>
+        الاشتراكات المحتملة للأطباء في صحتي تُحصَّل{' '}
+        <strong>خارج المنصة، نقدًا</strong>، في إطار اتفاق مستقل.{' '}
+        <strong>صحتي لا تعالج أي أداء عبر الإنترنت</strong> ولا تتدخّل في تسوية
+        أثمنة الاستشارات، التي تتم مباشرة بين المريض والطبيب وفق الطرق الخاصة
+        بالعيادة.
+      </p>
+
+      <h2>5. الاستخدام المقبول</h2>
+      <p>باستخدامك لصحتي، تلتزم بألّا&nbsp;:</p>
+      <ul>
+        <li>تنشر معلومات كاذبة أو مضلّلة أو منتحَلة&nbsp;؛</li>
+        <li>
+          تمسّ بحقوق الغير (التشهير، التحرّش، خطاب الكراهية)&nbsp;؛
+        </li>
+        <li>تجمع أو تسيء استعمال بيانات مستخدمين آخرين&nbsp;؛</li>
+        <li>
+          تعطّل أو تلتفّ على أمن الخدمة أو تعرّضه للخطر&nbsp;؛
+        </li>
+        <li>تستعمل الخدمة لأغراض غير مشروعة.</li>
+      </ul>
+
+      <h2>6. الآراء والمحتويات المنشورة</h2>
+      <p>
+        تخضع الآراء المنشورة على صحتي إلى{' '}
+        <a href="/review-policy">سياسة الآراء</a> وإلى حق الرد الموصوف في{' '}
+        <a href="/right-of-reply">صفحتنا المخصصة</a>. وأنت مسؤول عن المحتويات
+        التي تنشرها.
+      </p>
+
+      <h2>7. تعليق الحساب وإنهاؤه</h2>
+      <p>
+        يمكنك التوقف عن استخدام الخدمة في أي وقت. ويمكننا تعليق حساب أو إنهاؤه في
+        حالة عدم احترام هذه الشروط، أو نشاط احتيالي، أو لحماية المستخدمين
+        والمنصة. وقدر الإمكان، يُمنح إشعار مسبق معقول.
+      </p>
+
+      <h2>8. تحديد المسؤولية</h2>
+      <p>
+        تُقدَّم الخدمة «&nbsp;كما هي&nbsp;». وفي الحدود التي يسمح بها القانون، لا
+        تتحمّل صحتي مسؤولية&nbsp;: أفعال أو قرارات أو إغفالات الأطباء أو
+        المرضى&nbsp;؛ ولا جودة العلاجات أو نتائجها&nbsp;؛ ولا المواعيد الفائتة أو
+        الملغاة&nbsp;؛ ولا الأضرار غير المباشرة الناتجة عن استخدام الخدمة. ولا
+        يستثني أي شيء في هذه الشروط مسؤولية لا يمكن استثناؤها بمقتضى القانون
+        المطبَّق.
+      </p>
+
+      <h2>9. التعديلات</h2>
+      <p>
+        يمكننا تعديل هذه الشروط. وفي حالة تغيير مهم، سنُخبرك بذلك بوسيلة مناسبة.
+        ويُعدّ استمرارك في استخدام الخدمة قبولًا للشروط المحدَّثة.
+      </p>
+
+      <h2>10. القانون المطبَّق</h2>
+      <p>
+        تخضع هذه الشروط للقانون <strong>المغربي</strong>. وكل نزاع يعود إلى
+        المحاكم المختصة بالمملكة المغربية، مع مراعاة الأحكام القانونية الآمرة.
+      </p>
+
+      <h2>11. الاتصال</h2>
+      <p>
+        لأي سؤال يتعلّق بهذه الشروط، راسلنا على{' '}
+        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a>.
+      </p>
+    </>
+  ),
+};
+
+const ary: LegalContent = {
+  title: 'شروط الاستعمال',
+  intro: 'القواعد اللي كتأطّر استعمال منصة صحتي.',
+  lastUpdated: '15 يوليوز 2026',
+  body: ar.body,
+};
+
+const CONTENT: Record<Locale, LegalContent> = { fr, ar, ary };
+
+export async function generateMetadata(
+  _props: unknown,
+  _parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const c = CONTENT[await getLocale()];
+  return {
+    title: c.title,
+    description:
+      'Les conditions d’utilisation de Sehaty : qui peut utiliser la plateforme, la nature de la marketplace, l’absence de conseil médical, les paiements hors ligne, l’usage acceptable et le droit applicable.',
+    alternates: { canonical: '/terms' },
+  };
+}
+
+export default async function TermsPage() {
+  const c = CONTENT[await getLocale()];
+  return (
+    <LegalShell title={c.title} intro={c.intro} lastUpdated={c.lastUpdated}>
+      {c.body}
     </LegalShell>
   );
 }

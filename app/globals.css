@@ -26,6 +26,16 @@ body {
   overflow-x: hidden;
 }
 
+/* Arabic + Darija render in Cairo (Inter has no Arabic glyphs); latin bits
+   inside those locales still fall back cleanly. */
+html[lang='ar'] body,
+html[lang='ary'] body {
+  font-family: var(--font-cairo), var(--font-inter), system-ui, sans-serif;
+}
+
+/* The staggered hero delays lean on physical left in the aurora; nothing else
+   assumes direction. RTL flips via the <html dir> attribute set per locale. */
+
 /* --- Aurora hero background (CSS only, calm medical blues + mint) --- */
 .aurora {
   background:

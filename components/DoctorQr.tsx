@@ -5,7 +5,13 @@ import QRCode from 'qrcode';
  * can display or reprint it. The QR is generated server-side (SSR) as a data
  * URI — no client JS, no external requests.
  */
-export async function DoctorQr({ url }: { url: string }) {
+export async function DoctorQr({
+  url,
+  labels,
+}: {
+  url: string;
+  labels: { title: string; hint: string; alt: string };
+}) {
   let dataUri: string;
   try {
     dataUri = await QRCode.toDataURL(url, {
@@ -24,7 +30,7 @@ export async function DoctorQr({ url }: { url: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={dataUri}
-          alt="QR code vers cette page"
+          alt={labels.alt}
           width={120}
           height={120}
           className="h-28 w-28 rounded-md"
@@ -32,10 +38,10 @@ export async function DoctorQr({ url }: { url: string }) {
       </div>
       <div>
         <p className="text-sm font-semibold text-brand-dark dark:text-white">
-          Partagez cette page
+          {labels.title}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-          Scannez ou affichez ce QR code pour ouvrir votre page Sehaty.
+          {labels.hint}
         </p>
       </div>
     </div>

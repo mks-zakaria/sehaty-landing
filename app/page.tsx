@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { BookCta } from '@/components/BookCta';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { APP_URL } from '@/lib/env';
+import { getLocale } from '@/lib/locale.server';
+import { getDictionary } from '@/lib/dictionaries';
 
 /* --- Inline SVG icons (no external assets) --- */
 
@@ -85,54 +88,27 @@ function IconFlag() {
   );
 }
 
-const FEATURES = [
-  {
-    icon: <IconSearch />,
-    title: 'Trouvez le bon médecin',
-    body: 'Recherchez par spécialité et par ville, avec les avis de vrais patients pour choisir en confiance.',
-  },
-  {
-    icon: <IconMapPin />,
-    title: 'Au plus près de chez vous',
-    body: 'Localisez les médecins autour de vous sur la carte et rejoignez le cabinet en un clic.',
-  },
-  {
-    icon: <IconCalendar />,
-    title: 'Réservez en ligne',
-    body: 'Choisissez un créneau qui vous convient, sans appel téléphonique ni file d’attente.',
-  },
-  {
-    icon: <IconBell />,
-    title: 'Soyez rappelé',
-    body: 'Recevez des rappels automatiques pour ne jamais manquer un rendez-vous.',
-  },
+const FEATURE_ICONS = [
+  <IconSearch key="search" />,
+  <IconMapPin key="map" />,
+  <IconCalendar key="calendar" />,
+  <IconBell key="bell" />,
 ];
 
-const STEPS = [
-  {
-    title: 'Cherchez',
-    body: 'Indiquez une spécialité ou un nom de médecin, et votre ville.',
-  },
-  {
-    title: 'Choisissez',
-    body: 'Comparez les profils, les avis et les disponibilités en temps réel.',
-  },
-  {
-    title: 'Réservez',
-    body: 'Confirmez votre créneau en quelques secondes — c’est tout.',
-  },
-];
+export default async function HomePage() {
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+  const features = t.features.items.map((item, i) => ({ ...item, icon: FEATURE_ICONS[i] }));
 
-export default function HomePage() {
   return (
     <>
       {/* Glass top nav */}
       <header className="sticky top-0 z-40 border-b border-brand-dark/5 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-ink-950/70">
         <nav
-          aria-label="Navigation principale"
+          aria-label={t.nav.home}
           className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6"
         >
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Sehaty — accueil">
+          <Link href="/" className="flex items-center gap-2.5" aria-label={`Sehaty — ${t.nav.home}`}>
             <LogoMark />
             <span className="text-lg font-bold tracking-tight text-brand-dark dark:text-white">
               Sehaty
@@ -140,18 +116,21 @@ export default function HomePage() {
           </Link>
           <div className="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex dark:text-slate-300">
             <a href="#fonctionnalites" className="transition-colors hover:text-brand dark:hover:text-brand-light">
-              Fonctionnalités
+              {t.nav.features}
             </a>
             <a href="#comment-ca-marche" className="transition-colors hover:text-brand dark:hover:text-brand-light">
-              Comment ça marche
+              {t.nav.howItWorks}
             </a>
           </div>
-          <a
-            href={`${APP_URL}/book`}
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 dark:focus-visible:ring-offset-ink-950"
-          >
-            Ouvrir l’app
-          </a>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher current={locale} label={t.switcher.label} />
+            <a
+              href={`${APP_URL}/book`}
+              className="hidden min-h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 sm:inline-flex dark:focus-visible:ring-offset-ink-950"
+            >
+              {t.nav.openApp}
+            </a>
+          </div>
         </nav>
       </header>
 
@@ -161,27 +140,25 @@ export default function HomePage() {
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-5 pb-20 pt-16 text-center sm:px-6 sm:pb-28 sm:pt-24">
             <span className="animate-rise inline-flex items-center gap-2 rounded-full border border-brand-mint/30 bg-brand-mint/10 px-4 py-1.5 text-sm font-semibold text-brand-mint-deep dark:border-brand-mint/25 dark:bg-brand-mint/15 dark:text-brand-mint">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand-mint" />
-              Votre santé, simplement
+              {t.hero.badge}
             </span>
             <h1 className="animate-rise rise-1 text-fluid-hero text-brand-dark dark:text-white">
-              Trouvez et réservez
+              {t.hero.titleLead}
               <br />
               <span className="bg-gradient-to-r from-brand to-brand-mint bg-clip-text text-transparent dark:from-brand-light">
-                votre médecin
+                {t.hero.titleHighlight}
               </span>
             </h1>
             <p className="animate-rise rise-2 max-w-2xl text-fluid-lead text-slate-600 dark:text-slate-300">
-              Recherchez un médecin de confiance près de chez vous, consultez ses
-              disponibilités et réservez votre rendez-vous en ligne en quelques
-              secondes.
+              {t.hero.subtitle}
             </p>
             <div className="animate-rise rise-3 mt-2 flex flex-col items-center gap-3 sm:flex-row">
-              <BookCta label="Prendre rendez-vous" />
+              <BookCta label={t.hero.ctaBook} />
               <a
                 href="#comment-ca-marche"
                 className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white/60 px-6 text-base font-semibold text-brand-dark backdrop-blur transition-colors hover:border-brand hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 dark:border-ink-700 dark:bg-white/5 dark:text-slate-200 dark:hover:border-brand-light dark:hover:text-brand-light dark:focus-visible:ring-offset-ink-950"
               >
-                Comment ça marche
+                {t.hero.ctaHow}
               </a>
             </div>
 
@@ -191,19 +168,19 @@ export default function HomePage() {
                 <span className="text-brand-mint-deep dark:text-brand-mint">
                   <IconShield />
                 </span>
-                Médecins vérifiés
+                {t.hero.trustVerified}
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-brand-mint-deep dark:text-brand-mint">
                   <IconClock />
                 </span>
-                Réservation 24h/24
+                {t.hero.trust247}
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-brand-mint-deep dark:text-brand-mint">
                   <IconFlag />
                 </span>
-                Partout au Maroc
+                {t.hero.trustEverywhere}
               </li>
             </ul>
           </div>
@@ -216,14 +193,13 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
             <h2 className="text-fluid-h2 text-center text-brand-dark dark:text-white">
-              Tout pour prendre soin de vous
+              {t.features.heading}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-center text-slate-600 dark:text-slate-300">
-              De la recherche du bon spécialiste jusqu’au rappel de votre
-              rendez-vous, Sehaty s’occupe de tout.
+              {t.features.subheading}
             </p>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURES.map((f) => (
+              {features.map((f) => (
                 <div
                   key={f.title}
                   className="group rounded-2xl border border-slate-200/70 bg-white p-6 shadow-soft transition-shadow hover:shadow-lift dark:border-ink-700 dark:bg-ink-800"
@@ -247,14 +223,14 @@ export default function HomePage() {
         <section id="comment-ca-marche" className="scroll-mt-20">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
             <h2 className="text-fluid-h2 text-center text-brand-dark dark:text-white">
-              Comment ça marche
+              {t.steps.heading}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-center text-slate-600 dark:text-slate-300">
-              Trois étapes suffisent pour obtenir votre rendez-vous.
+              {t.steps.subheading}
             </p>
             <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="relative text-center sm:text-left">
+              {t.steps.items.map((s, i) => (
+                <li key={s.title} className="relative text-center sm:text-start">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-light text-lg font-bold text-white shadow-cta sm:mx-0">
                     {i + 1}
                   </div>
@@ -274,14 +250,13 @@ export default function HomePage() {
         <section className="px-5 pb-16 sm:px-6 sm:pb-24">
           <div className="aurora mx-auto max-w-5xl overflow-hidden rounded-3xl border border-brand/15 bg-gradient-to-br from-brand/5 via-white to-brand-mint/5 px-6 py-14 text-center shadow-soft dark:border-ink-700 dark:from-ink-800 dark:via-ink-900 dark:to-ink-800">
             <h2 className="text-fluid-h2 text-brand-dark dark:text-white">
-              Prêt à prendre rendez-vous ?
+              {t.closing.heading}
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-slate-600 dark:text-slate-300">
-              Rejoignez les patients qui réservent leurs consultations en ligne
-              avec Sehaty.
+              {t.closing.subtitle}
             </p>
             <div className="mt-8 flex justify-center">
-              <BookCta label="Prendre rendez-vous" />
+              <BookCta label={t.closing.cta} />
             </div>
           </div>
         </section>

@@ -1,22 +1,23 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
+import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
+import type { Locale } from '@/lib/i18n';
+import { getLocale } from '@/lib/locale.server';
 
-const LAST_UPDATED = '15 juillet 2026';
+interface LegalContent {
+  title: string;
+  intro: string;
+  lastUpdated: string;
+  body: ReactNode;
+}
 
-export const metadata: Metadata = {
+const fr: LegalContent = {
   title: 'Politique des avis',
-  description:
-    'La politique des avis de Sehaty : avis réservés aux rendez-vous honorés, un avis par rendez-vous, modération avant publication, contenus interdits et procédure de signalement.',
-  alternates: { canonical: '/review-policy' },
-};
-
-export default function ReviewPolicyPage() {
-  return (
-    <LegalShell
-      title="Politique des avis"
-      intro="Les règles qui garantissent des avis authentiques, utiles et respectueux."
-      lastUpdated={LAST_UPDATED}
-    >
+  intro:
+    'Les règles qui garantissent des avis authentiques, utiles et respectueux.',
+  lastUpdated: '15 juillet 2026',
+  body: (
+    <>
       <p>
         Sehaty propose un système d’avis à double sens&nbsp;: après un
         rendez-vous, le patient peut évaluer le médecin et le médecin peut
@@ -98,6 +99,120 @@ export default function ReviewPolicyPage() {
         Pour toute question sur cette politique, écrivez à{' '}
         <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
       </p>
+    </>
+  ),
+};
+
+const ar: LegalContent = {
+  title: 'سياسة الآراء',
+  intro: 'القواعد التي تضمن آراء أصيلة، ومفيدة، ومحترمة.',
+  lastUpdated: '15 يوليوز 2026',
+  body: (
+    <>
+      <p>
+        تقترح صحتي نظام آراء في اتجاهين&nbsp;: بعد الموعد، يمكن للمريض أن يقيّم
+        الطبيب ويمكن للطبيب أن يقيّم المريض. تشرح هذه السياسة كيف تشتغل هذه
+        الآراء وما هو المسموح به.
+      </p>
+
+      <h2>1. الآراء مقتصرة على المواعيد المُحترَمة</h2>
+      <p>
+        لا يمكن ترك رأي إلا <strong>بعد موعد تمّ احترامه فعلًا</strong> (حالة
+        «&nbsp;منتهٍ&nbsp;»). تضمن هذه القاعدة أن كل رأي ناتج عن تفاعل حقيقي بين
+        الطرفين. أما الآراء غير المرتبطة بموعد فغير ممكنة.
+      </p>
+
+      <h2>2. رأي واحد لكل موعد</h2>
+      <p>
+        يمكن لكل طرف أن يترك <strong>رأيًا واحدًا لكل موعد</strong>. وهذا يتفادى
+        التقييمات المتكرّرة ويحافظ على توازن النقط. ويفتح موعد لاحق مع نفس الشخص
+        إمكانية رأي جديد.
+      </p>
+
+      <h2>3. الإشراف قبل النشر</h2>
+      <p>
+        تخضع الآراء <strong>للإشراف قبل نشرها</strong>. نتحقق من مطابقتها لهذه
+        السياسة. فالرأي المطابق يُنشر، والرأي غير المطابق يمكن أن يُرفض أو يُعاد
+        للتصحيح. ويهمّ الإشراف احترام القواعد، لا الطابع الإيجابي أو السلبي
+        للرأي&nbsp;: فالرأي النقدي لكن المحترم والصادق مرحّب به.
+      </p>
+
+      <h2>4. المحتويات الممنوعة</h2>
+      <p>يجب ألّا يتضمّن الرأي&nbsp;:</p>
+      <ul>
+        <li>
+          <strong>تأكيدات حول نتيجة طبية مقدَّمة كحقائق</strong> (تشخيص، شفاء،
+          خطأ طبي)&nbsp;؛ شارك إحساسك، لا حكمًا سريريًا&nbsp;؛
+        </li>
+        <li>
+          كلام <strong>تشهيري</strong>، أو كاذب، أو مهين&nbsp;؛
+        </li>
+        <li>
+          <strong>بيانات شخصية</strong> (أرقام، عناوين، تفاصيل تسمح بالتعرّف على
+          الغير، معلومات صحية حساسة)&nbsp;؛
+        </li>
+        <li>
+          كلام <strong>يحضّ على الكراهية، أو تمييزي، أو تحرّشي</strong>&nbsp;؛
+        </li>
+        <li>محتوى إشهاري، أو سبام، أو خارج الموضوع.</li>
+      </ul>
+      <p>
+        ركّز على تجربتك&nbsp;: احترام المواعيد، الاستقبال، وضوح الشروحات، مدة
+        الانتظار، الاحترام.
+      </p>
+
+      <h2>5. التبليغ والسحب</h2>
+      <p>
+        يمكن <strong>التبليغ</strong> عن أي رأي منشور إذا خالف هذه السياسة، عبر
+        رابط التبليغ المرتبط بالرأي أو عبر البريد الإلكتروني على{' '}
+        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>. نفحص كل
+        تبليغ ويمكننا سحب رأي غير مطابق. ونحرص على معالجة التبليغات في{' '}
+        <strong>أجل بضعة أيام عمل</strong>.
+      </p>
+
+      <h2>6. حق الرد</h2>
+      <p>
+        للشخص المعني برأي حقّ الرد. راجع صفحتنا{' '}
+        <a href="/right-of-reply">حق الرد</a> لمعرفة كيف تردّ على رأي أو تعترض
+        عليه.
+      </p>
+
+      <h2>7. الاتصال</h2>
+      <p>
+        لأي سؤال حول هذه السياسة، راسلنا على{' '}
+        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
+      </p>
+    </>
+  ),
+};
+
+const ary: LegalContent = {
+  title: 'سياسة الآراء',
+  intro: 'القواعد اللي كتضمن آراء بصح، ومفيدة، وفيها الاحترام.',
+  lastUpdated: '15 يوليوز 2026',
+  body: ar.body,
+};
+
+const CONTENT: Record<Locale, LegalContent> = { fr, ar, ary };
+
+export async function generateMetadata(
+  _props: unknown,
+  _parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const c = CONTENT[await getLocale()];
+  return {
+    title: c.title,
+    description:
+      'La politique des avis de Sehaty : avis réservés aux rendez-vous honorés, un avis par rendez-vous, modération avant publication, contenus interdits et procédure de signalement.',
+    alternates: { canonical: '/review-policy' },
+  };
+}
+
+export default async function ReviewPolicyPage() {
+  const c = CONTENT[await getLocale()];
+  return (
+    <LegalShell title={c.title} intro={c.intro} lastUpdated={c.lastUpdated}>
+      {c.body}
     </LegalShell>
   );
 }

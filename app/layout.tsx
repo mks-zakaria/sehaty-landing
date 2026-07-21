@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Cairo } from 'next/font/google';
 import { SITE_URL } from '@/lib/env';
 import { SiteFooter } from '@/components/SiteFooter';
+import { dir } from '@/lib/i18n';
+import { getLocale } from '@/lib/locale.server';
+import { getDictionary } from '@/lib/dictionaries';
 import './globals.css';
 
 const inter = Inter({
@@ -10,30 +13,34 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Sehaty — trouvez et réservez votre médecin',
-    template: '%s | Sehaty',
-  },
-  description:
-    'Sehaty vous aide à trouver un médecin de confiance près de chez vous et à réserver votre rendez-vous en ligne, simplement.',
-  metadataBase: new URL(SITE_URL),
-  openGraph: {
-    type: 'website',
-    siteName: 'Sehaty',
-    locale: 'fr_MA',
-    title: 'Sehaty — trouvez et réservez votre médecin',
-    description:
-      'Trouvez un médecin de confiance près de chez vous au Maroc et réservez votre rendez-vous en ligne en quelques secondes.',
-    url: '/',
-  },
-  twitter: {
-    card: 'summary',
-    title: 'Sehaty — trouvez et réservez votre médecin',
-    description:
-      'Trouvez un médecin de confiance près de chez vous au Maroc et réservez votre rendez-vous en ligne.',
-  },
-};
+// Arabic-capable face for the ar / ary (Darija) locales; also carries latin so
+// mixed strings (e.g. "MAD", brand names) stay consistent.
+const cairo = Cairo({
+  subsets: ['latin', 'arabic'],
+  display: 'swap',
+  variable: '--font-cairo',
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const dict = getDictionary(locale);
+  const title = `Sehaty — ${dict.hero.titleLead} ${dict.hero.titleHighlight}`;
+  const ogLocale = locale === 'fr' ? 'fr_MA' : 'ar_MA';
+  return {
+    title: { default: title, template: '%s | Sehaty' },
+    description: dict.hero.subtitle,
+    metadataBase: new URL(SITE_URL),
+    openGraph: {
+      type: 'website',
+      siteName: 'Sehaty',
+      locale: ogLocale,
+      title,
+      description: dict.hero.subtitle,
+      url: '/',
+    },
+    twitter: { card: 'summary', title, description: dict.hero.subtitle },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -42,13 +49,18 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getLocale();
   return (
-    <html lang="fr" className={inter.variable}>
+    <html
+      lang={locale}
+      dir={dir(locale)}
+      className={`${inter.variable} ${cairo.variable}`}
+    >
       <body className="flex min-h-screen flex-col bg-white font-sans text-brand-dark antialiased dark:bg-ink-950 dark:text-slate-100">
         <div className="flex-1">{children}</div>
         <SiteFooter />
