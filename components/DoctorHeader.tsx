@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import type { Doctor, RatingSummary } from '@/lib/doctors';
 import { specialtyLabel } from '@/lib/doctors';
+import type { Locale } from '@/lib/i18n';
+import { formatLocation } from '@/lib/format';
 
 function initials(fullName: string): string {
   return fullName
@@ -48,13 +50,15 @@ export function DoctorHeader({
   doctor,
   rating,
   labels,
+  locale,
 }: {
   doctor: Doctor;
   rating?: RatingSummary | null;
   labels: { verified: string; reviews: (n: number) => string };
+  locale: Locale;
 }) {
   const isVerified = doctor.verification_status?.toUpperCase() === 'VERIFIED';
-  const location = [doctor.address, doctor.city].filter(Boolean).join(', ');
+  const location = formatLocation(doctor.address, doctor.city, locale);
 
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
@@ -91,7 +95,7 @@ export function DoctorHeader({
                 key={s.slug}
                 className="rounded-full bg-brand/10 px-3 py-1 text-sm font-medium text-brand dark:bg-brand-light/15 dark:text-brand-light"
               >
-                {specialtyLabel(s)}
+                {specialtyLabel(s, locale)}
               </span>
             ))}
           </div>

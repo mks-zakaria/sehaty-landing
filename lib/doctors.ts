@@ -1,4 +1,5 @@
 import { API_URL } from './env';
+import type { Locale } from './i18n';
 
 /** One specialty a doctor is tagged with — mirrors `SpecialtyRefOut`. */
 export interface SpecialtyRef {
@@ -6,6 +7,7 @@ export interface SpecialtyRef {
   name_en: string;
   name_fr: string;
   name_ar: string;
+  name_ary?: string | null;
 }
 
 /**
@@ -86,12 +88,15 @@ export async function getDoctorRating(
   }
 }
 
-/** Localized specialty label — French first (site is `lang="fr"`). */
-export function specialtyLabel(s: SpecialtyRef): string {
+/** Localized specialty label in the active locale, with sensible fallbacks. */
+export function specialtyLabel(s: SpecialtyRef, locale: Locale = 'fr'): string {
+  if (locale === 'ary') return s.name_ary || s.name_ar || s.name_fr || s.slug;
+  if (locale === 'ar') return s.name_ar || s.name_fr || s.slug;
   return s.name_fr || s.name_en || s.name_ar || s.slug;
 }
 
 /** Human-readable, comma-joined specialty list for a doctor. */
-export function specialtiesLabel(doctor: Doctor): string {
-  return doctor.specialties.map(specialtyLabel).join(', ');
+export function specialtiesLabel(doctor: Doctor, locale: Locale = 'fr'): string {
+  const sep = locale === 'ar' || locale === 'ary' ? '، ' : ', ';
+  return doctor.specialties.map((s) => specialtyLabel(s, locale)).join(sep);
 }

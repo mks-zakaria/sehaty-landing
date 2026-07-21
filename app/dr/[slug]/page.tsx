@@ -9,6 +9,7 @@ import {
 import { landingUrl } from '@/lib/env';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary } from '@/lib/dictionaries';
+import { formatLocation, formatMad, languageNames } from '@/lib/format';
 import { DoctorHeader } from '@/components/DoctorHeader';
 import { DoctorQr } from '@/components/DoctorQr';
 import { BookCta } from '@/components/BookCta';
@@ -33,16 +34,14 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const [doctor, dict] = await Promise.all([
-    getDoctor(slug),
-    getLocale().then(getDictionary),
-  ]);
+  const [doctor, locale] = await Promise.all([getDoctor(slug), getLocale()]);
+  const dict = getDictionary(locale);
 
   if (!doctor) {
     return { title: dict.doctor.notFound };
   }
 
-  const specialties = specialtiesLabel(doctor);
+  const specialties = specialtiesLabel(doctor, locale);
   const where = doctor.city ? ` à ${doctor.city}` : '';
   const title = specialties
     ? `${doctor.full_name} — ${specialties}${where}`
@@ -80,11 +79,12 @@ export default async function DoctorPage({
   const { slug } = await params;
   const { ref } = await searchParams;
 
-  const [doctor, rating, dict] = await Promise.all([
+  const [doctor, rating, locale] = await Promise.all([
     getDoctor(slug),
     getDoctorRating(slug),
-    getLocale().then(getDictionary),
+    getLocale(),
   ]);
+  const dict = getDictionary(locale);
   const t = dict.doctor;
 
   if (!doctor) {
@@ -95,7 +95,7 @@ export default async function DoctorPage({
   const canonicalUrl = landingUrl(doctor.slug);
   const feeLabel =
     doctor.consultation_fee != null
-      ? `${doctor.consultation_fee.toLocaleString('fr-FR')} MAD`
+      ? formatMad(doctor.consultation_fee, locale)
       : null;
 
   return (
@@ -139,6 +139,7 @@ export default async function DoctorPage({
             doctor={doctor}
             rating={rating}
             labels={{ verified: t.verified, reviews: t.reviews }}
+            locale={locale}
           />
 
           {/* Key facts */}
@@ -159,7 +160,7 @@ export default async function DoctorPage({
                   {t.languages}
                 </dt>
                 <dd className="mt-1 text-lg font-semibold text-brand-dark dark:text-white">
-                  {doctor.languages.join(', ')}
+                  {languageNames(doctor.languages, locale)}
                 </dd>
               </div>
             )}
@@ -193,7 +194,7 @@ export default async function DoctorPage({
                 {t.location}
               </h2>
               <p className="mt-2 text-slate-600 dark:text-slate-300">
-                {[doctor.address, doctor.city].filter(Boolean).join(', ')}
+                {formatLocation(doctor.address, doctor.city, locale)}
               </p>
               {doctor.lat != null && doctor.lng != null && (
                 <a
