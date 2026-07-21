@@ -32,8 +32,21 @@ export function BookCta({
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-mint focus:ring-offset-2 ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 py-3 text-base font-semibold text-white shadow-cta transition-all hover:-translate-y-0.5 hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 active:translate-y-0 dark:focus-visible:ring-offset-ink-950 ${className}`}
     >
+      <svg
+        aria-hidden
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-5 w-5"
+      >
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 9.5h17M8 3v3.5M16 3v3.5" />
+      </svg>
       {label}
     </a>
   );

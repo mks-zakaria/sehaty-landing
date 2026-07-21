@@ -15,16 +15,18 @@ function initials(fullName: string): string {
 function Stars({ rating }: { rating: number }) {
   const full = Math.round(rating);
   return (
-    <span aria-hidden className="text-brand-mint">
+    <span aria-hidden className="tracking-tight text-amber-400">
       {'★'.repeat(full)}
-      <span className="text-slate-300">{'★'.repeat(Math.max(0, 5 - full))}</span>
+      <span className="text-slate-300 dark:text-ink-700">
+        {'★'.repeat(Math.max(0, 5 - full))}
+      </span>
     </span>
   );
 }
 
 function VerifiedBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-brand-mint/15 px-2.5 py-0.5 text-xs font-semibold text-brand-mint">
+    <span className="inline-flex items-center gap-1 rounded-full border border-brand-mint/30 bg-brand-mint/10 px-2.5 py-0.5 text-xs font-semibold text-brand-mint-deep dark:border-brand-mint/25 dark:bg-brand-mint/15 dark:text-brand-mint">
       <svg
         aria-hidden
         viewBox="0 0 20 20"
@@ -61,12 +63,12 @@ export function DoctorHeader({
           width={96}
           height={96}
           unoptimized
-          className="h-24 w-24 shrink-0 rounded-full object-cover"
+          className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-brand/20 ring-offset-2 ring-offset-white dark:ring-brand-light/25 dark:ring-offset-ink-800"
         />
       ) : (
         <div
           aria-hidden
-          className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-brand/10 text-2xl font-bold text-brand"
+          className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand/15 to-brand-mint/15 text-2xl font-bold text-brand ring-2 ring-brand/15 ring-offset-2 ring-offset-white dark:from-brand-light/20 dark:to-brand-mint/20 dark:text-brand-light dark:ring-brand-light/20 dark:ring-offset-ink-800"
         >
           {initials(doctor.full_name)}
         </div>
@@ -74,7 +76,7 @@ export function DoctorHeader({
 
       <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold text-brand-dark sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-brand-dark sm:text-3xl dark:text-white">
             {doctor.full_name}
           </h1>
           {isVerified && <VerifiedBadge />}
@@ -85,7 +87,7 @@ export function DoctorHeader({
             {doctor.specialties.map((s) => (
               <span
                 key={s.slug}
-                className="rounded-full bg-brand/10 px-3 py-1 text-sm font-medium text-brand"
+                className="rounded-full bg-brand/10 px-3 py-1 text-sm font-medium text-brand dark:bg-brand-light/15 dark:text-brand-light"
               >
                 {specialtyLabel(s)}
               </span>
@@ -94,12 +96,12 @@ export function DoctorHeader({
         )}
 
         {location && (
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+          <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
             <svg
               aria-hidden
               viewBox="0 0 20 20"
               fill="currentColor"
-              className="h-4 w-4 text-slate-400"
+              className="h-4 w-4 text-slate-400 dark:text-slate-500"
             >
               <path
                 fillRule="evenodd"
@@ -112,12 +114,12 @@ export function DoctorHeader({
         )}
 
         {rating && (
-          <p className="mt-1 flex items-center gap-2 text-sm text-slate-600">
+          <p className="mt-1 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
             <Stars rating={rating.average} />
-            <span className="font-semibold text-brand-dark">
+            <span className="font-semibold text-brand-dark dark:text-white">
               {rating.average.toFixed(1)}
             </span>
-            <span className="text-slate-400">
+            <span className="text-slate-400 dark:text-slate-500">
               ({rating.count} avis)
             </span>
           </p>
