@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata, ResolvingMetadata } from 'next';
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
@@ -102,8 +103,8 @@ const fr: LegalContent = {
       <h2>6. Avis et contenus publiés</h2>
       <p>
         Les avis publiés sur Sehaty sont soumis à notre{' '}
-        <a href="/review-policy">politique des avis</a> et à un droit de réponse
-        décrit dans notre <a href="/right-of-reply">page dédiée</a>. Vous êtes
+        <Link href="/review-policy">politique des avis</Link> et à un droit de réponse
+        décrit dans notre <Link href="/right-of-reply">page dédiée</Link>. Vous êtes
         responsable des contenus que vous publiez.
       </p>
 
@@ -232,8 +233,8 @@ const ar: LegalContent = {
       <h2>6. الآراء والمحتويات المنشورة</h2>
       <p>
         تخضع الآراء المنشورة على صحتي إلى{' '}
-        <a href="/review-policy">سياسة الآراء</a> وإلى حق الرد الموصوف في{' '}
-        <a href="/right-of-reply">صفحتنا المخصصة</a>. وأنت مسؤول عن المحتويات
+        <Link href="/review-policy">سياسة الآراء</Link> وإلى حق الرد الموصوف في{' '}
+        <Link href="/right-of-reply">صفحتنا المخصصة</Link>. وأنت مسؤول عن المحتويات
         التي تنشرها.
       </p>
 
