@@ -77,7 +77,39 @@ export interface Doctor {
   insurances: string[];
   /** Cabinet advances the insurer's share instead of billing the patient in full. */
   tiers_payant: boolean;
+  /** How this page is built — mirrors core's `LandingConfig`. */
+  landing: LandingConfig;
   specialties: SpecialtyRef[];
+}
+
+/** One act a doctor performs, with an optional published price. */
+export interface ServiceItem {
+  label: string;
+  price: number | null;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/**
+ * Per-doctor page configuration — mirrors core's `LandingConfig`.
+ *
+ * `template` is already resolved server-side (explicit choice → specialty
+ * default → `general`), so the landing app never needs the specialty mapping.
+ * Content fields are empty unless `is_personalized`, which is the paid tier.
+ */
+export interface LandingConfig {
+  template: string;
+  template_is_default: boolean;
+  accent: string | null;
+  section_order: string[];
+  services: ServiceItem[];
+  equipment: string[];
+  faq: FaqItem[];
+  tagline: string | null;
+  is_personalized: boolean;
 }
 
 /** One published review — subset of the API's `ReviewOut` we actually use. */

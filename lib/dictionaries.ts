@@ -66,6 +66,8 @@ export interface Dictionary {
     requestRemoval: string;
     bookingUnavailable: string;
     callInstead: string;
+    equipment: string;
+    faq: string;
   };
   city: {
     /** "Médecins à Casablanca" */
@@ -187,6 +189,8 @@ const fr: Dictionary = {
     requestRemoval: 'Demander le retrait',
     bookingUnavailable: 'Réservation en ligne indisponible',
     callInstead: 'Contactez directement le cabinet par téléphone ou WhatsApp.',
+    equipment: 'Équipement du cabinet',
+    faq: 'Questions fréquentes',
   },
   city: {
     doctorsIn: (city) => `Médecins à ${city}`,
@@ -307,6 +311,8 @@ const ar: Dictionary = {
     requestRemoval: 'طلب الحذف',
     bookingUnavailable: 'الحجز عبر الإنترنت غير متاح',
     callInstead: 'اتصل بالعيادة مباشرة عبر الهاتف أو واتساب.',
+    equipment: 'تجهيزات العيادة',
+    faq: 'أسئلة متكرّرة',
   },
   city: {
     doctorsIn: (city) => `أطباء في ${city}`,
@@ -427,6 +433,8 @@ const ary: Dictionary = {
     requestRemoval: 'طلب الحذف',
     bookingUnavailable: 'الحجز أونلاين ماكاينش دابا',
     callInstead: 'عيّط للكابيني نيشان ولا سيفط واتساب.',
+    equipment: 'التجهيزات ديال الكابيني',
+    faq: 'أسئلة كيتسولو بزاف',
   },
   city: {
     doctorsIn: (city) => `الأطباء ف ${city}`,

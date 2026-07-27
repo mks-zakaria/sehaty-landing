@@ -89,6 +89,28 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     opening_hours: FULL_WEEK,
     insurances: ['cnss', 'cnops', 'amo', 'saham'],
     tiers_payant: true,
+    landing: {
+      // The showcase: paid tier, own acts, prices and colour.
+      template: 'dentistry',
+      template_is_default: true,
+      accent: '#0f8a86',
+      section_order: [],
+      services: [
+        { label: 'Consultation et bilan', price: 350 },
+        { label: 'Détartrage', price: 400 },
+        { label: 'Traitement de carie', price: 500 },
+        { label: 'Blanchiment', price: 1800 },
+      ],
+      equipment: ['Radiographie panoramique numérique', 'Caméra intra-orale'],
+      faq: [
+        {
+          question: 'Faut-il un rendez-vous ?',
+          answer: 'Oui, sauf urgence — appelez le cabinet et nous vous placerons au plus tôt.',
+        },
+      ],
+      tagline: 'Soins conservateurs, prothèse et esthétique dentaire.',
+      is_personalized: true,
+    },
     specialties: [DENTISTRY],
   },
   {
@@ -122,6 +144,18 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     ],
     insurances: ['cnss', 'amo', 'axa', 'wafa'],
     tiers_payant: false,
+    landing: {
+      // Free tier on the cardiology template: right shape, no own content.
+      template: 'cardiology',
+      template_is_default: true,
+      accent: null,
+      section_order: [],
+      services: [],
+      equipment: [],
+      faq: [],
+      tagline: null,
+      is_personalized: false,
+    },
     specialties: [CARDIOLOGY],
   },
   {
@@ -149,6 +183,18 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     opening_hours: [],
     insurances: [],
     tiers_payant: false,
+    landing: {
+      // Sparse + free, on the default template.
+      template: 'general',
+      template_is_default: true,
+      accent: null,
+      section_order: [],
+      services: [],
+      equipment: [],
+      faq: [],
+      tagline: null,
+      is_personalized: false,
+    },
     specialties: [DERMATOLOGY],
   },
   {
@@ -182,6 +228,17 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     ],
     insurances: ['cnss', 'amo'],
     tiers_payant: true,
+    landing: {
+      template: 'general',
+      template_is_default: true,
+      accent: null,
+      section_order: [],
+      services: [],
+      equipment: [],
+      faq: [],
+      tagline: null,
+      is_personalized: false,
+    },
     specialties: [GENERALIST],
   },
 ];
