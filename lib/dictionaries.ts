@@ -51,6 +51,35 @@ export interface Dictionary {
     verified: string;
     reviews: (n: number) => string;
     notFound: string;
+    call: string;
+    whatsapp: string;
+    directions: string;
+    hours: string;
+    openNow: string;
+    closedNow: string;
+    closedDay: string;
+    insurance: string;
+    tiersPayant: string;
+    unclaimed: string;
+    isThisYou: string;
+    claimIt: string;
+    requestRemoval: string;
+    bookingUnavailable: string;
+    callInstead: string;
+  };
+  city: {
+    /** "Médecins à Casablanca" */
+    doctorsIn: (city: string) => string;
+    /** "Dentistes à Casablanca" */
+    specialtyIn: (specialty: string, city: string) => string;
+    browseSpecialties: string;
+    browseDistricts: string;
+    doctorCount: (n: number) => string;
+    noDoctors: string;
+    seeProfile: string;
+    allSpecialties: string;
+    backToCity: (city: string) => string;
+    notFound: string;
   };
   legal: {
     backHome: string;
@@ -143,6 +172,33 @@ const fr: Dictionary = {
     verified: 'Vérifié',
     reviews: (n) => `(${n} avis)`,
     notFound: 'Médecin introuvable',
+    call: 'Appeler',
+    whatsapp: 'WhatsApp',
+    directions: 'Itinéraire',
+    hours: 'Horaires d’ouverture',
+    openNow: 'Ouvert maintenant',
+    closedNow: 'Fermé maintenant',
+    closedDay: 'Fermé',
+    insurance: 'Assurances acceptées',
+    tiersPayant: 'Tiers payant accepté',
+    unclaimed: 'Page non réclamée',
+    isThisYou: 'Cette page a été créée à partir d’informations professionnelles publiques.',
+    claimIt: 'Vous êtes ce médecin ? Réclamez cette page',
+    requestRemoval: 'Demander le retrait',
+    bookingUnavailable: 'Réservation en ligne indisponible',
+    callInstead: 'Contactez directement le cabinet par téléphone ou WhatsApp.',
+  },
+  city: {
+    doctorsIn: (city) => `Médecins à ${city}`,
+    specialtyIn: (specialty, city) => `${specialty} à ${city}`,
+    browseSpecialties: 'Spécialités',
+    browseDistricts: 'Quartiers',
+    doctorCount: (n) => (n === 1 ? '1 médecin' : `${n} médecins`),
+    noDoctors: 'Aucun médecin pour le moment.',
+    seeProfile: 'Voir la fiche',
+    allSpecialties: 'Toutes les spécialités',
+    backToCity: (city) => `← ${city}`,
+    notFound: 'Ville introuvable',
   },
   legal: {
     backHome: '← Retour à l’accueil',
@@ -236,6 +292,33 @@ const ar: Dictionary = {
     verified: 'موثَّق',
     reviews: (n) => `(${n} رأي)`,
     notFound: 'الطبيب غير موجود',
+    call: 'اتصال',
+    whatsapp: 'واتساب',
+    directions: 'الاتجاهات',
+    hours: 'ساعات العمل',
+    openNow: 'مفتوح الآن',
+    closedNow: 'مغلق الآن',
+    closedDay: 'مغلق',
+    insurance: 'التأمينات المقبولة',
+    tiersPayant: 'الأداء المباشر مقبول',
+    unclaimed: 'صفحة غير مُطالَب بها',
+    isThisYou: 'أُنشئت هذه الصفحة انطلاقاً من معلومات مهنية عمومية.',
+    claimIt: 'هل أنت هذا الطبيب؟ طالِب بهذه الصفحة',
+    requestRemoval: 'طلب الحذف',
+    bookingUnavailable: 'الحجز عبر الإنترنت غير متاح',
+    callInstead: 'اتصل بالعيادة مباشرة عبر الهاتف أو واتساب.',
+  },
+  city: {
+    doctorsIn: (city) => `أطباء في ${city}`,
+    specialtyIn: (specialty, city) => `${specialty} في ${city}`,
+    browseSpecialties: 'التخصصات',
+    browseDistricts: 'الأحياء',
+    doctorCount: (n) => (n === 1 ? 'طبيب واحد' : `${n} أطباء`),
+    noDoctors: 'لا يوجد أطباء حالياً.',
+    seeProfile: 'عرض الصفحة',
+    allSpecialties: 'جميع التخصصات',
+    backToCity: (city) => `→ ${city}`,
+    notFound: 'المدينة غير موجودة',
   },
   legal: {
     backHome: '← العودة إلى الصفحة الرئيسية',
@@ -329,6 +412,33 @@ const ary: Dictionary = {
     verified: 'مضمون',
     reviews: (n) => `(${n} رأي)`,
     notFound: 'الطبيب ماكاينش',
+    call: 'عيّط',
+    whatsapp: 'واتساب',
+    directions: 'الطريق',
+    hours: 'وقتاش خدّام',
+    openNow: 'محلول دابا',
+    closedNow: 'مسدود دابا',
+    closedDay: 'مسدود',
+    insurance: 'التأمينات لي كيقبل',
+    tiersPayant: 'كيقبل الأداء المباشر',
+    unclaimed: 'صفحة مامطلوبة من طرف حتى حد',
+    isThisYou: 'هاد الصفحة تدارت من معلومات مهنية عمومية.',
+    claimIt: 'واش نتا هو هاد الطبيب؟ طالب بهاد الصفحة',
+    requestRemoval: 'طلب الحذف',
+    bookingUnavailable: 'الحجز أونلاين ماكاينش دابا',
+    callInstead: 'عيّط للكابيني نيشان ولا سيفط واتساب.',
+  },
+  city: {
+    doctorsIn: (city) => `الأطباء ف ${city}`,
+    specialtyIn: (specialty, city) => `${specialty} ف ${city}`,
+    browseSpecialties: 'التخصصات',
+    browseDistricts: 'الأحياء',
+    doctorCount: (n) => (n === 1 ? 'طبيب واحد' : `${n} ديال الأطباء`),
+    noDoctors: 'ماكاين حتى طبيب دابا.',
+    seeProfile: 'شوف الصفحة',
+    allSpecialties: 'كامل التخصصات',
+    backToCity: (city) => `→ ${city}`,
+    notFound: 'المدينة ماكايناش',
   },
   legal: {
     backHome: '← رجوع للرئيسية',

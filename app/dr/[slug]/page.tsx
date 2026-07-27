@@ -4,22 +4,49 @@ import { notFound } from 'next/navigation';
 import {
   getDoctor,
   getDoctorRating,
+  getDoctorSlugs,
   specialtiesLabel,
 } from '@/lib/doctors';
-import { landingUrl } from '@/lib/env';
+import { API_URL, landingUrl } from '@/lib/env';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary } from '@/lib/dictionaries';
-import { formatLocation, formatMad, languageNames } from '@/lib/format';
+import {
+  formatLocation,
+  formatMad,
+  insuranceLabel,
+  languageNames,
+  telHref,
+  whatsappHref,
+} from '@/lib/format';
+import { jsonLdScript, physicianJsonLd } from '@/lib/jsonld';
 import { DoctorHeader } from '@/components/DoctorHeader';
 import { DoctorQr } from '@/components/DoctorQr';
 import { BookCta } from '@/components/BookCta';
+import { ContactCtas } from '@/components/ContactCtas';
+import { LandingBeacon } from '@/components/LandingBeacon';
+import { OpeningHoursTable } from '@/components/OpeningHoursTable';
+import { UnclaimedBanner } from '@/components/UnclaimedBanner';
 
 /**
- * This page reads live doctor data from the API on every request, so it is
- * rendered dynamically at runtime — never statically at build time. That keeps
- * `next build` green even when no API is reachable during the build.
+ * Pre-render every published doctor page at build time, then keep them fresh
+ * with hourly ISR plus on-demand revalidation (`/api/revalidate`).
+ *
+ * These pages are printed QR targets: a scan in a waiting room must resolve
+ * instantly from the CDN, not wait on the API. An unreachable API during a build
+ * yields an empty slug list rather than a failure, so the build stays green and
+ * the pages simply render on demand instead.
+ *
+ * The live "open now" badge is a client component precisely so that caching
+ * these pages cannot freeze it at build time.
  */
-export const dynamic = 'force-dynamic';
+export async function generateStaticParams() {
+  const slugs = await getDoctorSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
+
+/** A doctor added since the last build still resolves, then gets cached. */
+export const dynamicParams = true;
+export const revalidate = 3600;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -97,9 +124,21 @@ export default async function DoctorPage({
     doctor.consultation_fee != null
       ? formatMad(doctor.consultation_fee, locale)
       : null;
+  // Same fallbacks as ContactCtas, for the sticky mobile bar.
+  const stickyTel = telHref(doctor.phone_fixe ?? doctor.phone_mobile);
+  const stickyWhatsapp = whatsappHref(doctor.whatsapp ?? doctor.phone_mobile);
 
   return (
     <div className="aurora min-h-screen">
+      {/* schema.org Physician — lets search results show hours, address, phone
+          and rating directly instead of just a blue link. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(physicianJsonLd(doctor, rating)),
+        }}
+      />
+      <LandingBeacon slug={doctor.slug} apiUrl={API_URL} />
       {/* Slim glass top bar — reassures QR scanners they landed on Sehaty */}
       <header className="sticky top-0 z-40 border-b border-brand-dark/5 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-ink-950/70">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-5 sm:px-6">
@@ -134,6 +173,19 @@ export default async function DoctorPage({
 
       {/* Extra bottom padding on mobile so the sticky CTA bar never hides content */}
       <main className="mx-auto max-w-3xl px-4 pb-32 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
+        {doctor.claim_status === 'UNCLAIMED' && (
+          <UnclaimedBanner
+            slug={doctor.slug}
+            locale={locale}
+            labels={{
+              unclaimed: t.unclaimed,
+              isThisYou: t.isThisYou,
+              claimIt: t.claimIt,
+              requestRemoval: t.requestRemoval,
+            }}
+          />
+        )}
+
         <div className="animate-rise rounded-3xl border border-slate-200/70 bg-white p-6 shadow-lift sm:p-8 dark:border-ink-700 dark:bg-ink-800">
           <DoctorHeader
             doctor={doctor}
@@ -166,15 +218,37 @@ export default async function DoctorPage({
             )}
           </dl>
 
-          {/* Primary CTA — deep-links into the patient booking app (desktop / tablet).
-              On mobile the sticky bottom bar below is the primary action. */}
-          <div className="mt-8 hidden sm:block">
-            <BookCta
-              slug={doctor.slug}
-              refCode={refTag}
-              label={t.book}
-              className="w-full sm:w-auto"
-            />
+          {/* Primary actions after a QR scan: call the cabinet, message it, or
+              navigate to it. Rendered above booking because these work today —
+              booking depends on the doctor having an active agenda. */}
+          <ContactCtas
+            doctor={doctor}
+            labels={{
+              call: t.call,
+              whatsapp: t.whatsapp,
+              directions: t.directions,
+            }}
+            className="mt-6"
+          />
+
+          {/* Deep-links into the patient booking app (desktop / tablet).
+              On mobile the sticky bottom bar below carries the actions.
+              A lapsed subscription hides the booking CTA and says so — the page
+              itself, the QR code and the call buttons keep working. */}
+          <div className="mt-4 hidden sm:block">
+            {doctor.booking_enabled ? (
+              <BookCta
+                slug={doctor.slug}
+                refCode={refTag}
+                label={t.book}
+                className="w-full sm:w-auto"
+              />
+            ) : (
+              <p className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-ink-700 dark:bg-ink-800 dark:text-slate-300">
+                <span className="font-semibold">{t.bookingUnavailable}</span>{' '}
+                {t.callInstead}
+              </p>
+            )}
           </div>
 
           {doctor.bio?.trim() && (
@@ -185,6 +259,53 @@ export default async function DoctorPage({
               <p className="mt-2 whitespace-pre-line leading-relaxed text-slate-600 dark:text-slate-300">
                 {doctor.bio}
               </p>
+            </section>
+          )}
+
+          <OpeningHoursTable
+            hours={doctor.opening_hours}
+            timezone={doctor.timezone}
+            locale={locale}
+            labels={{
+              hours: t.hours,
+              openNow: t.openNow,
+              closedNow: t.closedNow,
+              closedDay: t.closedDay,
+            }}
+          />
+
+          {doctor.insurances.length > 0 && (
+            <section className="mt-10">
+              <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
+                {t.insurance}
+              </h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {doctor.insurances.map((slug) => (
+                  <li
+                    key={slug}
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700 dark:border-ink-700 dark:bg-ink-800 dark:text-slate-200"
+                  >
+                    {insuranceLabel(slug)}
+                  </li>
+                ))}
+              </ul>
+              {doctor.tiers_payant && (
+                <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-mint-deep dark:text-brand-mint">
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="h-4 w-4"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  {t.tiersPayant}
+                </p>
+              )}
             </section>
           )}
 
@@ -239,14 +360,56 @@ export default async function DoctorPage({
         </p>
       </main>
 
-      {/* Sticky mobile booking bar — the primary action after a QR scan */}
+      {/* Sticky mobile action bar — what someone does right after scanning the
+          waiting-room QR. Calling is the action that always works, so it leads;
+          a doctor with no number on file falls back to the booking deep-link. */}
       <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/70 bg-white/85 px-4 pt-3 backdrop-blur-xl sm:hidden dark:border-ink-700 dark:bg-ink-950/85">
-        <BookCta
-          slug={doctor.slug}
-          refCode={refTag}
-          label="Prendre rendez-vous"
-          className="w-full"
-        />
+        {stickyTel ? (
+          <div className="flex gap-2">
+            <a
+              href={stickyTel}
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-base font-semibold text-white shadow-cta transition-colors hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 dark:focus-visible:ring-offset-ink-950"
+            >
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+              >
+                <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" />
+              </svg>
+              {t.call}
+            </a>
+            {stickyWhatsapp && (
+              <a
+                href={stickyWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.whatsapp}
+                className="inline-flex min-h-12 w-14 items-center justify-center rounded-full border border-slate-300 text-brand transition-colors hover:border-brand hover:bg-brand/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 dark:border-ink-700 dark:text-brand-light dark:focus-visible:ring-offset-ink-950"
+              >
+                <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+                  <path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-2.8.8.8-2.7-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.1 4c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1s.9 2.5 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-2-1.2 7.5 7.5 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.5.3-.5v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4Z" />
+                </svg>
+              </a>
+            )}
+          </div>
+        ) : doctor.booking_enabled ? (
+          <BookCta
+            slug={doctor.slug}
+            refCode={refTag}
+            label={t.book}
+            className="w-full"
+          />
+        ) : (
+          <p className="py-2 text-center text-sm text-slate-500 dark:text-slate-400">
+            {t.bookingUnavailable}
+          </p>
+        )}
       </div>
     </div>
   );

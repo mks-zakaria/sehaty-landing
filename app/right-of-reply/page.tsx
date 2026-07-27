@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata, ResolvingMetadata } from 'next';
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
@@ -39,7 +40,7 @@ const fr: LegalContent = {
       </ul>
       <p>
         Comme les avis, les réponses sont soumises à modération et doivent
-        respecter notre <a href="/review-policy">politique des avis</a>&nbsp;:
+        respecter notre <Link href="/review-policy">politique des avis</Link>&nbsp;:
         pas de données personnelles, de propos diffamatoires, haineux ni de
         divulgation d’informations de santé. Restez factuel et courtois.
       </p>
@@ -122,7 +123,7 @@ const ar: LegalContent = {
       </ul>
       <p>
         مثل الآراء، تخضع الردود للإشراف ويجب أن تحترم{' '}
-        <a href="/review-policy">سياسة الآراء</a>&nbsp;: بلا بيانات شخصية، ولا
+        <Link href="/review-policy">سياسة الآراء</Link>&nbsp;: بلا بيانات شخصية، ولا
         كلام تشهيري أو يحضّ على الكراهية، ولا إفشاء لمعلومات صحية. ابقَ واقعيًا
         ولبقًا.
       </p>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata, ResolvingMetadata } from 'next';
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
@@ -90,7 +91,7 @@ const fr: LegalContent = {
       <h2>6. Droit de réponse</h2>
       <p>
         La personne visée par un avis dispose d’un droit de réponse. Consultez
-        notre page <a href="/right-of-reply">Droit de réponse</a> pour savoir
+        notre page <Link href="/right-of-reply">Droit de réponse</Link> pour savoir
         comment répondre ou contester un avis.
       </p>
 
@@ -173,7 +174,7 @@ const ar: LegalContent = {
       <h2>6. حق الرد</h2>
       <p>
         للشخص المعني برأي حقّ الرد. راجع صفحتنا{' '}
-        <a href="/right-of-reply">حق الرد</a> لمعرفة كيف تردّ على رأي أو تعترض
+        <Link href="/right-of-reply">حق الرد</Link> لمعرفة كيف تردّ على رأي أو تعترض
         عليه.
       </p>
 

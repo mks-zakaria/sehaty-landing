@@ -22,3 +22,18 @@ export const SITE_URL =
 export function landingUrl(slug: string): string {
   return `${SITE_URL.replace(/\/$/, '')}/dr/${slug}`;
 }
+
+/** Path to a city hub, e.g. `/casablanca`. */
+export function cityUrl(city: string): string {
+  return `/${encodeURIComponent(city)}`;
+}
+
+/**
+ * Path to a city+specialty listing, e.g. `/casablanca/dentiste`.
+ *
+ * This is the page local search actually lands on ("dentiste casablanca"), so
+ * the segments stay stable once published — changing them forfeits the ranking.
+ */
+export function citySpecialtyUrl(city: string, specialty: string): string {
+  return `/${encodeURIComponent(city)}/${encodeURIComponent(specialty)}`;
+}
