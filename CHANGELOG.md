@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.5.0...v1.6.0) (2026-07-27)
+
+
+### Features
+
+* **landing:** render the doctor page from a specialty template ([#14](https://github.com/mks-zakaria/sehaty-landing/issues/14)) ([3c15457](https://github.com/mks-zakaria/sehaty-landing/commit/3c1545723a1fb35bca7671e4b480c1bc981273a5))
+
 # [1.3.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.2.0...v1.3.0) (2026-07-27)
 
 
