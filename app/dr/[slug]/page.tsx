@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -26,6 +27,17 @@ import { ContactCtas } from '@/components/ContactCtas';
 import { LandingBeacon } from '@/components/LandingBeacon';
 import { OpeningHoursTable } from '@/components/OpeningHoursTable';
 import { UnclaimedBanner } from '@/components/UnclaimedBanner';
+import {
+  EquipmentSection,
+  FaqSection,
+  ServicesSection,
+} from '@/components/DoctorSections';
+import {
+  getTemplate,
+  resolveSections,
+  servicesLabel,
+  strapline,
+} from '@/lib/templates';
 
 /**
  * Pre-render every published doctor page at build time, then keep them fresh
@@ -124,6 +136,14 @@ export default async function DoctorPage({
     doctor.consultation_fee != null
       ? formatMad(doctor.consultation_fee, locale)
       : null;
+  // The specialty template decides which sections appear and in what order —
+  // a dentist's page leads with acts and prices, a psychiatrist's with the
+  // practitioner. Resolved server-side; `landing.template` already accounts for
+  // an explicit staff choice falling back to the specialty default.
+  const template = getTemplate(doctor.landing.template);
+  const sections = resolveSections(template, doctor.landing.section_order);
+  const accent = doctor.landing.accent ?? template.accent;
+
   // Same fallbacks as ContactCtas, for the sticky mobile bar.
   const stickyTel = telHref(doctor.phone_fixe ?? doctor.phone_mobile);
   const stickyWhatsapp = whatsappHref(doctor.whatsapp ?? doctor.phone_mobile);
@@ -251,96 +271,144 @@ export default async function DoctorPage({
             )}
           </div>
 
-          {doctor.bio?.trim() && (
-            <section className="mt-10">
-              <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
-                {t.presentation}
-              </h2>
-              <p className="mt-2 whitespace-pre-line leading-relaxed text-slate-600 dark:text-slate-300">
-                {doctor.bio}
-              </p>
-            </section>
-          )}
-
-          <OpeningHoursTable
-            hours={doctor.opening_hours}
-            timezone={doctor.timezone}
-            locale={locale}
-            labels={{
-              hours: t.hours,
-              openNow: t.openNow,
-              closedNow: t.closedNow,
-              closedDay: t.closedDay,
-            }}
-          />
-
-          {doctor.insurances.length > 0 && (
-            <section className="mt-10">
-              <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
-                {t.insurance}
-              </h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {doctor.insurances.map((slug) => (
-                  <li
-                    key={slug}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700 dark:border-ink-700 dark:bg-ink-800 dark:text-slate-200"
-                  >
-                    {insuranceLabel(slug)}
-                  </li>
-                ))}
-              </ul>
-              {doctor.tiers_payant && (
-                <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-mint-deep dark:text-brand-mint">
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    className="h-4 w-4"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z"
-                      clipRule="evenodd"
+          {/* Sections in the order this specialty's template asks for. A
+              dentist leads with acts and prices; a psychiatrist leads with the
+              practitioner and keeps reviews last. Each block renders nothing
+              when it has no content, so a free page is simply shorter. */}
+          {sections.map((section) => {
+            switch (section) {
+              case 'about':
+                return (
+                  <Fragment key={section}>
+                    {doctor.bio?.trim() && (
+                      <section className="mt-10">
+                        <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
+                          {t.presentation}
+                        </h2>
+                        <p className="mt-2 whitespace-pre-line leading-relaxed text-slate-600 dark:text-slate-300">
+                          {doctor.bio}
+                        </p>
+                      </section>
+                    )}
+                  </Fragment>
+                );
+              case 'services':
+                return (
+                  <ServicesSection
+                    key={section}
+                    services={doctor.landing.services}
+                    label={servicesLabel(template, locale)}
+                    locale={locale}
+                  />
+                );
+              case 'equipment':
+                return (
+                  <EquipmentSection
+                    key={section}
+                    equipment={doctor.landing.equipment}
+                    label={t.equipment}
+                  />
+                );
+              case 'hours':
+                return (
+                  <Fragment key={section}>
+                    <OpeningHoursTable
+                      hours={doctor.opening_hours}
+                      timezone={doctor.timezone}
+                      locale={locale}
+                      labels={{
+                        hours: t.hours,
+                        openNow: t.openNow,
+                        closedNow: t.closedNow,
+                        closedDay: t.closedDay,
+                      }}
                     />
-                  </svg>
-                  {t.tiersPayant}
-                </p>
-              )}
-            </section>
-          )}
-
-          {doctor.address && (
-            <section className="mt-10">
-              <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
-                {t.location}
-              </h2>
-              <p className="mt-2 text-slate-600 dark:text-slate-300">
-                {formatLocation(doctor.address, doctor.city, locale)}
-              </p>
-              {doctor.lat != null && doctor.lng != null && (
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${doctor.lat},${doctor.lng}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand/5 dark:border-ink-700 dark:text-brand-light dark:hover:border-brand-light dark:hover:bg-brand-light/10"
-                >
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    className="h-4 w-4"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 2a6 6 0 0 0-6 6c0 4.2 5.2 9.4 5.4 9.6a.8.8 0 0 0 1.2 0C10.8 17.4 16 12.2 16 8a6 6 0 0 0-6-6Zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  {t.viewOnMap}
-                </a>
-              )}
-            </section>
-          )}
+                  </Fragment>
+                );
+              case 'insurance':
+                return (
+                  <Fragment key={section}>
+                    {doctor.insurances.length > 0 && (
+                      <section className="mt-10">
+                        <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
+                          {t.insurance}
+                        </h2>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {doctor.insurances.map((slug) => (
+                            <li
+                              key={slug}
+                              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700 dark:border-ink-700 dark:bg-ink-800 dark:text-slate-200"
+                            >
+                              {insuranceLabel(slug)}
+                            </li>
+                          ))}
+                        </ul>
+                        {doctor.tiers_payant && (
+                          <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-mint-deep dark:text-brand-mint">
+                            <svg
+                              aria-hidden
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                              className="h-4 w-4"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                            {t.tiersPayant}
+                          </p>
+                        )}
+                      </section>
+                    )}
+                  </Fragment>
+                );
+              case 'location':
+                return (
+                  <Fragment key={section}>
+                    {doctor.address && (
+                      <section className="mt-10">
+                        <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
+                          {t.location}
+                        </h2>
+                        <p className="mt-2 text-slate-600 dark:text-slate-300">
+                          {formatLocation(doctor.address, doctor.city, locale)}
+                        </p>
+                        {doctor.lat != null && doctor.lng != null && (
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${doctor.lat},${doctor.lng}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand/5 dark:border-ink-700 dark:text-brand-light dark:hover:border-brand-light dark:hover:bg-brand-light/10"
+                          >
+                            <svg
+                              aria-hidden
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                              className="h-4 w-4"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M10 2a6 6 0 0 0-6 6c0 4.2 5.2 9.4 5.4 9.6a.8.8 0 0 0 1.2 0C10.8 17.4 16 12.2 16 8a6 6 0 0 0-6-6Zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                            {t.viewOnMap}
+                          </a>
+                        )}
+                      </section>
+                    )}
+                  </Fragment>
+                );
+              case 'faq':
+                return (
+                  <FaqSection key={section} faq={doctor.landing.faq} label={t.faq} />
+                );
+              default:
+                return null;
+            }
+          })}
 
           {/* Shareable QR pointing at this same public page */}
           <section className="mt-10">
