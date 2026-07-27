@@ -1,5 +1,17 @@
 import { API_URL } from './env';
 import type { Locale } from './i18n';
+import { FIXTURE_DOCTORS, fixtureDoctor, fixtureRating } from './fixtures';
+
+/**
+ * Serve the offline demo doctors instead of calling the API.
+ *
+ * Opt-in via `SEHATY_FIXTURES=1`, and hard-disabled in production regardless:
+ * publishing invented doctors from the real site would be far worse than a page
+ * that fails to load. Not a `NEXT_PUBLIC_` var, so it never reaches the client
+ * bundle and cannot be flipped from a browser.
+ */
+export const USE_FIXTURES =
+  process.env.NODE_ENV !== 'production' && process.env.SEHATY_FIXTURES === '1';
 
 /** One specialty a doctor is tagged with — mirrors `SpecialtyRefOut`. */
 export interface SpecialtyRef {
@@ -8,6 +20,20 @@ export interface SpecialtyRef {
   name_fr: string;
   name_ar: string;
   name_ary?: string | null;
+}
+
+/**
+ * One open weekday — mirrors core's `OpeningHours`.
+ *
+ * `weekday` is 0=Monday .. 6=Sunday (the API's convention, shared with
+ * `Availability.weekday`). A day the cabinet is closed is simply absent from
+ * the list, so "not present" is the single test for closed. `ranges` holds
+ * `["HH:MM", "HH:MM"]` pairs in the doctor's `timezone` — two of them is the
+ * norm, since cabinets here almost always break at midday.
+ */
+export interface OpeningHours {
+  weekday: number;
+  ranges: [string, string][];
 }
 
 /**
@@ -22,11 +48,35 @@ export interface Doctor {
   photo_url: string | null;
   address: string | null;
   city: string | null;
+  /** Neighbourhood — the more precise locality for JSON-LD and local search. */
+  district: string | null;
   lat: number | null;
   lng: number | null;
   consultation_fee: number | null;
   languages: string[];
+  /** IANA zone the `opening_hours` wall-clock times are expressed in. */
+  timezone: string;
   verification_status: string;
+  /** UNCLAIMED pages show a claim/removal banner. */
+  claim_status: string;
+  /**
+   * False when the doctor's subscription has lapsed. The page, the QR code and
+   * the call/WhatsApp buttons keep working either way — only online booking is
+   * switched off, because a printed plaque outlives a subscription.
+   */
+  booking_enabled: boolean;
+  /**
+   * Public cabinet contact. Never the doctor's login phone — these are the
+   * numbers printed on the page, and they drive its primary CTAs.
+   */
+  phone_fixe: string | null;
+  phone_mobile: string | null;
+  whatsapp: string | null;
+  opening_hours: OpeningHours[];
+  /** Accepted third-party payers as slugs: `["cnss", "cnops", ...]`. */
+  insurances: string[];
+  /** Cabinet advances the insurer's share instead of billing the patient in full. */
+  tiers_payant: boolean;
   specialties: SpecialtyRef[];
 }
 
@@ -53,15 +103,48 @@ export interface RatingSummary {
  * and the production build never hard-fails on a down backend.
  */
 export async function getDoctor(slug: string): Promise<Doctor | null> {
+  if (USE_FIXTURES) return fixtureDoctor(slug);
   try {
     const res = await fetch(
       `${API_URL}/api/v1/doctors/${encodeURIComponent(slug)}`,
-      { cache: 'no-store' },
+      // Cached and revalidated hourly, plus a per-doctor tag so an edit can be
+      // pushed live immediately via /api/revalidate. This page is a printed QR
+      // target and an SEO surface — re-fetching it on every scan wastes the CDN
+      // and makes the page as slow as the API's worst moment.
+      { next: { revalidate: 3600, tags: [doctorTag(slug)] } },
     );
     if (!res.ok) return null;
     return (await res.json()) as Doctor;
   } catch {
     return null;
+  }
+}
+
+/** Cache tag for one doctor's data; revalidated when their profile changes. */
+export function doctorTag(slug: string): string {
+  return `doctor:${slug}`;
+}
+
+/** Cache tag for the directory/city listings, invalidated by any profile change. */
+export const DOCTORS_TAG = 'doctors';
+
+/**
+ * Every public doctor slug — drives `generateStaticParams` on `/dr/[slug]`.
+ *
+ * Returns `[]` when the API is unreachable so a build never fails on a backend
+ * blip; the pages then render on demand instead of being prerendered.
+ */
+export async function getDoctorSlugs(): Promise<string[]> {
+  if (USE_FIXTURES) return FIXTURE_DOCTORS.map((d) => d.slug);
+  try {
+    const res = await fetch(`${API_URL}/api/v1/doctors/slugs`, {
+      next: { revalidate: 3600, tags: [DOCTORS_TAG] },
+    });
+    if (!res.ok) return [];
+    const slugs = await res.json();
+    return Array.isArray(slugs) ? (slugs as string[]) : [];
+  } catch {
+    return [];
   }
 }
 
@@ -73,10 +156,11 @@ export async function getDoctor(slug: string): Promise<Doctor | null> {
 export async function getDoctorRating(
   slug: string,
 ): Promise<RatingSummary | null> {
+  if (USE_FIXTURES) return fixtureRating(slug);
   try {
     const res = await fetch(
       `${API_URL}/api/v1/doctors/${encodeURIComponent(slug)}/reviews`,
-      { cache: 'no-store' },
+      { next: { revalidate: 3600, tags: [doctorTag(slug)] } },
     );
     if (!res.ok) return null;
     const reviews = (await res.json()) as Review[];

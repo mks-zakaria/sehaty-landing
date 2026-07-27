@@ -2,10 +2,30 @@
 
 Public, SEO-indexed marketing site for **Sehaty** — the front door for patients.
 
-This is **Phase 0** scaffolding: it serves the marketing home page and
-per-doctor public landing pages (the target of the QR code on the founder's
-sales brochure). Doctor data is currently **mocked** — no live API is required
-to build or run.
+It serves the marketing home page and per-doctor public landing pages (the
+target of the QR code on the founder's sales brochure). Doctor data comes from
+the Sehaty API (`NEXT_PUBLIC_API_URL`); a build never fails on an unreachable
+API, since a failed fetch renders `notFound()` rather than throwing.
+
+To work on the pages with **no API, database or Docker running**, use demo mode:
+
+```bash
+npm run dev:demo    # SEHATY_FIXTURES=1 next dev
+```
+
+That serves the four offline doctors in `lib/fixtures.ts` — deliberately uneven,
+so every rendering branch is covered by at least one of them:
+
+| Slug                | Exercises                                              |
+| ------------------- | ------------------------------------------------------ |
+| `dr-amina-bennani`  | everything filled in — the page to demo to a doctor     |
+| `dr-youssef-tazi`   | no WhatsApp line (falls back to the mobile), mornings   |
+| `dr-salma-alaoui`   | landline only, no hours, no insurers, no bio, no rating |
+| `dr-hamza-idrissi`  | no landline, open on Sunday, tiers payant               |
+
+Fixtures are opt-in via `SEHATY_FIXTURES=1` **and** hard-disabled when
+`NODE_ENV=production` — serving invented doctors from the real site would be far
+worse than a page that fails to load.
 
 ## Stack
 
@@ -19,11 +39,12 @@ to build or run.
 
 | Route            | Rendering              | Description                          |
 | ---------------- | ---------------------- | ------------------------------------ |
-| `/`              | Static                 | Marketing home + hero + CTA          |
-| `/dr/[slug]`     | SSG + on-demand (ISR)  | Per-doctor public landing page (SEO) |
+| `/`              | Dynamic                | Marketing home + hero + CTA          |
+| `/dr/[slug]`     | Dynamic (`force-dynamic`) | Per-doctor public landing page (SEO) |
 
-Known doctor slugs are pre-rendered at build time via `generateStaticParams`;
-unknown slugs render on demand (`dynamicParams = true`).
+Doctor pages currently render on every request. Moving them to `generateStaticParams`
++ ISR is tracked work — the live "open now" badge is already a client component
+so it keeps telling the truth once these pages are cached at the edge.
 
 ## Getting started
 
