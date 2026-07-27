@@ -7,6 +7,17 @@
 * **landing:** city routes, hours and CTAs, JSON-LD, sitemap and analytics ([#10](https://github.com/mks-zakaria/sehaty-landing/issues/10)) ([121eb1b](https://github.com/mks-zakaria/sehaty-landing/commit/121eb1bc21e67db5903be42eb02d71fba4968699))
 * **landing:** localize doctor values (fee, languages, city, specialties) in AR/Darija ([428924d](https://github.com/mks-zakaria/sehaty-landing/commit/428924df26f29dfe6e72143616730e5279078621))
 * **landing:** trilingual FR / AR / Darija with RTL ([f0ba6e1](https://github.com/mks-zakaria/sehaty-landing/commit/f0ba6e1314b2abc1042aeab39bf2586e57b74424))
+* **landing:** write the legal pages in Darija ([#12](https://github.com/mks-zakaria/sehaty-landing/issues/12)) ([b860b3d](https://github.com/mks-zakaria/sehaty-landing/commit/b860b3dcb0268baf7a55fdd75c218b329003aa7d))
+
+# [1.3.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.2.0...v1.3.0) (2026-07-27)
+
+
+### Features
+
+* **landing:** 2026 redesign (aurora hero, glass nav, dark mode, SEO) ([4e7863c](https://github.com/mks-zakaria/sehaty-landing/commit/4e7863c787546af492bfedcadc362a3ac49a54ed))
+* **landing:** city routes, hours and CTAs, JSON-LD, sitemap and analytics ([#10](https://github.com/mks-zakaria/sehaty-landing/issues/10)) ([121eb1b](https://github.com/mks-zakaria/sehaty-landing/commit/121eb1bc21e67db5903be42eb02d71fba4968699))
+* **landing:** localize doctor values (fee, languages, city, specialties) in AR/Darija ([428924d](https://github.com/mks-zakaria/sehaty-landing/commit/428924df26f29dfe6e72143616730e5279078621))
+* **landing:** trilingual FR / AR / Darija with RTL ([f0ba6e1](https://github.com/mks-zakaria/sehaty-landing/commit/f0ba6e1314b2abc1042aeab39bf2586e57b74424))
 
 # [1.3.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.2.0...v1.3.0) (2026-07-21)
 
