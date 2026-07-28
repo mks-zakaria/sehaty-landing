@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.7.0...v1.8.0) (2026-07-28)
+
+
+### Features
+
+* **landing:** cover imported doctor listings in the privacy policy ([#16](https://github.com/mks-zakaria/sehaty-landing/issues/16)) ([4bc6f5f](https://github.com/mks-zakaria/sehaty-landing/commit/4bc6f5f8f1b3031649d4880568580c87024ec7f7))
+
 # [1.7.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.6.0...v1.7.0) (2026-07-28)
 
 
