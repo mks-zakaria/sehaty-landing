@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CONTACT_EMAIL } from '@/lib/env';
 import type { Metadata, ResolvingMetadata } from 'next';
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
@@ -145,7 +146,7 @@ const fr: LegalContent = {
       <h2>11. Contact</h2>
       <p>
         Pour toute question relative à ces Conditions, contactez-nous à{' '}
-        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </>
   ),
@@ -270,7 +271,7 @@ const ar: LegalContent = {
       <h2>11. الاتصال</h2>
       <p>
         لأي سؤال يتعلّق بهذه الشروط، راسلنا على{' '}
-        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </>
   ),
@@ -390,7 +391,7 @@ const ary: LegalContent = {
       <h2>11. الاتصال</h2>
       <p>
         إلا عندك شي سؤال على هاد الشروط، راسلنا على{' '}
-        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </>
   ),

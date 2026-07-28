@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MODERATION_EMAIL } from '@/lib/env';
 import type { Metadata, ResolvingMetadata } from 'next';
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
@@ -55,7 +56,7 @@ const fr: LegalContent = {
         <li>via le lien de signalement associé à l’avis&nbsp;; ou</li>
         <li>
           par e-mail à{' '}
-          <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a> en
+          <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a> en
           indiquant l’avis concerné et le motif.
         </li>
       </ul>
@@ -89,7 +90,7 @@ const fr: LegalContent = {
       <h2>6. Contact</h2>
       <p>
         Pour toute question relative au droit de réponse ou à une contestation,
-        écrivez à <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
+        écrivez à <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>.
       </p>
     </>
   ),
@@ -137,7 +138,7 @@ const ar: LegalContent = {
         <li>عبر رابط التبليغ المرتبط بالرأي&nbsp;؛ أو</li>
         <li>
           عبر البريد الإلكتروني على{' '}
-          <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a> مع
+          <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a> مع
           تحديد الرأي المعني والسبب.
         </li>
       </ul>
@@ -168,7 +169,7 @@ const ar: LegalContent = {
       <h2>6. الاتصال</h2>
       <p>
         لأي سؤال يتعلّق بحق الرد أو باعتراض، راسلنا على{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>.
       </p>
     </>
   ),
@@ -216,7 +217,7 @@ const ary: LegalContent = {
         <li>من رابط التبليغ لي كاين حدا الرأي&nbsp;؛ ولا</li>
         <li>
           بالإيميل على{' '}
-          <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a> وقول
+          <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a> وقول
           لينا أشمن رأي وعلاش.
         </li>
       </ul>
@@ -248,7 +249,7 @@ const ary: LegalContent = {
       <h2>6. الاتصال</h2>
       <p>
         إلا عندك شي سؤال على حق الرد ولا على اعتراض، راسلنا على{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>.
       </p>
     </>
   ),

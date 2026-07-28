@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CONTACT_EMAIL } from '@/lib/env';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary } from '@/lib/dictionaries';
 
@@ -65,10 +66,10 @@ export async function LegalShell({
         <p>
           {t.legal.contactQuestion}{' '}
           <a
-            href="mailto:contact@sehaty.ma"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="font-medium text-brand hover:text-brand-dark"
           >
-            contact@sehaty.ma
+            {CONTACT_EMAIL}
           </a>
           .
         </p>

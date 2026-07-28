@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CONTACT_EMAIL } from '@/lib/env';
 import type { Locale } from '@/lib/i18n';
 
 interface UnclaimedBannerProps {
@@ -28,8 +29,8 @@ interface UnclaimedBannerProps {
  */
 export function UnclaimedBanner({ slug, locale, labels }: UnclaimedBannerProps) {
   const subject = encodeURIComponent(`Sehaty — ${slug}`);
-  const claimHref = `mailto:contact@sehaty.ma?subject=${subject}%20(revendication)`;
-  const removalHref = `mailto:contact@sehaty.ma?subject=${subject}%20(retrait)`;
+  const claimHref = `mailto:${CONTACT_EMAIL}?subject=${subject}%20(revendication)`;
+  const removalHref = `mailto:${CONTACT_EMAIL}?subject=${subject}%20(retrait)`;
 
   return (
     <aside

@@ -37,3 +37,22 @@ export function cityUrl(city: string): string {
 export function citySpecialtyUrl(city: string, specialty: string): string {
   return `/${encodeURIComponent(city)}/${encodeURIComponent(specialty)}`;
 }
+
+/**
+ * Mailboxes printed on public pages: the removal address on every unclaimed
+ * doctor listing, and the data-rights address in the privacy policy.
+ *
+ * Centralised because these are the addresses a doctor uses to exercise a legal
+ * right, so they must always resolve to a mailbox we actually read. They were
+ * scattered across six files pointing at `sehaty.ma` — a domain registered to a
+ * third party since 2017, with live MX. Mail sent to ask for a listing to be
+ * removed was being delivered to someone else's server.
+ *
+ * Set these the day the real domain has mailboxes: one edit, not sixty.
+ */
+export const CONTACT_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'contact@sehaty.ma';
+export const PRIVACY_EMAIL =
+  process.env.NEXT_PUBLIC_PRIVACY_EMAIL ?? 'privacy@sehaty.ma';
+export const MODERATION_EMAIL =
+  process.env.NEXT_PUBLIC_MODERATION_EMAIL ?? 'moderation@sehaty.ma';
