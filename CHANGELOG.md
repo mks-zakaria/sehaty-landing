@@ -1,3 +1,10 @@
+## [1.8.2](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.1...v1.8.2) (2026-07-28)
+
+
+### Bug Fixes
+
+* **landing:** make the badge rule explicit and test it ([#19](https://github.com/mks-zakaria/sehaty-landing/issues/19)) ([2faddd3](https://github.com/mks-zakaria/sehaty-landing/commit/2faddd393e0bd3cfcafba2195c3193c717080fe1))
+
 ## [1.8.1](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.0...v1.8.1) (2026-07-28)
 
 
