@@ -34,7 +34,8 @@ const fr: LegalContent = {
 
       <h2>1. Responsable du traitement</h2>
       <p>
-        Le responsable du traitement des données est Sehaty. Pour toute question
+        Le responsable du traitement des données est <strong>Agrogo SARL</strong>,
+        société éditrice de Sehaty. Pour toute question
         relative à vos données, contactez-nous à{' '}
         <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
       </p>
@@ -93,6 +94,42 @@ const fr: LegalContent = {
         traitement de données sensibles fait l’objet des formalités requises
         auprès de la CNDP. Vous pouvez retirer votre consentement à tout moment,
         sans que cela n’affecte la licéité des traitements déjà effectués.
+      </p>
+
+      <h2 id="fiches-importees">4 bis. Fiches de médecins publiées sans inscription</h2>
+      <p>
+        Une partie des fiches professionnelles publiées sur Sehaty a été
+        constituée à partir d’<strong>annuaires professionnels publics</strong>{' '}
+        (pages jaunes et annuaires médicaux en ligne), avant tout contact avec
+        le médecin concerné. Ces fiches sont signalées comme{' '}
+        <strong>non revendiquées</strong> et ne contiennent que des données
+        professionnelles déjà publiques&nbsp;: nom, spécialité, adresse du
+        cabinet et numéro de téléphone professionnel. Elles ne contiennent{' '}
+        <strong>aucune donnée de santé ni aucune donnée personnelle privée</strong>.
+      </p>
+      <p>
+        La base légale de ce traitement est l’<strong>intérêt légitime</strong>{' '}
+        de constituer un annuaire médical utile aux patients, portant sur des
+        données professionnelles déjà rendues publiques par le praticien ou par
+        des annuaires tiers. Ce traitement ne repose pas sur votre consentement,
+        puisqu’il a lieu avant tout contact&nbsp;: c’est précisément pourquoi le
+        droit d’opposition ci-dessous est inconditionnel.
+      </p>
+      <p>
+        <strong>Vous êtes médecin et votre fiche est publiée&nbsp;?</strong>{' '}
+        Chaque fiche non revendiquée porte, en haut de page, deux liens
+        directs&nbsp;: en revendiquer la propriété pour la corriger, ou en{' '}
+        <strong>demander le retrait</strong>. Le retrait est de droit, sans
+        justification à fournir, et n’est pas conditionné à un échange
+        commercial. Une fiche retirée n’est pas seulement dépubliée&nbsp;: elle
+        est marquée de façon permanente afin qu’un import ultérieur ne puisse
+        pas la republier.
+      </p>
+      <p>
+        Vous pouvez également écrire à{' '}
+        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a> en indiquant le
+        nom figurant sur la fiche. Nous indiquons sur demande la{' '}
+        <strong>source</strong> exacte dont provient chaque information publiée.
       </p>
 
       <h2>5. Caractère sensible des données de santé</h2>
@@ -200,7 +237,8 @@ const ar: LegalContent = {
 
       <h2>1. المسؤول عن المعالجة</h2>
       <p>
-        المسؤول عن معالجة البيانات هو صحتي. لأي سؤال يتعلّق ببياناتك، راسلنا على{' '}
+        المسؤول عن معالجة البيانات هو <strong>Agrogo SARL</strong>، الشركة
+        الناشرة لصحتي. لأي سؤال يتعلّق ببياناتك، راسلنا على{' '}
         <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
       </p>
 
@@ -253,6 +291,35 @@ const ar: LegalContent = {
         وعندما يقتضي القانون ذلك، تخضع معالجة البيانات الحساسة للإجراءات المطلوبة
         لدى اللجنة الوطنية (CNDP). ويمكنك سحب موافقتك في أي وقت، دون أن يؤثّر ذلك
         على مشروعية المعالجات التي تمت من قبل.
+      </p>
+
+      <h2 id="fiches-importees-ar">4 مكرر. صفحات الأطباء المنشورة دون تسجيل</h2>
+      <p>
+        جزء من الصفحات المهنية المنشورة على صحّتي تم إعداده انطلاقًا من{' '}
+        <strong>أدلة مهنية عمومية</strong> (الصفحات الصفراء والأدلة الطبية على
+        الإنترنت)، قبل أي اتصال بالطبيب المعني. هذه الصفحات مُعلَّمة بأنها{' '}
+        <strong>غير مُطالَب بها</strong>، ولا تتضمّن سوى معطيات مهنية عمومية
+        أصلًا&nbsp;: الاسم، التخصص، عنوان العيادة ورقم الهاتف المهني. ولا
+        تتضمّن <strong>أي بيانات صحية ولا أي معطيات شخصية خاصة</strong>.
+      </p>
+      <p>
+        الأساس القانوني لهذه المعالجة هو <strong>المصلحة المشروعة</strong> في
+        إنشاء دليل طبي مفيد للمرضى، ويتعلّق بمعطيات مهنية سبق أن جُعلت عمومية.
+        هذه المعالجة لا تقوم على موافقتكم لأنها تسبق أي اتصال — ولهذا بالضبط
+        فإنّ حق الاعتراض أدناه غير مشروط.
+      </p>
+      <p>
+        <strong>أنتم طبيب وصفحتكم منشورة؟</strong> كل صفحة غير مُطالَب بها تحمل
+        في أعلاها رابطين مباشرين&nbsp;: المطالبة بملكيتها لتصحيحها، أو{' '}
+        <strong>طلب سحبها</strong>. السحب حق مكفول، دون تبرير، وغير مشروط بأي
+        تعامل تجاري. والصفحة المسحوبة لا تُزال فقط من النشر، بل تُعلَّم بشكل دائم
+        حتى لا يعيد أي استيراد لاحق نشرها.
+      </p>
+      <p>
+        يمكنكم أيضًا مراسلتنا على{' '}
+        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a> مع ذكر الاسم
+        الوارد في الصفحة. ونبيّن عند الطلب <strong>المصدر</strong> الدقيق لكل
+        معلومة منشورة.
       </p>
 
       <h2>5. الطابع الحساس للبيانات الصحية</h2>
@@ -349,7 +416,8 @@ const ary: LegalContent = {
 
       <h2>1. شكون المسؤول على المعالجة</h2>
       <p>
-        المسؤول على معالجة البيانات هو صحتي. إلا عندك شي سؤال على البيانات
+        المسؤول على معالجة البيانات هو <strong>Agrogo SARL</strong>، الشركة
+        اللي كتنشر صحتي. إلا عندك شي سؤال على البيانات
         ديالك، راسلنا على{' '}
         <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
       </p>
@@ -403,6 +471,35 @@ const ary: LegalContent = {
         معالجة البيانات الحسّاسة كتخضع للمساطر المطلوبة عند اللجنة الوطنية
         (CNDP). وتقدر تسحب الموافقة ديالك فأي وقت، بلا ما يأثّر هادشي على
         المعالجات لي دازو من قبل.
+      </p>
+
+      <h2>4 مكرر. صفحات الأطباء اللي تنشرات بلا تسجيل</h2>
+      <p>
+        شي حصة من الصفحات المهنية اللي كاينة ف صحّتي تجمعات من{' '}
+        <strong>أدلة مهنية عمومية</strong> (الصفحات الصفراء والأدلة الطبية
+        أونلاين)، قبل ما نتواصلو مع الطبيب. هاد الصفحات معلّمين بللي{' '}
+        <strong>ماشي مطالَب بيهم</strong>، وفيهم غير معلومات مهنية اللي أصلًا
+        عمومية&nbsp;: السمية، التخصص، عنوان الكابيني ورقم التيليفون ديال
+        الخدمة. ماكاين فيهم <strong>حتى معلومة صحية ولا معطى شخصي خاص</strong>.
+      </p>
+      <p>
+        الأساس القانوني ديال هادشي هو <strong>المصلحة المشروعة</strong> باش
+        نديرو دليل طبي كينفع المرضى، وكيخص معلومات مهنية اللي أصلًا ولّات
+        عمومية. هادشي ماكيتبناش على الموافقة ديالك حيت كيوقع قبل أي اتصال —
+        وعلاش حق الاعتراض اللي تحت ماعندو حتى شرط.
+      </p>
+      <p>
+        <strong>نتا طبيب والصفحة ديالك منشورة؟</strong> كل صفحة ماشي مطالَب بيها
+        فيها فوق جوج روابط&nbsp;: تطالب بيها باش تصلّحها، ولا{' '}
+        <strong>تطلب تسحابها</strong>. السحب حق ديالك، بلا ما تبرّر، وماشي
+        مربوط بشي تعامل تجاري. والصفحة اللي تسحبات ماكتّمحاش غير من النشر، بل
+        كتعلّم بشكل دائم باش حتى استيراد جاي ماينشرهاش من جديد.
+      </p>
+      <p>
+        تقدر تكتب لينا ف{' '}
+        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a> وتعطينا السمية
+        اللي فالصفحة. وكنبيّنو لك إلا طلبتي <strong>المصدر</strong> بالضبط ديال
+        كل معلومة منشورة.
       </p>
 
       <h2>5. البيانات الصحية حسّاسة</h2>
