@@ -191,3 +191,23 @@ describe('directionsHref precision', () => {
     );
   });
 });
+
+describe('verification badge rule', () => {
+  // The rule in one place: only VERIFIED badges. LISTED is a page published
+  // from a public directory — visible, searchable, and making no claim about a
+  // licence anyone checked.
+  const badges = (status: string) => status.toUpperCase() === 'VERIFIED';
+
+  it('badges a doctor whose licence was checked', () => {
+    expect(badges('VERIFIED')).toBe(true);
+  });
+
+  it('never badges a merely listed doctor', () => {
+    expect(badges('LISTED')).toBe(false);
+  });
+
+  it('never badges a pending or rejected one', () => {
+    expect(badges('PENDING')).toBe(false);
+    expect(badges('REJECTED')).toBe(false);
+  });
+});

@@ -57,6 +57,11 @@ export function DoctorHeader({
   labels: { verified: string; reviews: (n: number) => string };
   locale: Locale;
 }) {
+  // Strict equality is load-bearing. Most pages are LISTED — published from a
+  // public directory, nobody spoken to — and they must render fully without the
+  // badge. Anything looser here re-badges several thousand doctors whose
+  // licences no one has seen, which is the platform's credibility spent for
+  // nothing.
   const isVerified = doctor.verification_status?.toUpperCase() === 'VERIFIED';
   const location = formatLocation(doctor.address, doctor.city, locale);
 
