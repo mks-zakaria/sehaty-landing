@@ -1,3 +1,10 @@
+## [1.8.1](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.0...v1.8.1) (2026-07-28)
+
+
+### Bug Fixes
+
+* **landing:** stop pointing crawlers at a sitemap on someone else's domain ([#18](https://github.com/mks-zakaria/sehaty-landing/issues/18)) ([84b7511](https://github.com/mks-zakaria/sehaty-landing/commit/84b7511350bb5ef946ad00e276c70baabeca83f2))
+
 # [1.8.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.7.0...v1.8.0) (2026-07-28)
 
 
