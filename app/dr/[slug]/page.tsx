@@ -377,7 +377,11 @@ export default async function DoctorPage({
                         </p>
                         {doctor.lat != null && doctor.lng != null && (
                           <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${doctor.lat},${doctor.lng}`}
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                              doctor.geo_precision === 'APPROXIMATE' && doctor.address
+                                ? `${doctor.address}, ${doctor.city ?? ''}`
+                                : `${doctor.lat},${doctor.lng}`,
+                            )}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand/5 dark:border-ink-700 dark:text-brand-light dark:hover:border-brand-light dark:hover:bg-brand-light/10"
@@ -396,6 +400,14 @@ export default async function DoctorPage({
                             </svg>
                             {t.viewOnMap}
                           </a>
+                        )}
+                        {/* An approximate pin is the quartier, not the door.
+                            Saying so is the difference between a useful hint
+                            and a patient standing in the wrong street. */}
+                        {doctor.geo_precision === 'APPROXIMATE' && (
+                          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                            {t.approximateLocation}
+                          </p>
                         )}
                       </section>
                     )}

@@ -44,6 +44,7 @@ export interface Dictionary {
     presentation: string;
     location: string;
     viewOnMap: string;
+    approximateLocation: string;
     sharePage: string;
     qrHint: string;
     qrAlt: string;
@@ -167,6 +168,8 @@ const fr: Dictionary = {
     presentation: 'Présentation',
     location: 'Localisation',
     viewOnMap: 'Voir sur la carte',
+    approximateLocation:
+      'Emplacement approximatif — appelez le cabinet pour l’adresse exacte.',
     sharePage: 'Partagez cette page',
     qrHint: 'Scannez ou affichez ce QR code pour ouvrir votre page Sehaty.',
     qrAlt: 'QR code vers cette page',
@@ -289,6 +292,7 @@ const ar: Dictionary = {
     presentation: 'نبذة',
     location: 'الموقع',
     viewOnMap: 'عرض على الخريطة',
+    approximateLocation: 'الموقع تقريبي — اتصلوا بالعيادة لمعرفة العنوان بالضبط.',
     sharePage: 'شارك هذه الصفحة',
     qrHint: 'امسح أو اعرض رمز QR هذا لفتح صفحتك على صحتي.',
     qrAlt: 'رمز QR لهذه الصفحة',
@@ -411,6 +415,7 @@ const ary: Dictionary = {
     presentation: 'تعريف',
     location: 'الموقع',
     viewOnMap: 'شوف فالخريطة',
+    approximateLocation: 'الموقع تقريبي — عيّط للكابيني باش تعرف العنوان بالضبط.',
     sharePage: 'شارك هاد الصفحة',
     qrHint: 'سكانّي ولا وري هاد الكود QR باش تحلّ الصفحة ديالك ف صحتي.',
     qrAlt: 'كود QR لهاد الصفحة',

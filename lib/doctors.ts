@@ -52,6 +52,12 @@ export interface Doctor {
   district: string | null;
   lat: number | null;
   lng: number | null;
+  /**
+   * How far to trust lat/lng. "APPROXIMATE" is a quartier centroid from
+   * geocoding a written address, so directions must use the address instead.
+   * null predates the field and is treated as exact.
+   */
+  geo_precision?: string | null;
   consultation_fee: number | null;
   languages: string[];
   /** IANA zone the `opening_hours` wall-clock times are expressed in. */

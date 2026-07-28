@@ -58,7 +58,7 @@ function IconPin() {
 export function ContactCtas({ doctor, labels, className = '' }: ContactCtasProps) {
   const tel = telHref(doctor.phone_fixe ?? doctor.phone_mobile);
   const whatsapp = whatsappHref(doctor.whatsapp ?? doctor.phone_mobile);
-  const directions = directionsHref(doctor.lat, doctor.lng, doctor.address);
+  const directions = directionsHref(doctor.lat, doctor.lng, doctor.address, doctor.geo_precision);
 
   if (!tel && !whatsapp && !directions) return null;
 
