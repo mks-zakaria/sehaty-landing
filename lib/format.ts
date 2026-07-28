@@ -115,12 +115,25 @@ export function whatsappHref(phone: string | null | undefined): string | null {
   return d ? `https://wa.me/${d}` : null;
 }
 
-/** Google Maps directions for a pin, falling back to a free-text address. */
+/**
+ * Google Maps directions for a pin, falling back to a free-text address.
+ *
+ * An APPROXIMATE pin is a quartier centroid produced by geocoding a written
+ * address — right neighbourhood, wrong door. Navigating to it would drop a
+ * patient somewhere confidently wrong, which is worse than the slightly fuzzy
+ * search Maps does on the written address. So the address wins whenever the
+ * coordinates are known to be approximate.
+ */
 export function directionsHref(
   lat: number | null | undefined,
   lng: number | null | undefined,
   address: string | null | undefined,
+  precision?: string | null,
 ): string | null {
+  const trustPin = lat != null && lng != null && precision !== 'APPROXIMATE';
+  if (!trustPin && address?.trim()) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+  }
   if (lat != null && lng != null) {
     return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
   }

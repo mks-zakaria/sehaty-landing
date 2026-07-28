@@ -160,3 +160,34 @@ describe('labels', () => {
     expect(insuranceLabel('mystery')).toBe('MYSTERY');
   });
 });
+
+describe('directionsHref precision', () => {
+  it('navigates to the pin when it is trustworthy', () => {
+    expect(directionsHref(33.589886, -7.603869, '12 Bd Zerktouni', 'EXACT')).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=33.589886,-7.603869',
+    );
+  });
+
+  it('prefers the written address when the pin is only a quartier centroid', () => {
+    // Every doctor in Errahma geocodes to the same town centroid. Navigating
+    // there would drop the patient confidently in the wrong place.
+    expect(
+      directionsHref(33.534334, -7.732284, 'Madinat Errahma, bloc U4, n°107', 'APPROXIMATE'),
+    ).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=Madinat%20Errahma%2C%20bloc%20U4%2C%20n%C2%B0107',
+    );
+  });
+
+  it('still uses an approximate pin when there is no address to fall back to', () => {
+    expect(directionsHref(33.534334, -7.732284, null, 'APPROXIMATE')).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=33.534334,-7.732284',
+    );
+  });
+
+  it('treats an unknown precision as trustworthy', () => {
+    // Points predating the column came from doctors' own profile edits.
+    expect(directionsHref(33.589886, -7.603869, '12 Bd Zerktouni', null)).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=33.589886,-7.603869',
+    );
+  });
+});
