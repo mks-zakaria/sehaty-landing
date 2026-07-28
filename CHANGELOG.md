@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.6.0...v1.7.0) (2026-07-28)
+
+
+### Features
+
+* **landing:** never navigate a patient to an approximate pin ([#15](https://github.com/mks-zakaria/sehaty-landing/issues/15)) ([d37f96a](https://github.com/mks-zakaria/sehaty-landing/commit/d37f96a5bafcda29ae608b039d9f81d73872b81e))
+
 # [1.6.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.5.0...v1.6.0) (2026-07-27)
 
 
