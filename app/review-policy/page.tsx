@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MODERATION_EMAIL } from '@/lib/env';
 import type { Metadata, ResolvingMetadata } from 'next';
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
@@ -82,7 +83,7 @@ const fr: LegalContent = {
       <p>
         Tout avis publié peut être <strong>signalé</strong> s’il enfreint cette
         politique, via le lien de signalement associé à l’avis ou par e-mail à{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>. Nous
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>. Nous
         examinons chaque signalement et pouvons retirer un avis non conforme.
         Nous nous efforçons de traiter les signalements dans un{' '}
         <strong>délai de quelques jours ouvrés</strong>.
@@ -98,7 +99,7 @@ const fr: LegalContent = {
       <h2>7. Contact</h2>
       <p>
         Pour toute question sur cette politique, écrivez à{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>.
       </p>
     </>
   ),
@@ -166,7 +167,7 @@ const ar: LegalContent = {
       <p>
         يمكن <strong>التبليغ</strong> عن أي رأي منشور إذا خالف هذه السياسة، عبر
         رابط التبليغ المرتبط بالرأي أو عبر البريد الإلكتروني على{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>. نفحص كل
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>. نفحص كل
         تبليغ ويمكننا سحب رأي غير مطابق. ونحرص على معالجة التبليغات في{' '}
         <strong>أجل بضعة أيام عمل</strong>.
       </p>
@@ -181,7 +182,7 @@ const ar: LegalContent = {
       <h2>7. الاتصال</h2>
       <p>
         لأي سؤال حول هذه السياسة، راسلنا على{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>.
       </p>
     </>
   ),
@@ -249,7 +250,7 @@ const ary: LegalContent = {
       <p>
         تقدر <strong>تبلّغ</strong> على أي رأي منشور إلا خرج على هاد السياسة، من
         رابط التبليغ لي حدا الرأي ولا بالإيميل على{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>. كنشوفو
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>. كنشوفو
         كل تبليغ وكنقدرو نحيّدو رأي ماشي موافق. وكنحاولو نعالجو التبليغات ف{' '}
         <strong>شي أيام ديال الخدمة</strong>.
       </p>
@@ -264,7 +265,7 @@ const ary: LegalContent = {
       <h2>7. الاتصال</h2>
       <p>
         إلا عندك شي سؤال على هاد السياسة، راسلنا على{' '}
-        <a href="mailto:moderation@sehaty.ma">moderation@sehaty.ma</a>.
+        <a href={`mailto:${MODERATION_EMAIL}`}>{MODERATION_EMAIL}</a>.
       </p>
     </>
   ),

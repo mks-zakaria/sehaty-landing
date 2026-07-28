@@ -1,4 +1,5 @@
 import type { Metadata, ResolvingMetadata } from 'next';
+import { CONTACT_EMAIL, PRIVACY_EMAIL } from '@/lib/env';
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalShell';
 import type { Locale } from '@/lib/i18n';
@@ -37,7 +38,7 @@ const fr: LegalContent = {
         Le responsable du traitement des données est <strong>Agrogo SARL</strong>,
         société éditrice de Sehaty. Pour toute question
         relative à vos données, contactez-nous à{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
 
       <h2>2. Données que nous collectons</h2>
@@ -127,7 +128,7 @@ const fr: LegalContent = {
       </p>
       <p>
         Vous pouvez également écrire à{' '}
-        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a> en indiquant le
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> en indiquant le
         nom figurant sur la fiche. Nous indiquons sur demande la{' '}
         <strong>source</strong> exacte dont provient chaque information publiée.
       </p>
@@ -196,7 +197,7 @@ const fr: LegalContent = {
       <h2>10. Comment exercer vos droits</h2>
       <p>
         Pour exercer ces droits, écrivez-nous à{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a> en précisant
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> en précisant
         votre demande. Nous pourrons vous demander un justificatif d’identité
         afin de protéger votre compte, et nous répondons dans les délais prévus
         par la loi. Vous pouvez également saisir la <strong>CNDP</strong> si vous
@@ -212,7 +213,7 @@ const fr: LegalContent = {
       <h2>12. Contact</h2>
       <p>
         Pour toute question relative à vos données personnelles, contactez-nous
-        à <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+        à <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
     </>
   ),
@@ -239,7 +240,7 @@ const ar: LegalContent = {
       <p>
         المسؤول عن معالجة البيانات هو <strong>Agrogo SARL</strong>، الشركة
         الناشرة لصحتي. لأي سؤال يتعلّق ببياناتك، راسلنا على{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
 
       <h2>2. البيانات التي نجمعها</h2>
@@ -317,7 +318,7 @@ const ar: LegalContent = {
       </p>
       <p>
         يمكنكم أيضًا مراسلتنا على{' '}
-        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a> مع ذكر الاسم
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> مع ذكر الاسم
         الوارد في الصفحة. ونبيّن عند الطلب <strong>المصدر</strong> الدقيق لكل
         معلومة منشورة.
       </p>
@@ -376,7 +377,7 @@ const ar: LegalContent = {
       <h2>10. كيف تمارس حقوقك</h2>
       <p>
         لممارسة هذه الحقوق، راسلنا على{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a> مع توضيح طلبك.
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> مع توضيح طلبك.
         وقد نطلب منك ما يثبت هويتك من أجل حماية حسابك، ونجيب في الآجال التي ينصّ
         عليها القانون. ويمكنك أيضًا اللجوء إلى <strong>اللجنة الوطنية (CNDP)</strong>{' '}
         إذا رأيت أن حقوقك غير محترمة.
@@ -391,7 +392,7 @@ const ar: LegalContent = {
       <h2>12. الاتصال</h2>
       <p>
         لأي سؤال يتعلّق ببياناتك الشخصية، راسلنا على{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
     </>
   ),
@@ -419,7 +420,7 @@ const ary: LegalContent = {
         المسؤول على معالجة البيانات هو <strong>Agrogo SARL</strong>، الشركة
         اللي كتنشر صحتي. إلا عندك شي سؤال على البيانات
         ديالك، راسلنا على{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
 
       <h2>2. شنو البيانات لي كنجمعو</h2>
@@ -497,7 +498,7 @@ const ary: LegalContent = {
       </p>
       <p>
         تقدر تكتب لينا ف{' '}
-        <a href="mailto:contact@sehaty.ma">contact@sehaty.ma</a> وتعطينا السمية
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> وتعطينا السمية
         اللي فالصفحة. وكنبيّنو لك إلا طلبتي <strong>المصدر</strong> بالضبط ديال
         كل معلومة منشورة.
       </p>
@@ -556,7 +557,7 @@ const ary: LegalContent = {
       <h2>10. كيفاش تمارس الحقوق ديالك</h2>
       <p>
         باش تمارس هاد الحقوق، راسلنا على{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a> وقول لينا شنو
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> وقول لينا شنو
         بغيتي. ويمكن نطلبو منك شي حاجة تثبت الهوية ديالك باش نحميو الحساب
         ديالك، وكنجاوبو ف الآجال لي كينصّ عليهم القانون. وتقدر تمشي حتى عند{' '}
         <strong>اللجنة الوطنية (CNDP)</strong> إلا شفتي بلي الحقوق ديالك ما
@@ -571,7 +572,7 @@ const ary: LegalContent = {
       <h2>12. الاتصال</h2>
       <p>
         إلا عندك شي سؤال على البيانات الشخصية ديالك، راسلنا على{' '}
-        <a href="mailto:privacy@sehaty.ma">privacy@sehaty.ma</a>.
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
     </>
   ),
