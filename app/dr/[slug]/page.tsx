@@ -202,6 +202,7 @@ export default async function DoctorPage({
               isThisYou: t.isThisYou,
               claimIt: t.claimIt,
               requestRemoval: t.requestRemoval,
+              whyPublished: t.whyPublished,
             }}
           />
         )}

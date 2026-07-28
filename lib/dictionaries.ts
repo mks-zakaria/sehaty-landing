@@ -65,6 +65,7 @@ export interface Dictionary {
     isThisYou: string;
     claimIt: string;
     requestRemoval: string;
+    whyPublished: string;
     bookingUnavailable: string;
     callInstead: string;
     equipment: string;
@@ -190,6 +191,7 @@ const fr: Dictionary = {
     isThisYou: 'Cette page a été créée à partir d’informations professionnelles publiques.',
     claimIt: 'Vous êtes ce médecin ? Réclamez cette page',
     requestRemoval: 'Demander le retrait',
+    whyPublished: 'Pourquoi cette page existe',
     bookingUnavailable: 'Réservation en ligne indisponible',
     callInstead: 'Contactez directement le cabinet par téléphone ou WhatsApp.',
     equipment: 'Équipement du cabinet',
@@ -313,6 +315,7 @@ const ar: Dictionary = {
     isThisYou: 'أُنشئت هذه الصفحة انطلاقاً من معلومات مهنية عمومية.',
     claimIt: 'هل أنت هذا الطبيب؟ طالِب بهذه الصفحة',
     requestRemoval: 'طلب الحذف',
+    whyPublished: 'لماذا توجد هذه الصفحة',
     bookingUnavailable: 'الحجز عبر الإنترنت غير متاح',
     callInstead: 'اتصل بالعيادة مباشرة عبر الهاتف أو واتساب.',
     equipment: 'تجهيزات العيادة',
@@ -436,6 +439,7 @@ const ary: Dictionary = {
     isThisYou: 'هاد الصفحة تدارت من معلومات مهنية عمومية.',
     claimIt: 'واش نتا هو هاد الطبيب؟ طالب بهاد الصفحة',
     requestRemoval: 'طلب الحذف',
+    whyPublished: 'علاش كاينة هاد الصفحة',
     bookingUnavailable: 'الحجز أونلاين ماكاينش دابا',
     callInstead: 'عيّط للكابيني نيشان ولا سيفط واتساب.',
     equipment: 'التجهيزات ديال الكابيني',

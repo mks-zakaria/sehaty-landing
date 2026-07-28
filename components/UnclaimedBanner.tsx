@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
 
 interface UnclaimedBannerProps {
@@ -8,6 +9,7 @@ interface UnclaimedBannerProps {
     isThisYou: string;
     claimIt: string;
     requestRemoval: string;
+    whyPublished: string;
   };
 }
 
@@ -53,6 +55,14 @@ export function UnclaimedBanner({ slug, locale, labels }: UnclaimedBannerProps) 
         >
           {labels.requestRemoval}
         </a>
+        {/* The doctor reading this banner is exactly the person entitled to an
+            explanation, and the footer is a long way down a long page. */}
+        <Link
+          href="/privacy#fiches-importees"
+          className="font-semibold text-amber-900/70 underline underline-offset-2 hover:no-underline dark:text-amber-200/70"
+        >
+          {labels.whyPublished}
+        </Link>
       </div>
     </aside>
   );
