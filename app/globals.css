@@ -3,12 +3,17 @@
 @tailwind utilities;
 
 :root {
+  /* Which palette the browser paints *native* controls with. Selects, scrollbars
+     and date pickers are drawn by the OS, not by our CSS, so without this they
+     stay light on a dark page. */
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #1b3d5e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --background: #0b1624;
     --foreground: #e2e8f0;
   }
