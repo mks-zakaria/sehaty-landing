@@ -1,3 +1,10 @@
+## [1.8.3](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.2...v1.8.3) (2026-07-29)
+
+
+### Bug Fixes
+
+* **landing:** declare color-scheme so native controls follow the theme ([#20](https://github.com/mks-zakaria/sehaty-landing/issues/20)) ([5bfd8d2](https://github.com/mks-zakaria/sehaty-landing/commit/5bfd8d28cff7d59a0161c7af4d4023daf748e1f5))
+
 ## [1.8.2](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.1...v1.8.2) (2026-07-28)
 
 
