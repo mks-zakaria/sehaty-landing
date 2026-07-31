@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.3...v1.9.0) (2026-07-31)
+
+
+### Features
+
+* **landing:** the blog, and four designs for a doctor's page ([#21](https://github.com/mks-zakaria/sehaty-landing/issues/21)) ([5418071](https://github.com/mks-zakaria/sehaty-landing/commit/54180710d3ab0038746e6abb3bb30dcc0df7eee3))
+
 ## [1.8.3](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.2...v1.8.3) (2026-07-29)
 
 
