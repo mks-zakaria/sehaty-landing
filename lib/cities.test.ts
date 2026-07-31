@@ -21,7 +21,14 @@ describe('reserved segments', () => {
   it('rejects the real root pages so they are never generated as cities', () => {
     // Next resolves /privacy before /[city] anyway, but generating it here
     // would emit the same path twice and split its ranking signal.
-    for (const segment of ['dr', 'privacy', 'terms', 'review-policy', 'right-of-reply']) {
+    for (const segment of [
+      'dr',
+      'blog',
+      'privacy',
+      'terms',
+      'review-policy',
+      'right-of-reply',
+    ]) {
       expect(isReservedSegment(segment)).toBe(true);
     }
   });

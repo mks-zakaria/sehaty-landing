@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getCities, getCitySpecialties, isReservedSegment } from '@/lib/cities';
+import { getArticles, MAX_ARTICLES } from '@/lib/articles';
 import { getDoctorSlugs } from '@/lib/doctors';
 import { SITE_URL } from '@/lib/env';
 
@@ -22,9 +23,12 @@ const base = SITE_URL.replace(/\/$/, '');
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
-  const [cities, doctorSlugs] = await Promise.all([
+  const [cities, doctorSlugs, articles] = await Promise.all([
     getCities(),
     getDoctorSlugs(),
+    // The API's ceiling. Past 200 published articles this sitemap starts
+    // truncating and the list endpoint needs paging before it can grow.
+    getArticles({ limit: MAX_ARTICLES }),
   ]);
 
   const browsable = cities.filter((city) => !isReservedSegment(city.slug));
@@ -63,6 +67,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${base}/dr/${slug}`,
       lastModified,
       changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    })),
+    // The articles are the only pages here that can rank on a condition rather
+    // than a place, so they sit alongside the doctor pages rather than below the
+    // legal ones. The index is listed too: it is what links them together.
+    {
+      url: `${base}/blog`,
+      lastModified,
+      changeFrequency: 'daily' as const,
+      priority: 0.8,
+    },
+    ...articles.map((article) => ({
+      url: `${base}/blog/${article.slug}`,
+      lastModified: article.published_at ? new Date(article.published_at) : lastModified,
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     ...['/terms', '/privacy', '/review-policy', '/right-of-reply'].map((path) => ({

@@ -115,6 +115,7 @@ export async function getCityDoctors(
  */
 export const RESERVED_SEGMENTS = new Set([
   'dr',
+  'blog',
   'privacy',
   'terms',
   'review-policy',

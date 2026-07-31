@@ -109,6 +109,14 @@ export interface FaqItem {
 export interface LandingConfig {
   template: string;
   template_is_default: boolean;
+  /**
+   * Which design the template is built with ("classic", "editorial",
+   * "compact", "clinique") — see `./layouts`. Always present; unlike the paid
+   * content fields it is served on a free page too, because the design is the
+   * directory's own look rather than something the doctor is renting.
+   */
+  layout: string;
+  layout_is_default: boolean;
   accent: string | null;
   section_order: string[];
   services: ServiceItem[];

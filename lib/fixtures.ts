@@ -90,9 +90,11 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     insurances: ['cnss', 'cnops', 'amo', 'saham'],
     tiers_payant: true,
     landing: {
-      // The showcase: paid tier, own acts, prices and colour.
+      // The showcase: paid tier, own acts, prices and colour, editorial design.
       template: 'dentistry',
       template_is_default: true,
+      layout: 'editorial',
+      layout_is_default: false,
       accent: '#0f8a86',
       section_order: [],
       services: [
@@ -145,9 +147,12 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     insurances: ['cnss', 'amo', 'axa', 'wafa'],
     tiers_payant: false,
     landing: {
-      // Free tier on the cardiology template: right shape, no own content.
+      // Free tier on the cardiology template: right shape, no own content —
+      // and a design anyway, which a free page keeps.
       template: 'cardiology',
       template_is_default: true,
+      layout: 'clinique',
+      layout_is_default: false,
       accent: null,
       section_order: [],
       services: [],
@@ -184,9 +189,11 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     insurances: [],
     tiers_payant: false,
     landing: {
-      // Sparse + free, on the default template.
+      // Sparse + free, on the default template, phone-first design.
       template: 'general',
       template_is_default: true,
+      layout: 'compact',
+      layout_is_default: false,
       accent: null,
       section_order: [],
       services: [],
@@ -231,6 +238,9 @@ export const FIXTURE_DOCTORS: Doctor[] = [
     landing: {
       template: 'general',
       template_is_default: true,
+      // Nobody picked: the design every imported page already has.
+      layout: 'classic',
+      layout_is_default: true,
       accent: null,
       section_order: [],
       services: [],

@@ -36,6 +36,45 @@ export interface Dictionary {
     reviewPolicy: string;
     rightOfReply: string;
   };
+  blog: {
+    /** "Questions santé" — the index heading and the nav label. */
+    heading: string;
+    subtitle: string;
+    readMore: string;
+    empty: string;
+    /** "Validé par" — introduces the doctors who put their name to the article. */
+    validatedBy: string;
+    author: string;
+    validated: string;
+    rectified: string;
+    enriched: string;
+    sources: string;
+    /** The line that stops a reader treating an article as a consultation. */
+    disclaimer: string;
+    backToBlog: string;
+    seeProfile: string;
+    /** "Cet article vous a-t-il aidé ?" and the tally under it. */
+    voteQuestion: string;
+    voteYes: string;
+    voteNo: string;
+    voteThanks: string;
+    /**
+     * Template, not a function: this crosses into a client component, and React
+     * cannot serialize a function across that boundary. `{helpful}` and
+     * `{total}` are substituted there.
+     */
+    /**
+     * Template, not a function: this crosses into a client component and React
+     * cannot serialize a function across that boundary. `{helpful}` and
+     * `{total}` are substituted there.
+     *
+     * Phrased with no counted noun on purpose — "1 lecteurs" needs plural
+     * agreement a template cannot do, and Arabic has more plural forms than
+     * French does.
+     */
+    voteTally: string;
+    voteFailed: string;
+  };
   doctor: {
     officialPage: string;
     fee: string;
@@ -160,6 +199,29 @@ const fr: Dictionary = {
     privacy: 'Politique de confidentialité',
     reviewPolicy: 'Politique des avis',
     rightOfReply: 'Droit de réponse',
+  },
+  blog: {
+    heading: 'Questions santé',
+    subtitle:
+      'Des réponses écrites à partir de la littérature médicale, relues et validées par des médecins au Maroc.',
+    readMore: 'Lire',
+    empty: 'Aucun article publié pour le moment.',
+    validatedBy: 'Validé par',
+    author: 'Auteur',
+    validated: 'A validé',
+    rectified: 'A corrigé',
+    enriched: 'A enrichi',
+    sources: 'Sources',
+    disclaimer:
+      'Cet article est une information générale et ne remplace pas une consultation. En cas de symptôme, consultez un médecin.',
+    backToBlog: 'Toutes les questions',
+    seeProfile: 'Voir la page',
+    voteQuestion: 'Cet article vous a-t-il aidé ?',
+    voteYes: 'Oui',
+    voteNo: 'Non',
+    voteThanks: 'Merci, c\'est noté.',
+    voteTally: 'Trouvé utile par {helpful} sur {total}.',
+    voteFailed: 'Votre réponse n\'a pas pu être enregistrée. Réessayez.',
   },
   doctor: {
     officialPage: 'Page officielle',
@@ -286,6 +348,28 @@ const ar: Dictionary = {
     reviewPolicy: 'سياسة الآراء',
     rightOfReply: 'حق الرد',
   },
+  blog: {
+    heading: 'أسئلة صحية',
+    subtitle: 'أجوبة مكتوبة انطلاقاً من المراجع الطبية، يراجعها ويصادق عليها أطباء بالمغرب.',
+    readMore: 'اقرأ',
+    empty: 'لا توجد مقالات منشورة حالياً.',
+    validatedBy: 'صادق عليه',
+    author: 'الكاتب',
+    validated: 'صادق',
+    rectified: 'صحّح',
+    enriched: 'أغنى',
+    sources: 'المصادر',
+    disclaimer:
+      'هذا المقال معلومة عامة ولا يعوّض استشارة طبية. عند ظهور أي عرض، استشر طبيباً.',
+    backToBlog: 'كل الأسئلة',
+    seeProfile: 'عرض الصفحة',
+    voteQuestion: 'هل أفادك هذا المقال؟',
+    voteYes: 'نعم',
+    voteNo: 'لا',
+    voteThanks: 'شكراً، سُجّل جوابك.',
+    voteTally: 'وجده مفيداً {helpful} من {total}.',
+    voteFailed: 'تعذّر تسجيل جوابك. حاول مرة أخرى.',
+  },
   doctor: {
     officialPage: 'الصفحة الرسمية',
     fee: 'ثمن الاستشارة',
@@ -409,6 +493,28 @@ const ary: Dictionary = {
     privacy: 'سياسة الخصوصية',
     reviewPolicy: 'سياسة الآراء',
     rightOfReply: 'حق الرد',
+  },
+  blog: {
+    heading: 'أسئلة ديال الصحة',
+    subtitle: 'أجوبة مكتوبة من الكتب الطبية، قراوها وصادقو عليها أطباء فالمغرب.',
+    readMore: 'قرا',
+    empty: 'مازال ماكاينش مقالات منشورة.',
+    validatedBy: 'صادق عليه',
+    author: 'الكاتب',
+    validated: 'صادق',
+    rectified: 'صحّح',
+    enriched: 'زاد ليه',
+    sources: 'المصادر',
+    disclaimer:
+      'هاد المقال معلومة عامة وماكيعوّضش استشارة طبية. إلا حسّيتي بشي عرض، مشي عند طبيب.',
+    backToBlog: 'كاع الأسئلة',
+    seeProfile: 'شوف الصفحة',
+    voteQuestion: 'واش هاد المقال عاونك؟',
+    voteYes: 'إيه',
+    voteNo: 'لا',
+    voteThanks: 'شكراً، تسجل جوابك.',
+    voteTally: 'لقاوه مفيد {helpful} من {total}.',
+    voteFailed: 'ماتسجلش جوابك. عاود جرب.',
   },
   doctor: {
     officialPage: 'الصفحة الرسمية',
