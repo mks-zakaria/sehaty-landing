@@ -1,0 +1,188 @@
+import { API_URL } from './env';
+
+/**
+ * Published medical articles — the SEO surface the directory alone cannot be.
+ *
+ * Three thousand listings that differ only by name and street are exactly what a
+ * crawler declines to index. Articles about the conditions people actually search
+ * for are the antidote, and unlike the listings they cannot be scraped back off
+ * us.
+ *
+ * Two shapes arrive on the same route and render the same way:
+ *
+ * - a doctor's own answer to a patient question — `author` is them;
+ * - an article written from the medical literature — no author, `sources` names
+ *   the works, and `validations` names the doctors who put their name to it.
+ *
+ * Both are read-only here. Failures return null or an empty list rather than
+ * throwing, for the same reason as the doctor pages: a build must not hard-fail
+ * on a backend blip, and a page that renders slightly less is better than a 500.
+ */
+
+/**
+ * One illustration. `brief` describes what the picture should show and arrives
+ * with the draft; `url` appears only once a real image has been sourced, so an
+ * entry with no url renders nothing — a fabricated medical diagram is worse than
+ * none, because a reader trusts a picture far more readily than a sentence and
+ * cannot check it.
+ */
+export interface ArticleImage {
+  brief: string | null;
+  alt: string | null;
+  url: string | null;
+  credit: string | null;
+  credit_url: string | null;
+}
+
+/** One work a platform-written article was drawn from. */
+export interface ArticleSource {
+  work: string;
+  locator: string | null;
+}
+
+/**
+ * A doctor who put their name to an article.
+ *
+ * `slug` is the link back to their page — the entire consideration for the five
+ * minutes they spent reading it, and the internal link that makes an article
+ * worth publishing for the directory as well as for the reader.
+ */
+export interface ArticleValidation {
+  doctor_id: number;
+  full_name: string | null;
+  slug: string | null;
+  city: string | null;
+  verdict: 'VALIDATED' | 'RECTIFIED' | 'ENRICHED';
+  note: string | null;
+  validated_at: string | null;
+}
+
+/** Mirrors core's `ArticleView` (`GET /api/v1/articles/{slug}`). */
+export interface Article {
+  id: number;
+  slug: string;
+  title: string;
+  summary: string | null;
+  body: string;
+  locale: string;
+  specialty_slug: string | null;
+  status: string;
+  published_at: string | null;
+  author_id: number | null;
+  author_name: string | null;
+  author_slug: string | null;
+  author_city: string | null;
+  sources: ArticleSource[];
+  images: ArticleImage[];
+  validations: ArticleValidation[];
+  /** Readers' answers to "did this help you?". */
+  helpful_votes: number;
+  total_votes: number;
+}
+
+/** Cache tag for one article; lets an edit be pushed live via /api/revalidate. */
+export function articleTag(slug: string): string {
+  return `article:${slug}`;
+}
+
+/** Cache tag for the index and the sitemap. */
+export const ARTICLES_TAG = 'articles';
+
+/**
+ * The API refuses anything above this and returns 422, which `res.ok` turns into
+ * an empty list — a silent, total failure that looks exactly like "no articles
+ * published yet". Clamped here so no caller can ask for a number that quietly
+ * empties the page it was trying to fill.
+ */
+export const MAX_ARTICLES = 200;
+
+export async function getArticles(
+  params: { specialty?: string; locale?: string; limit?: number } = {},
+): Promise<Article[]> {
+  const qs = new URLSearchParams();
+  if (params.specialty) qs.set('specialty', params.specialty);
+  if (params.locale) qs.set('locale', params.locale);
+  qs.set('limit', String(Math.min(params.limit ?? 100, MAX_ARTICLES)));
+  try {
+    const res = await fetch(`${API_URL}/api/v1/articles?${qs.toString()}`, {
+      next: { revalidate: 3600, tags: [ARTICLES_TAG] },
+    });
+    if (!res.ok) return [];
+    const articles = await res.json();
+    return Array.isArray(articles) ? (articles as Article[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * A slug as it should be sent to the API, whatever state the router handed it in.
+ *
+ * Next gives a dynamic param back percent-encoded when it contains non-ASCII, so
+ * encoding it again produces `%25D8%25A7...` and the API returns nothing. Pure
+ * ASCII slugs are unaffected by either path, which is exactly why this went
+ * unnoticed: every French article worked and every Arabic one 404'd.
+ */
+export function decodeSlug(slug: string): string {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    // A stray `%` that is not an escape — send it as it came rather than throw.
+    return slug;
+  }
+}
+
+export async function getArticle(slug: string): Promise<Article | null> {
+  try {
+    const res = await fetch(
+      `${API_URL}/api/v1/articles/${encodeURIComponent(decodeSlug(slug))}`,
+      { next: { revalidate: 3600, tags: [articleTag(decodeSlug(slug))] } },
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as Article;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Everyone whose name is on the article, author first.
+ *
+ * The author and the validators are the same thing to a reader — a named
+ * physician standing behind the text — so the page shows one list rather than
+ * making them work out the difference between a byline and an endorsement.
+ * Entries with no page to link to are dropped: an unlinked name on a medical
+ * article is a claim the reader cannot check.
+ */
+export function bylines(article: Article): Array<{
+  name: string;
+  slug: string;
+  doctorId: number;
+  city: string | null;
+  verdict: ArticleValidation['verdict'] | 'AUTHOR';
+  note: string | null;
+}> {
+  const out = [];
+  if (article.author_slug && article.author_name) {
+    out.push({
+      name: article.author_name,
+      slug: article.author_slug,
+      doctorId: article.author_id ?? 0,
+      city: article.author_city,
+      verdict: 'AUTHOR' as const,
+      note: null,
+    });
+  }
+  for (const v of article.validations) {
+    if (!v.slug || !v.full_name) continue;
+    out.push({
+      name: v.full_name,
+      slug: v.slug,
+      doctorId: v.doctor_id,
+      city: v.city,
+      verdict: v.verdict,
+      note: v.note,
+    });
+  }
+  return out;
+}

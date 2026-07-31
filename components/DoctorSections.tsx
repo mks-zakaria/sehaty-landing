@@ -1,5 +1,7 @@
 import type { FaqItem, ServiceItem } from '@/lib/doctors';
 import type { Locale } from '@/lib/i18n';
+import type { ToneClasses } from '@/lib/layouts';
+import { SECTION_TONES } from '@/lib/layouts';
 import { formatMad } from '@/lib/format';
 
 /**
@@ -10,22 +12,28 @@ import { formatMad } from '@/lib/format';
  * serves both tiers without a branch at the call site.
  */
 
-const HEADING =
-  'text-lg font-semibold tracking-tight text-brand-dark dark:text-white';
+/** The design's section rhythm and heading treatment; `roomy` when unstated. */
+const DEFAULT_TONE = SECTION_TONES.roomy;
 
 interface ServicesProps {
   services: ServiceItem[];
   /** Heading differs by specialty: "Soins et tarifs" vs "Examens cardiaques". */
   label: string;
   locale: Locale;
+  tone?: ToneClasses;
 }
 
-export function ServicesSection({ services, label, locale }: ServicesProps) {
+export function ServicesSection({
+  services,
+  label,
+  locale,
+  tone = DEFAULT_TONE,
+}: ServicesProps) {
   if (services.length === 0) return null;
 
   return (
-    <section className="mt-10">
-      <h2 className={HEADING}>{label}</h2>
+    <section className={tone.section}>
+      <h2 className={tone.heading}>{label}</h2>
       <dl className="mt-3 divide-y divide-slate-200/70 overflow-hidden rounded-2xl border border-slate-200/70 dark:divide-ink-700 dark:border-ink-700">
         {services.map((service) => (
           <div
@@ -48,15 +56,17 @@ export function ServicesSection({ services, label, locale }: ServicesProps) {
 export function EquipmentSection({
   equipment,
   label,
+  tone = DEFAULT_TONE,
 }: {
   equipment: string[];
   label: string;
+  tone?: ToneClasses;
 }) {
   if (equipment.length === 0) return null;
 
   return (
-    <section className="mt-10">
-      <h2 className={HEADING}>{label}</h2>
+    <section className={tone.section}>
+      <h2 className={tone.heading}>{label}</h2>
       <ul className="mt-3 flex flex-wrap gap-2">
         {equipment.map((item) => (
           <li
@@ -71,12 +81,20 @@ export function EquipmentSection({
   );
 }
 
-export function FaqSection({ faq, label }: { faq: FaqItem[]; label: string }) {
+export function FaqSection({
+  faq,
+  label,
+  tone = DEFAULT_TONE,
+}: {
+  faq: FaqItem[];
+  label: string;
+  tone?: ToneClasses;
+}) {
   if (faq.length === 0) return null;
 
   return (
-    <section className="mt-10">
-      <h2 className={HEADING}>{label}</h2>
+    <section className={tone.section}>
+      <h2 className={tone.heading}>{label}</h2>
       <div className="mt-3 space-y-3">
         {faq.map((entry) => (
           // <details> rather than JS state: it works before hydration and is

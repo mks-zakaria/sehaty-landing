@@ -1,3 +1,4 @@
+import type { Article } from './articles';
 import type { Doctor } from './doctors';
 import type { DirectoryRow } from './cities';
 import { landingUrl, SITE_URL } from './env';
@@ -140,6 +141,58 @@ export function doctorListJsonLd(
       name: doctor.full_name,
     })),
   };
+}
+
+/**
+ * `MedicalWebPage` for one article, with every physician who signed it.
+ *
+ * The type matters: `MedicalWebPage` is what tells Google this is health content
+ * to be held to health standards, and `reviewedBy` is the field that carries the
+ * named physicians who checked it. That pairing — medical content plus a real
+ * reviewer — is precisely what the guidelines ask of pages about someone's
+ * health, and it is the reason the validation flow exists at all rather than us
+ * simply publishing what the generator wrote.
+ *
+ * Only doctors with a page to link to are emitted, for the same reason the page
+ * only prints those: a reviewer a reader cannot look up is an unverifiable claim.
+ */
+export function articleJsonLd(article: Article): Json {
+  const base = SITE_URL.replace(/\/$/, '');
+  const reviewers = article.validations
+    .filter((v) => v.slug && v.full_name)
+    .map((v) => ({
+      '@type': 'Physician',
+      name: v.full_name,
+      url: `${base}/dr/${v.slug}`,
+    }));
+
+  const data: Json = {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    headline: article.title,
+    url: `${base}/blog/${article.slug}`,
+    inLanguage: article.locale,
+    // Both dates are the publication: an article edited after the fact keeps its
+    // original `published_at`, so claiming a later modification would be a guess.
+    datePublished: article.published_at ?? undefined,
+    publisher: { '@type': 'Organization', name: 'Sehaty', url: base },
+  };
+
+  if (article.summary) data.description = article.summary;
+  if (article.author_slug && article.author_name) {
+    data.author = {
+      '@type': 'Physician',
+      name: article.author_name,
+      url: `${base}/dr/${article.author_slug}`,
+    };
+  }
+  if (reviewers.length) data.reviewedBy = reviewers;
+  if (article.sources.length) {
+    data.citation = article.sources.map((source) =>
+      source.locator ? `${source.work} — ${source.locator}` : source.work,
+    );
+  }
+  return data;
 }
 
 /**

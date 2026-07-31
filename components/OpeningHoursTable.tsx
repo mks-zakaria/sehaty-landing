@@ -1,5 +1,7 @@
 import type { OpeningHours } from '@/lib/doctors';
 import type { Locale } from '@/lib/i18n';
+import type { ToneClasses } from '@/lib/layouts';
+import { SECTION_TONES } from '@/lib/layouts';
 import { formatRanges, fullWeek, weekdayName } from '@/lib/format';
 import { OpenNowBadge } from './OpenNowBadge';
 
@@ -13,6 +15,8 @@ interface OpeningHoursTableProps {
     closedNow: string;
     closedDay: string;
   };
+  /** The design's section rhythm; `roomy` when unstated. */
+  tone?: ToneClasses;
 }
 
 /**
@@ -31,15 +35,14 @@ export function OpeningHoursTable({
   timezone,
   locale,
   labels,
+  tone = SECTION_TONES.roomy,
 }: OpeningHoursTableProps) {
   if (hours.length === 0) return null;
 
   return (
-    <section className="mt-10">
+    <section className={tone.section}>
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-lg font-semibold tracking-tight text-brand-dark dark:text-white">
-          {labels.hours}
-        </h2>
+        <h2 className={tone.heading}>{labels.hours}</h2>
         <OpenNowBadge
           hours={hours}
           timezone={timezone}
