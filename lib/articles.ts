@@ -57,6 +57,18 @@ export interface ArticleValidation {
   validated_at: string | null;
 }
 
+/**
+ * The same answer published in another language.
+ *
+ * Carries the title, not just the language code: a switch showing "العربية"
+ * alone asks the reader to trust that the other page is the same article.
+ */
+export interface ArticleTranslation {
+  locale: string;
+  slug: string;
+  title: string;
+}
+
 /** Mirrors core's `ArticleView` (`GET /api/v1/articles/{slug}`). */
 export interface Article {
   id: number;
@@ -65,6 +77,10 @@ export interface Article {
   summary: string | null;
   body: string;
   locale: string;
+  /** Groups the language versions of one answer. Null when it has no pair. */
+  topic_key: string | null;
+  /** Other published languages of this same answer. */
+  translations: ArticleTranslation[];
   specialty_slug: string | null;
   status: string;
   published_at: string | null;

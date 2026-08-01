@@ -17,6 +17,8 @@ const BASE: Article = {
   summary: null,
   body: 'x'.repeat(200),
   locale: 'fr',
+  topic_key: null,
+  translations: [],
   specialty_slug: 'orthopedics',
   status: 'PUBLISHED',
   published_at: '2026-07-30T10:00:00Z',

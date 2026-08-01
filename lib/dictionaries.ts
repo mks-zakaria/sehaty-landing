@@ -60,6 +60,8 @@ export interface Dictionary {
     recent: string;
     /** Heading over the related-articles block at the foot of an article. */
     related: string;
+    /** Label on the link to the same article in another language. */
+    alsoIn: string;
     /** "Toutes les langues" — the unfiltered chip on the index. */
     allLanguages: string;
     /** Sidebar block addressed to the doctor reading their own article. */
@@ -236,6 +238,7 @@ const fr: Dictionary = {
       'Change la langue du site. Les articles se filtrent séparément, en haut de la liste.',
     recent: 'Articles récents',
     related: 'Articles liés',
+    alsoIn: 'Aussi en',
     allLanguages: 'Toutes',
     forDoctors: 'Vous êtes médecin ?',
     forDoctorsBody:
@@ -393,6 +396,7 @@ const ar: Dictionary = {
     languageHint: 'تغيّر لغة الموقع. أمّا المقالات فتُصفّى على حدة، أعلى القائمة.',
     recent: 'أحدث المقالات',
     related: 'مقالات ذات صلة',
+    alsoIn: 'متوفر أيضًا بـ',
     allLanguages: 'الكل',
     forDoctors: 'هل أنت طبيب؟',
     forDoctorsBody:
@@ -549,6 +553,7 @@ const ary: Dictionary = {
     languageHint: 'كتبدّل لغة الموقع. المقالات كتّصفّى بوحدها، فوق فاللائحة.',
     recent: 'آخر المقالات',
     related: 'مقالات ليها علاقة',
+    alsoIn: 'كاين حتى بـ',
     allLanguages: 'الكل',
     forDoctors: 'واش نتا طبيب؟',
     forDoctorsBody:
