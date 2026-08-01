@@ -1,3 +1,10 @@
+## [1.11.2](https://github.com/mks-zakaria/sehaty-landing/compare/v1.11.1...v1.11.2) (2026-08-01)
+
+
+### Bug Fixes
+
+* **blog:** stop a brief API outage from delisting an article ([96a4646](https://github.com/mks-zakaria/sehaty-landing/commit/96a4646c9ec088ce0768c8d9eca0947b1b94d338))
+
 ## [1.11.1](https://github.com/mks-zakaria/sehaty-landing/compare/v1.11.0...v1.11.1) (2026-08-01)
 
 
