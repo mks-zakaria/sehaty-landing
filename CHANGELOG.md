@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.10.1...v1.11.0) (2026-08-01)
+
+
+### Features
+
+* **blog:** offer the same article in its other language ([#24](https://github.com/mks-zakaria/sehaty-landing/issues/24)) ([53e688e](https://github.com/mks-zakaria/sehaty-landing/commit/53e688ed55992dea2b87f9d802fc705f4dd8f432))
+
 ## [1.10.1](https://github.com/mks-zakaria/sehaty-landing/compare/v1.10.0...v1.10.1) (2026-08-01)
 
 
