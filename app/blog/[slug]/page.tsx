@@ -15,6 +15,7 @@ import { articleJsonLd, jsonLdScript } from '@/lib/jsonld';
 import { AdSlot } from '@/components/AdSlot';
 import { ArticleBody } from '@/components/ArticleBody';
 import { ArticleCard } from '@/components/ArticleCard';
+import { ArticleLanguages } from '@/components/ArticleLanguages';
 import { ArticleVote } from '@/components/ArticleVote';
 import { ArticleBeacon } from '@/components/ArticleBeacon';
 import { BlogSidebar } from '@/components/BlogSidebar';
@@ -181,6 +182,10 @@ export default async function ArticlePage({ params }: PageProps) {
             </p>
           )}
 
+
+          {/* Above the body, not below it: a reader who cannot read this page
+              needs the other language before they start, not after. */}
+          <ArticleLanguages translations={article.translations} label={t.alsoIn} />
 
           <ArticleBody body={article.body} />
 

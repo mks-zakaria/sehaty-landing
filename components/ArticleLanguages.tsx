@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { ArticleTranslation } from '@/lib/articles';
 import { articleDir } from '@/lib/articles';
 import { isLocale, localeLabels } from '@/lib/i18n';
@@ -34,9 +33,14 @@ export function ArticleLanguages({
         {label}
       </span>
       {translations.map((other) => (
-        <Link
+        <a
           key={other.slug}
-          href={`/blog/${other.slug}`}
+          // A plain anchor, not `next/link`. This is a full switch to a
+          // different article in another script, so client-side prefetching
+          // buys a reader nothing — and resolving a non-ASCII dynamic route on
+          // the server is what made one of these pages return a 500 while its
+          // identical sibling rendered.
+          href={`/blog/${encodeURIComponent(other.slug)}`}
           // The link text is in the target language, so it must carry that
           // language's direction even inside a page laid out the other way.
           lang={other.locale}
@@ -45,7 +49,7 @@ export function ArticleLanguages({
           className="rounded-full bg-white px-3 py-1 text-sm font-medium text-brand shadow-sm transition-colors hover:text-brand-dark dark:bg-white/10 dark:text-brand-light"
         >
           {isLocale(other.locale) ? localeLabels[other.locale] : other.locale}
-        </Link>
+        </a>
       ))}
     </nav>
   );
