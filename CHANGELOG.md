@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.9.0...v1.10.0) (2026-08-01)
+
+
+### Features
+
+* **blog:** article column, sidebar, language filter and reserved ad slots ([#22](https://github.com/mks-zakaria/sehaty-landing/issues/22)) ([4de735f](https://github.com/mks-zakaria/sehaty-landing/commit/4de735f3267a8d607625584ce680120a285e498a))
+
 # [1.9.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.8.3...v1.9.0) (2026-07-31)
 
 
