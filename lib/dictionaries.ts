@@ -58,7 +58,8 @@ export interface Dictionary {
     /** Says the chips filter the articles, not the interface. */
     languageHint: string;
     recent: string;
-    readNext: string;
+    /** Heading over the related-articles block at the foot of an article. */
+    related: string;
     /** "Toutes les langues" — the unfiltered chip on the index. */
     allLanguages: string;
     /** Sidebar block addressed to the doctor reading their own article. */
@@ -234,7 +235,7 @@ const fr: Dictionary = {
     languageHint:
       'Change la langue du site. Les articles se filtrent séparément, en haut de la liste.',
     recent: 'Articles récents',
-    readNext: 'À lire ensuite',
+    related: 'Articles liés',
     allLanguages: 'Toutes',
     forDoctors: 'Vous êtes médecin ?',
     forDoctorsBody:
@@ -391,7 +392,7 @@ const ar: Dictionary = {
     languageWidget: 'اللغة',
     languageHint: 'تغيّر لغة الموقع. أمّا المقالات فتُصفّى على حدة، أعلى القائمة.',
     recent: 'أحدث المقالات',
-    readNext: 'اقرأ بعد ذلك',
+    related: 'مقالات ذات صلة',
     allLanguages: 'الكل',
     forDoctors: 'هل أنت طبيب؟',
     forDoctorsBody:
@@ -547,7 +548,7 @@ const ary: Dictionary = {
     languageWidget: 'اللغة',
     languageHint: 'كتبدّل لغة الموقع. المقالات كتّصفّى بوحدها، فوق فاللائحة.',
     recent: 'آخر المقالات',
-    readNext: 'قرا من بعد',
+    related: 'مقالات ليها علاقة',
     allLanguages: 'الكل',
     forDoctors: 'واش نتا طبيب؟',
     forDoctorsBody:
