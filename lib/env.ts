@@ -18,6 +18,15 @@ export const API_URL =
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sehaty.ma';
 
+/**
+ * Outline the reserved advertising placements instead of rendering nothing.
+ *
+ * A working aid, not a feature flag for shipping ads: it exists so the blog
+ * layout can be judged with the slots visible, without ever showing a reader an
+ * empty box. See `components/AdSlot.tsx`.
+ */
+export const ADS_PREVIEW = process.env.NEXT_PUBLIC_ADS_PREVIEW === '1';
+
 /** Absolute canonical URL of a doctor's public landing page. */
 export function landingUrl(slug: string): string {
   return `${SITE_URL.replace(/\/$/, '')}/dr/${slug}`;

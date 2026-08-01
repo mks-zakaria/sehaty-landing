@@ -1,13 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { bylines, getArticle, getArticles, type Article } from '@/lib/articles';
+import {
+  articleDir,
+  bylines,
+  getArticle,
+  getArticles,
+  relatedArticles,
+  type Article,
+} from '@/lib/articles';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary, type Dictionary } from '@/lib/dictionaries';
 import { articleJsonLd, jsonLdScript } from '@/lib/jsonld';
+import { AdSlot } from '@/components/AdSlot';
 import { ArticleBody } from '@/components/ArticleBody';
+import { ArticleCard } from '@/components/ArticleCard';
 import { ArticleVote } from '@/components/ArticleVote';
 import { ArticleBeacon } from '@/components/ArticleBeacon';
+import { BlogSidebar } from '@/components/BlogSidebar';
 import { DoctorByline } from '@/components/DoctorByline';
 import { API_URL } from '@/lib/env';
 
@@ -112,13 +122,26 @@ function Signatories({ article, t }: { article: Article; t: Dictionary['blog'] }
 
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const [article, locale] = await Promise.all([getArticle(slug), getLocale()]);
+  const [article, locale, all] = await Promise.all([
+    getArticle(slug),
+    getLocale(),
+    getArticles({ limit: 100 }),
+  ]);
   const dict = getDictionary(locale);
   const t = dict.blog;
 
   if (!article) {
     notFound();
   }
+
+  const related = relatedArticles(article, all);
+  const published = article.published_at
+    ? new Intl.DateTimeFormat(locale === 'ary' ? 'ar-MA' : locale, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date(article.published_at))
+    : null;
 
   return (
     <div className="aurora min-h-screen">
@@ -131,7 +154,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
       <ArticleBeacon slug={article.slug} apiUrl={API_URL} />
 
-      <main className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
+      <main className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
         <Link
           href="/blog"
           className="text-sm text-brand hover:underline dark:text-brand-light"
@@ -139,10 +162,19 @@ export default async function ArticlePage({ params }: PageProps) {
           ← {t.backToBlog}
         </Link>
 
-        <article className="mt-6">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="min-w-0">
+        {/* The article carries its own direction: an Arabic article opened while
+            the interface is in French must still read right-to-left. */}
+        <article dir={articleDir(article.locale)} lang={article.locale}>
           <h1 className="text-fluid-h2 text-brand-dark dark:text-white">
             {article.title}
           </h1>
+          {published && (
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              {t.publishedOn} {published}
+            </p>
+          )}
           {article.summary && (
             <p className="mt-3 text-fluid-lead text-slate-600 dark:text-slate-300">
               {article.summary}
@@ -177,6 +209,10 @@ export default async function ArticlePage({ params }: PageProps) {
               </figure>
             ))}
         </article>
+
+        {/* After the article, before the credits: the first point at which a
+            reader has finished what they came for. */}
+        <AdSlot label="blog-article-end" className="mt-10" />
 
         <Signatories article={article} t={t} />
 
@@ -216,6 +252,32 @@ export default async function ArticlePage({ params }: PageProps) {
         <p className="mt-8 rounded-2xl border border-slate-200/70 bg-white px-4 py-3 text-sm text-slate-600 dark:border-ink-700 dark:bg-ink-800 dark:text-slate-300">
           {t.disclaimer}
         </p>
+
+        {related.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t.readNext}
+            </h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {related.map((next) => (
+                <ArticleCard
+                  key={next.slug}
+                  article={next}
+                  validatedByLabel={t.validatedBy}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+          </div>
+
+          <BlogSidebar
+            recent={all}
+            locale={locale}
+            dict={dict}
+            currentSlug={article.slug}
+          />
+        </div>
       </main>
     </div>
   );

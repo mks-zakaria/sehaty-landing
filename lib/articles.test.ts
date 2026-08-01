@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   MAX_ARTICLES,
+  articleDir,
   bylines,
+  countByLocale,
   decodeSlug,
   getArticles,
+  relatedArticles,
   type Article,
 } from './articles';
 
@@ -129,5 +132,70 @@ describe('slugs that are not ASCII', () => {
 
   it('leaves a stray percent alone rather than throwing', () => {
     expect(decodeSlug('100%-naturel')).toBe('100%-naturel');
+  });
+});
+
+describe('articleDir', () => {
+  it('lays an article out by its own language, not the reader’s', () => {
+    // The case this exists for: an Arabic article opened while the interface
+    // is French. Keying direction off the UI renders half the library
+    // backwards.
+    expect(articleDir('ar')).toBe('rtl');
+    expect(articleDir('ary')).toBe('rtl');
+    expect(articleDir('fr')).toBe('ltr');
+  });
+});
+
+describe('countByLocale', () => {
+  it('counts the languages, most first', () => {
+    const articles = [
+      { ...BASE, slug: 'a', locale: 'fr' },
+      { ...BASE, slug: 'b', locale: 'ar' },
+      { ...BASE, slug: 'c', locale: 'ar' },
+    ];
+    expect(countByLocale(articles)).toEqual([
+      ['ar', 2],
+      ['fr', 1],
+    ]);
+  });
+
+  it('has nothing to offer for an empty library', () => {
+    expect(countByLocale([])).toEqual([]);
+  });
+});
+
+describe('relatedArticles', () => {
+  const heart = { ...BASE, slug: 'coeur', specialty_slug: 'cardiology', locale: 'fr' };
+  const heartAr = { ...BASE, slug: 'قلب', specialty_slug: 'cardiology', locale: 'ar' };
+  const heartFr = { ...BASE, slug: 'coeur-2', specialty_slug: 'cardiology', locale: 'fr' };
+  const skin = { ...BASE, slug: 'peau', specialty_slug: 'dermatology', locale: 'fr' };
+
+  it('never suggests the article you are already reading', () => {
+    const out = relatedArticles(heart, [heart, skin]);
+    expect(out.map((a) => a.slug)).toEqual(['peau']);
+  });
+
+  it('puts the same subject first, and prefers a language you can read', () => {
+    const out = relatedArticles(heart, [skin, heartAr, heartFr]);
+    expect(out.map((a) => a.slug)).toEqual(['coeur-2', 'قلب', 'peau']);
+  });
+
+  it('still fills the block when nothing shares the subject', () => {
+    // A lone article on a new subject must not get an empty "read next".
+    const orphan = { ...BASE, slug: 'seul', specialty_slug: 'urology', locale: 'fr' };
+    expect(relatedArticles(orphan, [skin, heartAr]).length).toBe(2);
+  });
+
+  it('breaks ties on recency', () => {
+    const older = { ...skin, slug: 'vieux', published_at: '2020-01-01T00:00:00Z' };
+    const newer = { ...skin, slug: 'neuf', published_at: '2026-01-01T00:00:00Z' };
+    const out = relatedArticles(heart, [older, newer]);
+    expect(out.map((a) => a.slug)).toEqual(['neuf', 'vieux']);
+  });
+
+  it('honours the limit', () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({ ...skin, slug: `p${i}` }));
+    expect(relatedArticles(heart, many).length).toBe(4);
+    expect(relatedArticles(heart, many, 2).length).toBe(2);
   });
 });
