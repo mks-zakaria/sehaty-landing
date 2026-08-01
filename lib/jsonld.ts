@@ -1,4 +1,5 @@
 import type { Article } from './articles';
+import { faqPairs } from './markdown';
 import type { Doctor } from './doctors';
 import type { DirectoryRow } from './cities';
 import { landingUrl, SITE_URL } from './env';
@@ -167,8 +168,8 @@ export function articleJsonLd(article: Article): Json {
     }));
 
   const data: Json = {
-    '@context': 'https://schema.org',
     '@type': 'MedicalWebPage',
+    '@id': `${base}/blog/${article.slug}`,
     headline: article.title,
     url: `${base}/blog/${article.slug}`,
     inLanguage: article.locale,
@@ -193,6 +194,70 @@ export function articleJsonLd(article: Article): Json {
     );
   }
   return data;
+}
+
+/**
+ * The article's own question-and-answer section, as structured data.
+ *
+ * This is the piece that decides whether an article is *quoted* rather than
+ * merely listed. Every one of these articles ends with the questions a patient
+ * actually types, and a crawler that cannot see them has to infer the answer
+ * from prose. Returns null when there is no FAQ — an empty FAQPage is a
+ * structured-data error, not a neutral one.
+ */
+export function faqJsonLd(body: string): Json | null {
+  const pairs = faqPairs(body);
+  if (pairs.length === 0) return null;
+  return {
+    '@type': 'FAQPage',
+    mainEntity: pairs.map((pair) => ({
+      '@type': 'Question',
+      name: pair.question,
+      acceptedAnswer: { '@type': 'Answer', text: pair.answer },
+    })),
+  };
+}
+
+/**
+ * Where this page sits, for the trail Google prints under a result.
+ *
+ * `item` is omitted on the last crumb: it is the page being viewed, and a
+ * self-referential link there is what makes the trail render as a loop.
+ */
+export function breadcrumbJsonLd(trail: Array<{ name: string; path?: string }>): Json {
+  const base = SITE_URL.replace(/\/$/, '');
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((crumb, i) => {
+      const entry: Json = {
+        '@type': 'ListItem',
+        position: i + 1,
+        name: crumb.name,
+      };
+      if (crumb.path) entry.item = `${base}${crumb.path}`;
+      return entry;
+    }),
+  };
+}
+
+/**
+ * Combine several objects into one script tag.
+ *
+ * A page carrying three separate `application/ld+json` blocks is valid but
+ * gives a crawler three unrelated documents; a `@graph` says they describe the
+ * same page.
+ */
+export function graph(...parts: Array<Json | null>): Json {
+  return {
+    '@context': 'https://schema.org',
+    // The context is declared once, here. The builders each carry their own so
+    // they stay valid when emitted alone, and a repeated one inside a node is
+    // redundant at best and a validator warning at worst — so it is dropped on
+    // the way in rather than removed from the builders.
+    '@graph': parts
+      .filter((part): part is Json => part !== null)
+      .map(({ '@context': _dropped, ...node }) => node),
+  };
 }
 
 /**

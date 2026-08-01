@@ -13,7 +13,7 @@ import { citySpecialtyUrl } from '@/lib/env';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary } from '@/lib/dictionaries';
 import { cityName } from '@/lib/format';
-import { doctorListJsonLd, jsonLdScript } from '@/lib/jsonld';
+import { breadcrumbJsonLd, doctorListJsonLd, graph, jsonLdScript } from '@/lib/jsonld';
 import { DoctorCard } from '@/components/DoctorCard';
 
 interface PageProps {
@@ -87,10 +87,13 @@ export default async function CityPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: jsonLdScript(
-            doctorListJsonLd(page.doctors, {
-              name: t.doctorsIn(label),
-              path: `/${city.slug}`,
-            }),
+            graph(
+              doctorListJsonLd(page.doctors, {
+                name: t.doctorsIn(label),
+                path: `/${city.slug}`,
+              }),
+              breadcrumbJsonLd([{ name: 'Sehaty', path: '/' }, { name: label }]),
+            ),
           ),
         }}
       />

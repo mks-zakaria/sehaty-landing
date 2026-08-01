@@ -6,12 +6,13 @@ import {
   bylines,
   getArticle,
   getArticles,
+  languageAlternates,
   relatedArticles,
   type Article,
 } from '@/lib/articles';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary, type Dictionary } from '@/lib/dictionaries';
-import { articleJsonLd, jsonLdScript } from '@/lib/jsonld';
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, graph, jsonLdScript } from '@/lib/jsonld';
 import { AdSlot } from '@/components/AdSlot';
 import { ArticleBody } from '@/components/ArticleBody';
 import { ArticleCard } from '@/components/ArticleCard';
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${article.title} | Sehaty`,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages: languageAlternates(article) },
     openGraph: {
       title: `${article.title} | Sehaty`,
       description,
@@ -153,7 +154,21 @@ export default async function ArticlePage({ params }: PageProps) {
           is health content checked by named physicians. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(articleJsonLd(article)) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            graph(
+              articleJsonLd(article),
+              // The questions the article ends with, so they can be quoted
+              // rather than merely indexed.
+              faqJsonLd(article.body),
+              breadcrumbJsonLd([
+                { name: 'Sehaty', path: '/' },
+                { name: t.heading, path: '/blog' },
+                { name: article.title },
+              ]),
+            ),
+          ),
+        }}
       />
 
       <ArticleBeacon slug={article.slug} apiUrl={API_URL} />

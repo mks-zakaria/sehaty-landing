@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { headings, inlines, parseMarkdown } from './markdown';
+import { faqPairs, headings, inlines, parseMarkdown } from './markdown';
 
 describe('the article body shape', () => {
   it('turns ## into real headings, not printed hashes', () => {
@@ -38,5 +38,44 @@ describe('bold runs', () => {
   it('leaves an unclosed marker alone rather than guessing', () => {
     // Better a visible stray ** than half the article silently rendered bold.
     expect(inlines('a ** b')).toEqual([{ text: 'a ** b', bold: false }]);
+  });
+});
+
+describe('faqPairs', () => {
+  const body = [
+    '## Quand consulter un médecin',
+    '',
+    '- Une douleur qui dure.',
+    '',
+    '## Questions fréquentes',
+    '',
+    "**Faut-il arrêter la mer ?** Oui, le temps du traitement.",
+    '',
+    '**Y a-t-il de la fièvre ?** Habituellement pas, ou peu.',
+  ].join('\n');
+
+  it('lifts each question with its answer', () => {
+    expect(faqPairs(body)).toEqual([
+      { question: 'Faut-il arrêter la mer ?', answer: 'Oui, le temps du traitement.' },
+      { question: 'Y a-t-il de la fièvre ?', answer: 'Habituellement pas, ou peu.' },
+    ]);
+  });
+
+  it('works on Arabic without the heading being hardcoded', () => {
+    const ar = ['## أسئلة شائعة', '', '**هل نفقأ الفقاعات؟** لا، العناية تحت إشراف طبي.'].join('\n');
+    expect(faqPairs(ar)).toEqual([
+      { question: 'هل نفقأ الفقاعات؟', answer: 'لا، العناية تحت إشراف طبي.' },
+    ]);
+  });
+
+  it('ignores emphasis that is not a question', () => {
+    // A bold run with nothing after it is emphasis, and a paragraph that merely
+    // contains bold mid-sentence is prose.
+    expect(faqPairs('**Attention**')).toEqual([]);
+    expect(faqPairs('Le risque est **réel** ici.')).toEqual([]);
+  });
+
+  it('finds nothing in an article without an FAQ', () => {
+    expect(faqPairs('## Titre\n\nUn paragraphe simple.')).toEqual([]);
   });
 });

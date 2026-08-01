@@ -325,3 +325,47 @@ export function relatedArticles(
     .slice(0, limit)
     .map((entry) => entry.candidate);
 }
+
+/**
+ * hreflang map for an article and its other languages.
+ *
+ * Without this, the French and Arabic versions of one answer look to a crawler
+ * like two pages competing for the same subject, and it picks one. With it they
+ * are one answer with two addresses, and each is served to the readers whose
+ * language it is in.
+ *
+ * The article lists itself as well as its counterparts, because the annotation
+ * has to be reciprocal to be believed. `x-default` points at the French version
+ * when there is one: it is the site's default language, and it is what a reader
+ * outside both audiences should land on.
+ */
+export function languageAlternates(
+  article: Article,
+  all?: Article[],
+): Record<string, string> {
+  // The detail read embeds the other languages; the list read does not, because
+  // resolving them per row would cost a query per article. Where a list is at
+  // hand — the sitemap has one — the pairs are recovered from the topic key
+  // they already carry, which is the same grouping by another route.
+  const siblings = all
+    ? all
+        .filter(
+          (other) =>
+            other.slug !== article.slug &&
+            !!article.topic_key &&
+            other.topic_key === article.topic_key,
+        )
+        .map((other) => ({ locale: other.locale, slug: other.slug }))
+    : article.translations.map((t) => ({ locale: t.locale, slug: t.slug }));
+
+  const versions = [{ locale: article.locale, slug: article.slug }, ...siblings];
+  if (versions.length < 2) return {};
+
+  const languages: Record<string, string> = {};
+  for (const version of versions) {
+    languages[version.locale] = `/blog/${version.slug}`;
+  }
+  const fallback = versions.find((v) => v.locale === 'fr') ?? versions[0];
+  languages['x-default'] = `/blog/${fallback.slug}`;
+  return languages;
+}
