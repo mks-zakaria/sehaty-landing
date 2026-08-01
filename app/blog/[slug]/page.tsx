@@ -44,7 +44,9 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const articles = await getArticles({ limit: 200 });
+  // Soft: if the API is unreachable at build time, prerender nothing and let
+  // `dynamicParams` serve the pages on demand — better than failing the build.
+  const articles = await getArticles({ limit: 200, soft: true });
   return articles.map((article) => ({ slug: article.slug }));
 }
 
@@ -126,7 +128,8 @@ export default async function ArticlePage({ params }: PageProps) {
   const [article, locale, all] = await Promise.all([
     getArticle(slug),
     getLocale(),
-    getArticles({ limit: 100 }),
+    // Soft: a missing "related" strip is not worth failing the article over.
+    getArticles({ limit: 100, soft: true }),
   ]);
   const dict = getDictionary(locale);
   const t = dict.blog;

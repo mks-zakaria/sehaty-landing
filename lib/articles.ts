@@ -112,8 +112,25 @@ export const ARTICLES_TAG = 'articles';
  */
 export const MAX_ARTICLES = 200;
 
+/**
+ * Fetch the list.
+ *
+ * Throws when the API cannot be reached, rather than returning an empty list.
+ * An empty list is indistinguishable from "nothing published yet", and under
+ * ISR that emptiness is then cached for an hour — so a two-second API blip
+ * would blank the blog index, and empty the sitemap, until the window expired.
+ * Throwing keeps the last good page being served instead.
+ *
+ * Pass `soft` where the articles decorate a page rather than being its reason
+ * to exist — a missing "related" strip is not worth failing an article over.
+ */
 export async function getArticles(
-  params: { specialty?: string; locale?: string; limit?: number } = {},
+  params: {
+    specialty?: string;
+    locale?: string;
+    limit?: number;
+    soft?: boolean;
+  } = {},
 ): Promise<Article[]> {
   const qs = new URLSearchParams();
   if (params.specialty) qs.set('specialty', params.specialty);
@@ -123,11 +140,12 @@ export async function getArticles(
     const res = await fetch(`${API_URL}/api/v1/articles?${qs.toString()}`, {
       next: { revalidate: 3600, tags: [ARTICLES_TAG] },
     });
-    if (!res.ok) return [];
+    if (!res.ok) throw new Error(`articles list: HTTP ${res.status}`);
     const articles = await res.json();
     return Array.isArray(articles) ? (articles as Article[]) : [];
-  } catch {
-    return [];
+  } catch (error) {
+    if (params.soft) return [];
+    throw error;
   }
 }
 
@@ -148,17 +166,24 @@ export function decodeSlug(slug: string): string {
   }
 }
 
+/**
+ * Fetch one article, or null when it genuinely does not exist.
+ *
+ * Only a 404 from the API means "no such article". Anything else — a timeout, a
+ * 502, a connection reset — is the API having a moment, and returning null for
+ * those makes the page call `notFound()`. Under ISR that 404 is then cached and
+ * served to whoever asks next, including a crawler, which reads it as "this
+ * page is gone" rather than "try again". A blip must not be able to delist an
+ * article, so everything that is not a 404 throws.
+ */
 export async function getArticle(slug: string): Promise<Article | null> {
-  try {
-    const res = await fetch(
-      `${API_URL}/api/v1/articles/${encodeURIComponent(decodeSlug(slug))}`,
-      { next: { revalidate: 3600, tags: [articleTag(decodeSlug(slug))] } },
-    );
-    if (!res.ok) return null;
-    return (await res.json()) as Article;
-  } catch {
-    return null;
-  }
+  const res = await fetch(
+    `${API_URL}/api/v1/articles/${encodeURIComponent(decodeSlug(slug))}`,
+    { next: { revalidate: 3600, tags: [articleTag(decodeSlug(slug))] } },
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`article ${slug}: HTTP ${res.status}`);
+  return (await res.json()) as Article;
 }
 
 /**

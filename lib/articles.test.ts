@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   MAX_ARTICLES,
+  getArticle,
   articleDir,
   bylines,
   countByLocale,
@@ -112,12 +113,46 @@ describe('asking the API for articles', () => {
     expect(calls[0]).not.toContain('limit=500');
   });
 
-  it('is empty rather than broken when the API is down', async () => {
+  it('refuses to report an empty library when the API is down', async () => {
+    // Returning [] here is indistinguishable from "nothing published yet", and
+    // under ISR that emptiness is cached for an hour — a two-second blip would
+    // blank the index and empty the sitemap.
     vi.stubGlobal('fetch', async () => {
       throw new Error('connection refused');
     });
 
-    await expect(getArticles()).resolves.toEqual([]);
+    await expect(getArticles()).rejects.toThrow();
+  });
+
+  it('degrades quietly where the articles only decorate a page', async () => {
+    vi.stubGlobal('fetch', async () => {
+      throw new Error('connection refused');
+    });
+
+    await expect(getArticles({ soft: true })).resolves.toEqual([]);
+  });
+});
+
+describe('getArticle', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('reports a genuinely missing article as absent', async () => {
+    vi.stubGlobal('fetch', async () => ({ status: 404, ok: false }) as unknown as Response);
+
+    await expect(getArticle('never-written')).resolves.toBeNull();
+  });
+
+  it('does not turn an API outage into a missing article', async () => {
+    // The page calls notFound() on null. Under ISR that 404 is cached and
+    // served to a crawler, which reads it as "gone" rather than "try later" —
+    // so a blip must never be able to delist an article.
+    vi.stubGlobal('fetch', async () => ({ status: 502, ok: false }) as unknown as Response);
+    await expect(getArticle('vitamine-d')).rejects.toThrow();
+
+    vi.stubGlobal('fetch', async () => {
+      throw new Error('ECONNRESET');
+    });
+    await expect(getArticle('vitamine-d')).rejects.toThrow();
   });
 });
 
