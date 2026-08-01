@@ -1,3 +1,10 @@
+## [1.10.1](https://github.com/mks-zakaria/sehaty-landing/compare/v1.10.0...v1.10.1) (2026-08-01)
+
+
+### Bug Fixes
+
+* **blog:** call the block related articles, not read next ([#23](https://github.com/mks-zakaria/sehaty-landing/issues/23)) ([098d884](https://github.com/mks-zakaria/sehaty-landing/commit/098d884fcb7ad7856fa76f112aec7616fca43924))
+
 # [1.10.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.9.0...v1.10.0) (2026-08-01)
 
 
