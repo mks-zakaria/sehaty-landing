@@ -53,6 +53,20 @@ export interface Dictionary {
     disclaimer: string;
     backToBlog: string;
     seeProfile: string;
+    /** Sidebar widget titles and the "read next" block. */
+    languageWidget: string;
+    /** Says the chips filter the articles, not the interface. */
+    languageHint: string;
+    recent: string;
+    readNext: string;
+    /** "Toutes les langues" — the unfiltered chip on the index. */
+    allLanguages: string;
+    /** Sidebar block addressed to the doctor reading their own article. */
+    forDoctors: string;
+    forDoctorsBody: string;
+    forDoctorsCta: string;
+    /** Dateline on an article, e.g. "Publié le 1 août 2026". */
+    publishedOn: string;
     /** "Cet article vous a-t-il aidé ?" and the tally under it. */
     voteQuestion: string;
     voteYes: string;
@@ -216,6 +230,17 @@ const fr: Dictionary = {
       'Cet article est une information générale et ne remplace pas une consultation. En cas de symptôme, consultez un médecin.',
     backToBlog: 'Toutes les questions',
     seeProfile: 'Voir la page',
+    languageWidget: 'Langue',
+    languageHint:
+      'Change la langue du site. Les articles se filtrent séparément, en haut de la liste.',
+    recent: 'Articles récents',
+    readNext: 'À lire ensuite',
+    allLanguages: 'Toutes',
+    forDoctors: 'Vous êtes médecin ?',
+    forDoctorsBody:
+      'Relisez un article, corrigez-le ou complétez-le : votre nom apparaît en signature, avec un lien vers votre page.',
+    forDoctorsCta: 'En savoir plus',
+    publishedOn: 'Publié le',
     voteQuestion: 'Cet article vous a-t-il aidé ?',
     voteYes: 'Oui',
     voteNo: 'Non',
@@ -363,6 +388,16 @@ const ar: Dictionary = {
       'هذا المقال معلومة عامة ولا يعوّض استشارة طبية. عند ظهور أي عرض، استشر طبيباً.',
     backToBlog: 'كل الأسئلة',
     seeProfile: 'عرض الصفحة',
+    languageWidget: 'اللغة',
+    languageHint: 'تغيّر لغة الموقع. أمّا المقالات فتُصفّى على حدة، أعلى القائمة.',
+    recent: 'أحدث المقالات',
+    readNext: 'اقرأ بعد ذلك',
+    allLanguages: 'الكل',
+    forDoctors: 'هل أنت طبيب؟',
+    forDoctorsBody:
+      'راجع مقالاً أو صحّحه أو أضف إليه: يظهر اسمك في التوقيع مع رابط إلى صفحتك.',
+    forDoctorsCta: 'اعرف المزيد',
+    publishedOn: 'نُشر في',
     voteQuestion: 'هل أفادك هذا المقال؟',
     voteYes: 'نعم',
     voteNo: 'لا',
@@ -509,6 +544,16 @@ const ary: Dictionary = {
       'هاد المقال معلومة عامة وماكيعوّضش استشارة طبية. إلا حسّيتي بشي عرض، مشي عند طبيب.',
     backToBlog: 'كاع الأسئلة',
     seeProfile: 'شوف الصفحة',
+    languageWidget: 'اللغة',
+    languageHint: 'كتبدّل لغة الموقع. المقالات كتّصفّى بوحدها، فوق فاللائحة.',
+    recent: 'آخر المقالات',
+    readNext: 'قرا من بعد',
+    allLanguages: 'الكل',
+    forDoctors: 'واش نتا طبيب؟',
+    forDoctorsBody:
+      'قرا شي مقال، صححو ولا زيد ليه: سميتك كتبان فالتوقيع مع رابط لصفحتك.',
+    forDoctorsCta: 'عرف كثر',
+    publishedOn: 'تنشر ف',
     voteQuestion: 'واش هاد المقال عاونك؟',
     voteYes: 'إيه',
     voteNo: 'لا',

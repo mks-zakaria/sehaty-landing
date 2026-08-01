@@ -186,3 +186,68 @@ export function bylines(article: Article): Array<{
   }
   return out;
 }
+
+/**
+ * Direction for an article's own text.
+ *
+ * An article carries its own language, which is not necessarily the one the
+ * reader is browsing in: an Arabic article opened while the interface is in
+ * French must still be laid out right-to-left. Keyed off the article rather
+ * than the UI, or half the library renders backwards.
+ */
+export function articleDir(locale: string): 'rtl' | 'ltr' {
+  return locale === 'ar' || locale === 'ary' ? 'rtl' : 'ltr';
+}
+
+/** How many published articles exist in each language, most first. */
+export function countByLocale(articles: Article[]): Array<[string, number]> {
+  const counts = new Map<string, number>();
+  for (const article of articles) {
+    counts.set(article.locale, (counts.get(article.locale) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+function publishedAt(article: Article): number {
+  return article.published_at ? Date.parse(article.published_at) : 0;
+}
+
+/**
+ * What to read next.
+ *
+ * Ranked rather than filtered, so the block is never empty: an article on a
+ * subject nobody else has written about yet still gets neighbours. Same
+ * specialty counts for more than same language, because a reader who came for
+ * the heart is more likely to want the other heart article than an unrelated
+ * one they happen to be able to read — but language still counts, since a
+ * suggestion nobody can read is not a suggestion.
+ *
+ * The article itself is excluded by slug, not by identity: the index and the
+ * detail page fetch separately and would otherwise recommend the page you are
+ * already on.
+ */
+export function relatedArticles(
+  article: Pick<Article, 'slug' | 'locale' | 'specialty_slug'>,
+  all: Article[],
+  limit = 4,
+): Article[] {
+  return all
+    .filter((candidate) => candidate.slug !== article.slug)
+    .map((candidate) => {
+      let score = 0;
+      if (
+        candidate.specialty_slug &&
+        candidate.specialty_slug === article.specialty_slug
+      ) {
+        score += 3;
+      }
+      if (candidate.locale === article.locale) score += 2;
+      return { candidate, score };
+    })
+    .sort(
+      (a, b) =>
+        b.score - a.score || publishedAt(b.candidate) - publishedAt(a.candidate),
+    )
+    .slice(0, limit)
+    .map((entry) => entry.candidate);
+}
