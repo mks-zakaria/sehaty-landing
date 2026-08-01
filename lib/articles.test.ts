@@ -236,3 +236,41 @@ describe('relatedArticles', () => {
     expect(relatedArticles(heart, many, 2).length).toBe(2);
   });
 });
+
+describe('surviving a blip', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('retries once before giving up', async () => {
+    let calls = 0;
+    vi.stubGlobal('fetch', async () => {
+      calls += 1;
+      if (calls === 1) throw new Error('ECONNRESET');
+      return { ok: true, status: 200, json: async () => [] } as unknown as Response;
+    });
+
+    await expect(getArticles()).resolves.toEqual([]);
+    expect(calls).toBe(2);
+  });
+
+  it('does not retry a 404 — that is an answer, not a failure', async () => {
+    let calls = 0;
+    vi.stubGlobal('fetch', async () => {
+      calls += 1;
+      return { ok: false, status: 404 } as unknown as Response;
+    });
+
+    await expect(getArticle('never-written')).resolves.toBeNull();
+    expect(calls).toBe(1);
+  });
+
+  it('retries a 502 before failing', async () => {
+    let calls = 0;
+    vi.stubGlobal('fetch', async () => {
+      calls += 1;
+      return { ok: false, status: 502 } as unknown as Response;
+    });
+
+    await expect(getArticle('vitamine-d')).rejects.toThrow();
+    expect(calls).toBe(2);
+  });
+});

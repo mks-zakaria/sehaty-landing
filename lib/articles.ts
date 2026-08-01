@@ -113,6 +113,39 @@ export const ARTICLES_TAG = 'articles';
 export const MAX_ARTICLES = 200;
 
 /**
+ * True while `next build` is prerendering.
+ *
+ * A build must never depend on a live API: CI has no route to it, and a
+ * momentary blip should not fail a deploy. So the fetches below degrade
+ * quietly during the build and are strict at runtime, which is where a wrong
+ * answer gets cached and served to readers.
+ */
+const IS_BUILD = process.env.NEXT_PHASE === 'phase-production-build';
+
+/**
+ * Fetch, retrying once on a transient failure.
+ *
+ * The droplet occasionally takes a few seconds — a redeploy, a maintenance job
+ * — and one retry absorbs that. Without it the choice is between caching a
+ * wrong 404 and showing a 500, when the honest answer is simply "ask again".
+ * A 404 is never retried: it is an answer, not a failure.
+ */
+async function fetchOnce(url: string, init: RequestInit): Promise<Response> {
+  let last: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, init);
+      if (res.ok || res.status === 404) return res;
+      last = new Error(`HTTP ${res.status}`);
+    } catch (error) {
+      last = error;
+    }
+    if (attempt === 0) await new Promise((r) => setTimeout(r, 300));
+  }
+  throw last instanceof Error ? last : new Error(String(last));
+}
+
+/**
  * Fetch the list.
  *
  * Throws when the API cannot be reached, rather than returning an empty list.
@@ -137,14 +170,14 @@ export async function getArticles(
   if (params.locale) qs.set('locale', params.locale);
   qs.set('limit', String(Math.min(params.limit ?? 100, MAX_ARTICLES)));
   try {
-    const res = await fetch(`${API_URL}/api/v1/articles?${qs.toString()}`, {
+    const res = await fetchOnce(`${API_URL}/api/v1/articles?${qs.toString()}`, {
       next: { revalidate: 3600, tags: [ARTICLES_TAG] },
     });
     if (!res.ok) throw new Error(`articles list: HTTP ${res.status}`);
     const articles = await res.json();
     return Array.isArray(articles) ? (articles as Article[]) : [];
   } catch (error) {
-    if (params.soft) return [];
+    if (params.soft || IS_BUILD) return [];
     throw error;
   }
 }
@@ -177,7 +210,7 @@ export function decodeSlug(slug: string): string {
  * article, so everything that is not a 404 throws.
  */
 export async function getArticle(slug: string): Promise<Article | null> {
-  const res = await fetch(
+  const res = await fetchOnce(
     `${API_URL}/api/v1/articles/${encodeURIComponent(decodeSlug(slug))}`,
     { next: { revalidate: 3600, tags: [articleTag(decodeSlug(slug))] } },
   );
