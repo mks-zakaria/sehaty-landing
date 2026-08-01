@@ -1,3 +1,10 @@
+# [1.12.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.11.3...v1.12.0) (2026-08-01)
+
+
+### Features
+
+* **seo:** FAQ, breadcrumbs and hreflang for the articles and the directory ([#25](https://github.com/mks-zakaria/sehaty-landing/issues/25)) ([1ed51ac](https://github.com/mks-zakaria/sehaty-landing/commit/1ed51acf4ebb15ced690e78fe96cdb25b76f8a3e))
+
 ## [1.11.3](https://github.com/mks-zakaria/sehaty-landing/compare/v1.11.2...v1.11.3) (2026-08-01)
 
 
