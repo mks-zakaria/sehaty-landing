@@ -256,7 +256,7 @@ export default async function ArticlePage({ params }: PageProps) {
         {related.length > 0 && (
           <section className="mt-12">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              {t.readNext}
+              {t.related}
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {related.map((next) => (
