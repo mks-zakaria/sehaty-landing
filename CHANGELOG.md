@@ -1,3 +1,10 @@
+## [1.11.3](https://github.com/mks-zakaria/sehaty-landing/compare/v1.11.2...v1.11.3) (2026-08-01)
+
+
+### Bug Fixes
+
+* **blog:** retry a blip, and never let a build depend on the API ([a7288b6](https://github.com/mks-zakaria/sehaty-landing/commit/a7288b6968abc220d08415c6ae321f3f64012ee8))
+
 ## [1.11.2](https://github.com/mks-zakaria/sehaty-landing/compare/v1.11.1...v1.11.2) (2026-08-01)
 
 
