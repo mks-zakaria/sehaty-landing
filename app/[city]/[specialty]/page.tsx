@@ -14,7 +14,7 @@ import { cityUrl } from '@/lib/env';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary } from '@/lib/dictionaries';
 import { cityName } from '@/lib/format';
-import { doctorListJsonLd, jsonLdScript } from '@/lib/jsonld';
+import { breadcrumbJsonLd, doctorListJsonLd, graph, jsonLdScript } from '@/lib/jsonld';
 import { DoctorCard } from '@/components/DoctorCard';
 
 interface PageProps {
@@ -107,10 +107,20 @@ export default async function CitySpecialtyPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: jsonLdScript(
-            doctorListJsonLd(page.doctors, {
-              name: t.specialtyIn(specialtyName, label),
-              path: `/${city.slug}/${specialty.slug}`,
-            }),
+            graph(
+              doctorListJsonLd(page.doctors, {
+                name: t.specialtyIn(specialtyName, label),
+                path: `/${city.slug}/${specialty.slug}`,
+              }),
+              // The trail a local result prints under it: Sehaty > Casablanca >
+              // Dentistes. It is also what tells a crawler the city page is the
+              // parent of this one, rather than a sibling competing with it.
+              breadcrumbJsonLd([
+                { name: 'Sehaty', path: '/' },
+                { name: label, path: `/${city.slug}` },
+                { name: specialtyName },
+              ]),
+            ),
           ),
         }}
       />

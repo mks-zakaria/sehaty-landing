@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { doctorListJsonLd, jsonLdScript, physicianJsonLd } from './jsonld';
+import { breadcrumbJsonLd, doctorListJsonLd, faqJsonLd, graph, jsonLdScript, physicianJsonLd } from './jsonld';
 import { FIXTURE_DOCTORS, fixtureCityDirectory } from './fixtures';
 
 const FULL = FIXTURE_DOCTORS[0]; // everything filled in
@@ -107,5 +107,57 @@ describe('jsonLdScript', () => {
     const data = physicianJsonLd(FULL, { average: 4.7, count: 38 });
     // The escape is a JSON string escape, so a parser round-trips it.
     expect(JSON.parse(jsonLdScript(data))).toEqual(data);
+  });
+});
+
+describe('graph', () => {
+  it('declares the context once and drops it from the nodes', () => {
+    const combined = graph(
+      { '@context': 'https://schema.org', '@type': 'Physician', name: 'Dr X' },
+      { '@type': 'BreadcrumbList', itemListElement: [] },
+    ) as Record<string, unknown>;
+
+    expect(combined['@context']).toBe('https://schema.org');
+    const nodes = combined['@graph'] as Array<Record<string, unknown>>;
+    expect(nodes).toHaveLength(2);
+    expect(nodes.every((n) => !('@context' in n))).toBe(true);
+    expect(nodes[0]['@type']).toBe('Physician');
+  });
+
+  it('skips parts that have nothing to say', () => {
+    // An empty FAQPage is a structured-data error, so builders return null
+    // rather than an empty shell.
+    const combined = graph({ '@type': 'MedicalWebPage' }, null) as Record<string, unknown>;
+    expect((combined['@graph'] as unknown[]).length).toBe(1);
+  });
+});
+
+describe('faqJsonLd', () => {
+  it('publishes the questions an article ends with', () => {
+    const body = '## Questions fréquentes\n\n**Faut-il consulter ?** Oui, sans tarder.';
+    const faq = faqJsonLd(body) as Record<string, any>;
+
+    expect(faq['@type']).toBe('FAQPage');
+    expect(faq.mainEntity[0].name).toBe('Faut-il consulter ?');
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe('Oui, sans tarder.');
+  });
+
+  it('is null when there is no FAQ, rather than an empty one', () => {
+    expect(faqJsonLd('## Titre\n\nDu texte.')).toBeNull();
+  });
+});
+
+describe('breadcrumbJsonLd', () => {
+  it('numbers the trail and leaves the current page unlinked', () => {
+    const crumbs = breadcrumbJsonLd([
+      { name: 'Sehaty', path: '/' },
+      { name: 'Casablanca', path: '/casablanca' },
+      { name: 'Dentistes' },
+    ]) as Record<string, any>;
+
+    expect(crumbs.itemListElement.map((c: any) => c.position)).toEqual([1, 2, 3]);
+    expect(crumbs.itemListElement[1].item).toContain('/casablanca');
+    // A self-referential link on the last crumb renders the trail as a loop.
+    expect('item' in crumbs.itemListElement[2]).toBe(false);
   });
 });

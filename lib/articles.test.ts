@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   MAX_ARTICLES,
   getArticle,
+  languageAlternates,
   articleDir,
   bylines,
   countByLocale,
@@ -272,5 +273,42 @@ describe('surviving a blip', () => {
 
     await expect(getArticle('vitamine-d')).rejects.toThrow();
     expect(calls).toBe(2);
+  });
+});
+
+describe('languageAlternates', () => {
+  const fr = { ...BASE, slug: 'coup-de-soleil', locale: 'fr', topic_key: 'sunburn' };
+  const ar = { ...BASE, slug: 'ضربة-شمس', locale: 'ar', topic_key: 'sunburn' };
+  const other = { ...BASE, slug: 'autre', locale: 'fr', topic_key: 'kidney-stones' };
+
+  it('is reciprocal and names a default', () => {
+    const linked = { ...fr, translations: [{ locale: 'ar', slug: ar.slug, title: 'ض' }] };
+    expect(languageAlternates(linked)).toEqual({
+      fr: '/blog/coup-de-soleil',
+      ar: '/blog/ضربة-شمس',
+      // French is the site default, so it is what a reader outside both
+      // audiences should land on.
+      'x-default': '/blog/coup-de-soleil',
+    });
+  });
+
+  it('recovers the pair from a list, where translations are not embedded', () => {
+    // The sitemap reads the list endpoint, which does not carry them.
+    expect(languageAlternates(fr, [fr, ar, other])).toEqual({
+      fr: '/blog/coup-de-soleil',
+      ar: '/blog/ضربة-شمس',
+      'x-default': '/blog/coup-de-soleil',
+    });
+  });
+
+  it('says nothing when an article stands alone', () => {
+    // An hreflang set of one is worse than none: it claims a relationship that
+    // does not exist.
+    expect(languageAlternates({ ...fr, topic_key: null }, [fr, other])).toEqual({});
+    expect(languageAlternates(fr, [fr])).toEqual({});
+  });
+
+  it('never groups two articles that share nothing but a language', () => {
+    expect(languageAlternates(fr, [fr, other])).toEqual({});
   });
 });

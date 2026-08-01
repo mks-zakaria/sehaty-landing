@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getCities, getCitySpecialties, isReservedSegment } from '@/lib/cities';
-import { getArticles, MAX_ARTICLES } from '@/lib/articles';
+import { getArticles, languageAlternates, MAX_ARTICLES } from '@/lib/articles';
 import { getDoctorSlugs } from '@/lib/doctors';
 import { SITE_URL } from '@/lib/env';
 
@@ -78,12 +78,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily' as const,
       priority: 0.8,
     },
-    ...articles.map((article) => ({
-      url: `${base}/blog/${article.slug}`,
-      lastModified: article.published_at ? new Date(article.published_at) : lastModified,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    ...articles.map((article) => {
+      // Declare the other language here as well as in the page head. A crawler
+      // that only ever reads the sitemap still learns that these two URLs are
+      // one answer, instead of ranking them against each other.
+      const languages = languageAlternates(article, articles);
+      return {
+        url: `${base}/blog/${article.slug}`,
+        lastModified: article.published_at ? new Date(article.published_at) : lastModified,
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+        ...(Object.keys(languages).length > 0
+          ? {
+              alternates: {
+                languages: Object.fromEntries(
+                  Object.entries(languages).map(([locale, path]) => [locale, `${base}${path}`]),
+                ),
+              },
+            }
+          : {}),
+      };
+    }),
     ...['/terms', '/privacy', '/review-policy', '/right-of-reply'].map((path) => ({
       url: `${base}${path}`,
       lastModified,

@@ -91,3 +91,33 @@ export function headings(body: string): string[] {
     .filter((block): block is Extract<Block, { kind: 'heading' }> => block.kind === 'heading')
     .map((block) => block.spans.map((span) => span.text).join(''));
 }
+
+/**
+ * The question-and-answer pairs an article ends with.
+ *
+ * Detected by shape rather than by heading text, so it works in French and in
+ * Arabic without either being hardcoded: a paragraph that opens with a bold run
+ * and continues with plain text is a question and its answer. Nothing else in
+ * these articles is written that way.
+ *
+ * Used to publish the pairs as structured data. A "Questions fréquentes"
+ * section a crawler cannot recognise is a section that only helps the readers
+ * who already found the page.
+ */
+export function faqPairs(body: string): Array<{ question: string; answer: string }> {
+  const pairs: Array<{ question: string; answer: string }> = [];
+  for (const block of parseMarkdown(body)) {
+    if (block.kind !== 'paragraph') continue;
+    const [first, ...rest] = block.spans;
+    if (!first?.bold) continue;
+    const question = first.text.trim();
+    const answer = rest
+      .map((span) => span.text)
+      .join('')
+      .trim();
+    // Both halves have to be there: a bold lead-in with nothing after it is
+    // emphasis, not a question.
+    if (question && answer) pairs.push({ question, answer });
+  }
+  return pairs;
+}

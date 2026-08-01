@@ -9,7 +9,7 @@ import {
 import { API_URL, landingUrl } from '@/lib/env';
 import { getLocale } from '@/lib/locale.server';
 import { getDictionary } from '@/lib/dictionaries';
-import { jsonLdScript, physicianJsonLd } from '@/lib/jsonld';
+import { breadcrumbJsonLd, graph, jsonLdScript, physicianJsonLd } from '@/lib/jsonld';
 import { LandingBeacon } from '@/components/LandingBeacon';
 import { DoctorPageDesign } from '@/components/layouts';
 import { getTemplate, resolveSections } from '@/lib/templates';
@@ -125,7 +125,16 @@ export default async function DoctorPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLdScript(physicianJsonLd(doctor, rating)),
+          __html: jsonLdScript(
+            graph(
+              physicianJsonLd(doctor, rating),
+              breadcrumbJsonLd([
+                { name: 'Sehaty', path: '/' },
+                ...(doctor.city ? [{ name: doctor.city, path: `/${encodeURIComponent(doctor.city.toLowerCase())}` }] : []),
+                { name: doctor.full_name },
+              ]),
+            ),
+          ),
         }}
       />
       <LandingBeacon slug={doctor.slug} apiUrl={API_URL} />
