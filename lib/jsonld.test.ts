@@ -9,7 +9,7 @@ describe('physicianJsonLd', () => {
   it('emits a Physician with the canonical url as its id', () => {
     const data = physicianJsonLd(FULL, { average: 4.7, count: 38 });
     expect(data['@type']).toBe('Physician');
-    expect(data['@id']).toBe('https://sehaty.ma/dr/dr-amina-bennani');
+    expect(data['@id']).toBe('https://snaptle.com/dr/dr-amina-bennani');
   });
 
   it('expands each opening range into its own specification', () => {

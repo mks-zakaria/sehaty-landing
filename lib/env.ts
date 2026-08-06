@@ -5,18 +5,18 @@
 
 /** Base URL of the patient booking app — where "Book" CTAs deep-link. */
 export const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.sehaty.ma';
+  process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.snaptle.com';
 
 /** Base URL of the public Sehaty API — the source of doctor data. */
 export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? 'https://api.sehaty.ma';
+  process.env.NEXT_PUBLIC_API_URL ?? 'https://api.snaptle.com';
 
 /**
  * Canonical base URL of *this* landing site (the brochure QR target).
  * Used for `<canonical>` links, OpenGraph URLs and the on-page QR code.
  */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sehaty.ma';
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://snaptle.com';
 
 /**
  * Outline the reserved advertising placements instead of rendering nothing.
@@ -57,11 +57,15 @@ export function citySpecialtyUrl(city: string, specialty: string): string {
  * third party since 2017, with live MX. Mail sent to ask for a listing to be
  * removed was being delivered to someone else's server.
  *
- * Set these the day the real domain has mailboxes: one edit, not sixty.
+ * They now point at `snaptle.com`, which we own. Its MX is Namecheap email
+ * forwarding, so each alias below must also be created in the registrar's Email
+ * Forwarding panel: a domain we own still bounces mail to a mailbox that was
+ * never set up, and a bounced removal request fails the doctor just as surely
+ * as a misdelivered one.
  */
 export const CONTACT_EMAIL =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'contact@sehaty.ma';
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'contact@snaptle.com';
 export const PRIVACY_EMAIL =
-  process.env.NEXT_PUBLIC_PRIVACY_EMAIL ?? 'privacy@sehaty.ma';
+  process.env.NEXT_PUBLIC_PRIVACY_EMAIL ?? 'privacy@snaptle.com';
 export const MODERATION_EMAIL =
-  process.env.NEXT_PUBLIC_MODERATION_EMAIL ?? 'moderation@sehaty.ma';
+  process.env.NEXT_PUBLIC_MODERATION_EMAIL ?? 'moderation@snaptle.com';
