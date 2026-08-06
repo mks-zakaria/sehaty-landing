@@ -1,3 +1,10 @@
+# [1.14.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.13.0...v1.14.0) (2026-08-06)
+
+
+### Features
+
+* **brand:** rename to Snaptle, redesign the mark, and ship share cards ([#28](https://github.com/mks-zakaria/sehaty-landing/issues/28)) ([19e3e7c](https://github.com/mks-zakaria/sehaty-landing/commit/19e3e7c03623b13329c537a2ea6ddd96aa45ffbe))
+
 # [1.13.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.12.0...v1.13.0) (2026-08-06)
 
 
