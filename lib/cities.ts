@@ -1,4 +1,5 @@
 import { API_URL } from './env';
+import type { Locale } from './i18n';
 import { USE_FIXTURES } from './doctors';
 import {
   fixtureCities,
@@ -129,13 +130,13 @@ export function isReservedSegment(segment: string): boolean {
 }
 
 /** Localized specialty label, mirroring `specialtyLabel` for doctor pages. */
-export function citySpecialtyLabel(
-  specialty: CitySpecialtyRef,
-  locale: 'fr' | 'ar' | 'ary',
-): string {
+export function citySpecialtyLabel(specialty: CitySpecialtyRef, locale: Locale): string {
   if (locale === 'ary') {
     return specialty.name_ary || specialty.name_ar || specialty.name_fr;
   }
   if (locale === 'ar') return specialty.name_ar || specialty.name_fr;
+  // `name_en` was already carried in the payload but only ever reached as the
+  // last fallback behind French. For an English reader it is the first choice.
+  if (locale === 'en') return specialty.name_en || specialty.name_fr;
   return specialty.name_fr || specialty.name_en;
 }

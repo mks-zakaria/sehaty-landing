@@ -578,7 +578,12 @@ const ary: LegalContent = {
   ),
 };
 
-const CONTENT: Record<Locale, LegalContent> = { fr, ar, ary };
+// `en` deliberately serves the French text. These are legal documents
+// governing a service under Moroccan law, and a reader relies on a privacy
+// policy to exercise a data right — an unreviewed English translation is a
+// worse answer than the version that actually governs. Swap in a real `en`
+// document once a lawyer has signed one off.
+const CONTENT: Record<Locale, LegalContent> = { fr, en: fr, ar, ary };
 
 export async function generateMetadata(
   _props: unknown,

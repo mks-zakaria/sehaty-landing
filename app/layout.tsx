@@ -25,7 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const title = `Snaptle — ${dict.hero.titleLead} ${dict.hero.titleHighlight}`;
-  const ogLocale = locale === 'fr' ? 'fr_MA' : 'ar_MA';
+  // en is `en_US` rather than `en_MA`: the English pages exist for readers
+  // outside Morocco, and en_MA would tell a crawler the opposite.
+  const ogLocale = { fr: 'fr_MA', en: 'en_US', ar: 'ar_MA', ary: 'ar_MA' }[locale];
   return {
     title: { default: title, template: '%s | Snaptle' },
     description: dict.hero.subtitle,

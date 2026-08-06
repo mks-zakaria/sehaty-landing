@@ -1,9 +1,17 @@
 import type { Locale } from './i18n';
 import type { OpeningHours } from './doctors';
 
-/** BCP-47 locale for Intl number/date formatting. */
+/**
+ * BCP-47 locale for Intl number/date formatting.
+ *
+ * English resolves to en-GB, not en-US: day/month ordering then matches the
+ * French and Arabic renderings of the same page, and a practice's opening date
+ * should not read differently depending on which language you picked. Grouped
+ * numerals are identical either way.
+ */
 function localeFor(locale: Locale): string {
-  return locale === 'ar' || locale === 'ary' ? 'ar-MA' : 'fr-FR';
+  if (locale === 'ar' || locale === 'ary') return 'ar-MA';
+  return locale === 'en' ? 'en-GB' : 'fr-FR';
 }
 
 /** List separator — Arabic comma for the RTL locales. */
@@ -19,6 +27,7 @@ export function formatMad(amount: number, locale: Locale): string {
 
 const LANGUAGE_NAMES: Record<Locale, Record<string, string>> = {
   fr: { fr: 'Français', ar: 'Arabe', ary: 'Darija', en: 'Anglais', es: 'Espagnol', ber: 'Amazigh', zgh: 'Amazigh' },
+  en: { fr: 'French', ar: 'Arabic', ary: 'Darija', en: 'English', es: 'Spanish', ber: 'Amazigh', zgh: 'Amazigh' },
   ar: { fr: 'الفرنسية', ar: 'العربية', ary: 'الدارجة', en: 'الإنجليزية', es: 'الإسبانية', ber: 'الأمازيغية', zgh: 'الأمازيغية' },
   ary: { fr: 'الفرنسية', ar: 'العربية', ary: 'الدارجة', en: 'النݣليزية', es: 'الإسبانية', ber: 'الأمازيغية', zgh: 'الأمازيغية' },
 };
@@ -178,6 +187,7 @@ export function insuranceLabel(slug: string): string {
 /** Weekday names, index 0=Monday to match `OpeningHours.weekday`. */
 const WEEKDAYS: Record<Locale, string[]> = {
   fr: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
+  en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   ar: ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
   ary: ['التنين', 'التلات', 'لاربع', 'لخميس', 'الجمعة', 'السبت', 'لحد'],
 };
