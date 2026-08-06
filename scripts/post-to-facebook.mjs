@@ -4,14 +4,19 @@
  *
  * Meta has no static API key. What you hold is an OAuth access token, and the
  * one the Graph API Explorer hands you expires in about an hour — fine for
- * `--check`, useless for anything scheduled. For automation create a System
- * User in Business Manager, assign it the Page, and generate a token there;
- * those do not expire.
+ * `--check`, useless for anything scheduled.
+ *
+ * A System User token is the tidy answer but needs a verified business, which
+ * is a queue you cannot jump. `--exchange` is the way through without one:
+ * a short-lived user token is traded for a long-lived one (~60 days), and the
+ * *Page* tokens derived from that do not expire at all. Same result, no
+ * verification, and it works on a Page you already administer.
  *
  * **Nothing publishes without `--publish`.** A post to a real Page is public
  * the instant it lands and cannot be un-seen by whoever already scrolled past
  * it, so the default is a dry run that prints exactly what would be sent.
  *
+ *   node scripts/post-to-facebook.mjs --exchange
  *   node scripts/post-to-facebook.mjs --check
  *   node scripts/post-to-facebook.mjs --latest
  *   node scripts/post-to-facebook.mjs my-article-slug
@@ -23,10 +28,16 @@
  *   FB_GRAPH_VERSION   default v21.0; set to whatever your App dashboard shows
  *   SEHATY_API_URL     article source, e.g. https://api.snaptle.com
  *   SITE_URL           default https://snaptle.com
+ *
+ * For --exchange only:
+ *   FB_APP_ID, FB_APP_SECRET, FB_SHORT_TOKEN
  */
 
 const GRAPH_VERSION = process.env.FB_GRAPH_VERSION || 'v21.0';
-const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;
+// Overridable so the token dance can be exercised against a stub. Nothing else
+// in here is worth testing against the real Graph — every run costs a token.
+const GRAPH_BASE = (process.env.FB_GRAPH_BASE || 'https://graph.facebook.com').replace(/\/$/, '');
+const GRAPH = `${GRAPH_BASE}/${GRAPH_VERSION}`;
 const API_URL = (process.env.SEHATY_API_URL || '').replace(/\/$/, '');
 const SITE_URL = (process.env.SITE_URL || 'https://snaptle.com').replace(/\/$/, '');
 const PAGE_ID = process.env.FB_PAGE_ID;
@@ -79,6 +90,67 @@ async function check() {
   }
 }
 
+/** A Graph GET whose token rides in the query string rather than a header. */
+async function getJson(url) {
+  const res = await fetch(url);
+  const json = await res.json().catch(() => ({}));
+  if (json.error) die(`Graph ${json.error.code}: ${json.error.message}`);
+  if (!res.ok) die(`Graph HTTP ${res.status}`);
+  return json;
+}
+
+/**
+ * Trade a one-hour Explorer token for Page tokens that do not expire.
+ *
+ * Two hops, and the second is the one people miss. Exchanging gets you a
+ * long-lived *user* token, still only ~60 days; the Page tokens read off
+ * `/me/accounts` while holding it inherit no expiry at all. Stopping after hop
+ * one is why so many integrations quietly die two months in.
+ *
+ * Needs no business verification — only that you administer the Page.
+ */
+async function exchange() {
+  const appId = process.env.FB_APP_ID;
+  const secret = process.env.FB_APP_SECRET;
+  const short = process.env.FB_SHORT_TOKEN;
+  if (!appId || !secret || !short) {
+    die('--exchange needs FB_APP_ID, FB_APP_SECRET and FB_SHORT_TOKEN.');
+  }
+
+  const longUrl = new URL(`${GRAPH}/oauth/access_token`);
+  longUrl.searchParams.set('grant_type', 'fb_exchange_token');
+  longUrl.searchParams.set('client_id', appId);
+  longUrl.searchParams.set('client_secret', secret);
+  longUrl.searchParams.set('fb_exchange_token', short);
+  const long = await getJson(longUrl);
+  const days = long.expires_in ? Math.round(long.expires_in / 86400) : null;
+  console.log(`✓ long-lived user token${days ? ` (~${days} days)` : ''}`);
+
+  const accountsUrl = new URL(`${GRAPH}/me/accounts`);
+  accountsUrl.searchParams.set('access_token', long.access_token);
+  const accounts = await getJson(accountsUrl);
+  const pages = accounts.data ?? [];
+  if (!pages.length) {
+    die('no Pages on this token — check pages_show_list was granted, and that you administer the Page.');
+  }
+
+  for (const page of pages) {
+    // expires_at 0 is Graph's way of saying never; worth proving rather than
+    // asserting, since the whole point of the second hop is that it holds.
+    const debugUrl = new URL(`${GRAPH}/debug_token`);
+    debugUrl.searchParams.set('input_token', page.access_token);
+    debugUrl.searchParams.set('access_token', `${appId}|${secret}`);
+    const info = await getJson(debugUrl).catch(() => null);
+    const expiry = info?.data?.expires_at === 0 ? 'never expires' : 'has an expiry — see below';
+
+    console.log(`\n─ ${page.name}`);
+    console.log(`  FB_PAGE_ID=${page.id}`);
+    console.log(`  FB_PAGE_TOKEN=${page.access_token}`);
+    console.log(`  (${expiry})`);
+  }
+  console.log('\nStore these like passwords — a Page token posts as the Page.');
+}
+
 async function fetchArticles() {
   if (!API_URL) die('SEHATY_API_URL is not set.');
   const res = await fetch(`${API_URL}/api/v1/articles?limit=50`);
@@ -109,6 +181,7 @@ async function main() {
   const args = process.argv.slice(2);
   const publish = args.includes('--publish');
 
+  if (args.includes('--exchange')) return exchange();
   if (args.includes('--check')) return check();
 
   const articles = (await fetchArticles()).filter((a) => a.status === 'PUBLISHED' || !a.status);
