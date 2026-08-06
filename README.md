@@ -128,6 +128,36 @@ A System User token in
 tidier answer for a team, but it requires a verified business — `--exchange`
 gets you the same durability without that queue.
 
+## Pinterest pins
+
+One 1000x1500 pin per published article, plus the worksheet used to schedule
+them.
+
+```bash
+SEHATY_API_URL=https://api.snaptle.com node scripts/gen-pinterest-pins.mjs
+```
+
+Writes `marketing/pinterest/pins/<slug>.png` and `marketing/pinterest/pins-fr.csv`
+(`slug, board, pin_title, description, link, image, alt_text, publish_date,
+byline, published_at`). `publish_date` is blank on purpose — fill it in and the
+sheet becomes the calendar. Titles are clamped to Pinterest's 100 characters and
+descriptions to 500, and links carry
+`utm_source=pinterest&utm_medium=social&utm_campaign=blog-pins`.
+
+The CSV is written with a UTF-8 BOM. Without it Excel reads the file as a legacy
+codepage and every French accent arrives as mojibake, which is most of these
+titles.
+
+**Latin-script locales only.** ImageMagick's PANGO delegate is unavailable here,
+and without Pango there is no Arabic shaping or bidi — `caption:` renders Arabic
+as disconnected letters in the wrong order. `ar`/`ary` are skipped rather than
+mangled; the script reports what it skipped.
+
+**On the SEO value:** Pinterest outbound links are `nofollow`, so pins pass no
+link equity. What they do is referral traffic, and pin images themselves rank in
+Google Images — worth having, but it is a distribution channel, not a
+link-building one.
+
 ## Mock API
 
 Doctor data lives in [`lib/doctors.ts`](lib/doctors.ts). `getDoctor(slug)` is an
