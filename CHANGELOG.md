@@ -1,3 +1,10 @@
+# [1.16.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.15.0...v1.16.0) (2026-08-06)
+
+
+### Features
+
+* **distribution:** post published articles to the Facebook Page ([#30](https://github.com/mks-zakaria/sehaty-landing/issues/30)) ([a0836d1](https://github.com/mks-zakaria/sehaty-landing/commit/a0836d1959a95862b3f5ff18984552c4f77b74d7))
+
 # [1.15.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.14.0...v1.15.0) (2026-08-06)
 
 
