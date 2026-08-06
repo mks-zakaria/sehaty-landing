@@ -311,6 +311,175 @@ const fr: Dictionary = {
   switcher: { label: 'Langue' },
 };
 
+/**
+ * English.
+ *
+ * The reach copy is deliberately not globalised: the doctors in this directory
+ * practise in Morocco, so "Across Morocco" stays "Across Morocco". An English
+ * reader arriving from social is welcome to the health writing — implying we
+ * can book them a doctor in their own city would be a lie the booking flow
+ * then has to break.
+ */
+const en: Dictionary = {
+  nav: {
+    features: 'Features',
+    howItWorks: 'How it works',
+    openApp: 'Open the app',
+    home: 'Home',
+  },
+  hero: {
+    badge: 'Your health, made simple',
+    titleLead: 'Find and book',
+    titleHighlight: 'your doctor',
+    subtitle:
+      'Search for a trusted doctor near you, check their availability and book your appointment online in seconds.',
+    ctaBook: 'Book an appointment',
+    ctaHow: 'How it works',
+    trustVerified: 'Verified doctors',
+    trust247: 'Book around the clock',
+    trustEverywhere: 'Across Morocco',
+  },
+  features: {
+    heading: 'Everything you need to take care of yourself',
+    subheading:
+      'From finding the right specialist to reminding you about your appointment, Snaptle handles it.',
+    items: [
+      {
+        title: 'Find the right doctor',
+        body: 'Search by specialty and by city, with reviews from real patients so you can choose with confidence.',
+      },
+      {
+        title: 'Close to home',
+        body: 'See the doctors around you on the map and get to the practice in one tap.',
+      },
+      {
+        title: 'Book online',
+        body: 'Pick a slot that suits you — no phone call, no waiting on hold.',
+      },
+      {
+        title: 'Get reminded',
+        body: 'Automatic reminders so you never miss an appointment.',
+      },
+    ],
+  },
+  steps: {
+    heading: 'How it works',
+    subheading: 'Three steps and your appointment is booked.',
+    items: [
+      { title: 'Search', body: 'Enter a specialty or a doctor’s name, and your city.' },
+      { title: 'Choose', body: 'Compare profiles, reviews and live availability.' },
+      { title: 'Book', body: 'Confirm your slot in seconds — that’s it.' },
+    ],
+  },
+  closing: {
+    heading: 'Ready to book?',
+    subtitle: 'Join the patients booking their consultations online with Snaptle.',
+    cta: 'Book an appointment',
+  },
+  footer: {
+    copyright: 'Snaptle — your health, made simple.',
+    legalNav: 'Legal',
+  },
+  legalLinks: {
+    terms: 'Terms of use',
+    privacy: 'Privacy policy',
+    reviewPolicy: 'Review policy',
+    rightOfReply: 'Right of reply',
+  },
+  blog: {
+    heading: 'Health questions',
+    subtitle:
+      'Answers written from the medical literature, reviewed and signed off by doctors practising in Morocco.',
+    readMore: 'Read',
+    empty: 'No articles published yet.',
+    validatedBy: 'Reviewed by',
+    author: 'Author',
+    validated: 'Approved',
+    rectified: 'Corrected',
+    enriched: 'Expanded',
+    sources: 'Sources',
+    disclaimer:
+      'This article is general information and is not a substitute for a consultation. If you have symptoms, see a doctor.',
+    backToBlog: 'All questions',
+    seeProfile: 'View page',
+    languageWidget: 'Language',
+    languageHint:
+      'Changes the site language. Articles are filtered separately, at the top of the list.',
+    recent: 'Recent articles',
+    related: 'Related articles',
+    alsoIn: 'Also in',
+    allLanguages: 'All',
+    forDoctors: 'Are you a doctor?',
+    forDoctorsBody:
+      'Review an article, correct it or add to it: your name appears in the byline, linked to your page.',
+    forDoctorsCta: 'Learn more',
+    publishedOn: 'Published on',
+    voteQuestion: 'Did this article help you?',
+    voteYes: 'Yes',
+    voteNo: 'No',
+    voteThanks: 'Thanks — noted.',
+    voteTally: 'Found helpful by {helpful} of {total}.',
+    voteFailed: 'Your answer could not be saved. Please try again.',
+  },
+  doctor: {
+    officialPage: 'Official page',
+    fee: 'Consultation fee',
+    languages: 'Languages spoken',
+    book: 'Book an appointment',
+    presentation: 'About',
+    location: 'Location',
+    viewOnMap: 'View on the map',
+    approximateLocation:
+      'Approximate location — call the practice for the exact address.',
+    sharePage: 'Share this page',
+    qrHint: 'Scan or display this QR code to open your Snaptle page.',
+    qrAlt: 'QR code to this page',
+    poweredBy: 'Powered by',
+    verified: 'Verified',
+    reviews: (n) => `(${n} reviews)`,
+    notFound: 'Doctor not found',
+    call: 'Call',
+    whatsapp: 'WhatsApp',
+    directions: 'Directions',
+    hours: 'Opening hours',
+    openNow: 'Open now',
+    closedNow: 'Closed now',
+    closedDay: 'Closed',
+    insurance: 'Insurance accepted',
+    tiersPayant: 'Direct billing accepted',
+    unclaimed: 'Unclaimed page',
+    isThisYou: 'This page was created from publicly available professional information.',
+    claimIt: 'Are you this doctor? Claim this page',
+    requestRemoval: 'Request removal',
+    whyPublished: 'Why this page exists',
+    bookingUnavailable: 'Online booking unavailable',
+    callInstead: 'Contact the practice directly by phone or WhatsApp.',
+    equipment: 'Practice equipment',
+    faq: 'Frequently asked questions',
+  },
+  city: {
+    doctorsIn: (city) => `Doctors in ${city}`,
+    specialtyIn: (specialty, city) => `${specialty} in ${city}`,
+    browseSpecialties: 'Specialties',
+    browseDistricts: 'Neighbourhoods',
+    doctorCount: (n) => (n === 1 ? '1 doctor' : `${n} doctors`),
+    noDoctors: 'No doctors yet.',
+    seeProfile: 'View profile',
+    allSpecialties: 'All specialties',
+    backToCity: (city) => `← ${city}`,
+    notFound: 'City not found',
+  },
+  legal: {
+    backHome: '← Back to home',
+    lastUpdatedLabel: 'Last updated',
+    draftTitle: 'Draft — pending legal review',
+    draftBody:
+      'This document is a plain-language template. It is provided for guidance, has not yet been approved by legal counsel, and does not constitute legal advice. The final text, once reviewed by a lawyer, will take precedence.',
+    contactQuestion: 'A question about this document? Write to us at',
+  },
+  switcher: { label: 'Language' },
+};
+
 const ar: Dictionary = {
   nav: {
     features: 'المميزات',
@@ -625,7 +794,7 @@ const ary: Dictionary = {
   switcher: { label: 'اللغة' },
 };
 
-const dictionaries: Record<Locale, Dictionary> = { fr, ar, ary };
+const dictionaries: Record<Locale, Dictionary> = { fr, en, ar, ary };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];
