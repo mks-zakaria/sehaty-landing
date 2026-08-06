@@ -71,8 +71,8 @@ Copy `.env.example` to `.env.local` and adjust as needed:
 
 | Variable               | Default                   | Purpose                          |
 | ---------------------- | ------------------------- | -------------------------------- |
-| `NEXT_PUBLIC_APP_URL`  | `https://app.sehaty.ma`   | Booking app (where CTAs point)   |
-| `NEXT_PUBLIC_API_URL`  | `https://api.sehaty.ma`   | Public API (doctor data source)  |
+| `NEXT_PUBLIC_APP_URL`  | `https://app.snaptle.com` | Booking app (where CTAs point)   |
+| `NEXT_PUBLIC_API_URL`  | `https://api.snaptle.com` | Public API (doctor data source)  |
 
 ## Mock API
 
