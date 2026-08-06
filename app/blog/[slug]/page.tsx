@@ -22,6 +22,7 @@ import { ArticleBeacon } from '@/components/ArticleBeacon';
 import { BlogSidebar } from '@/components/BlogSidebar';
 import { DoctorByline } from '@/components/DoctorByline';
 import { API_URL } from '@/lib/env';
+import { EDITOR } from '@/lib/editorial';
 
 /**
  * One published article.
@@ -91,11 +92,28 @@ function verdictLabel(
 
 function Signatories({ article, t }: { article: Article; t: Dictionary['blog'] }) {
   const signed = bylines(article);
-  if (signed.length === 0) return null;
+  // A platform-written article carries no doctor as its author, and used to
+  // carry no name at all — which on a page about someone's body reads as
+  // machine output however well it cites. The editor is named instead, and
+  // linked to the page that says plainly that he is not a doctor.
+  const writtenByEditor = !(article.author_slug && article.author_name);
 
   return (
     <section className="mt-10 rounded-2xl border border-brand/15 bg-brand/5 p-5 dark:border-brand-light/15 dark:bg-brand-light/5">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+      {writtenByEditor && (
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          {t.writtenBy}{' '}
+          <Link
+            href={EDITOR.url}
+            className="font-semibold text-brand hover:underline dark:text-brand-light"
+          >
+            {EDITOR.name}
+          </Link>
+        </p>
+      )}
+      {signed.length === 0 ? null : (
+      <>
+      <h2 className="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         {t.validatedBy}
       </h2>
       <ul className="mt-3 space-y-3">
@@ -120,6 +138,8 @@ function Signatories({ article, t }: { article: Article; t: Dictionary['blog'] }
           </li>
         ))}
       </ul>
+      </>
+      )}
     </section>
   );
 }
