@@ -53,13 +53,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const label = cityName(city.label, locale);
   const title = dict.city.doctorsIn(label);
-  const description = `${dict.city.doctorCount(city.doctor_count)} — ${title}. Trouvez un médecin près de chez vous et prenez rendez-vous sur Sehaty.`;
+  const description = `${dict.city.doctorCount(city.doctor_count)} — ${title}. Trouvez un médecin près de chez vous et prenez rendez-vous sur Snaptle.`;
 
   return {
     title,
     description,
     alternates: { canonical: `/${city.slug}` },
-    openGraph: { title: `${title} | Sehaty`, description, url: `/${city.slug}` },
+    openGraph: { title: `${title} | Snaptle`, description, url: `/${city.slug}` },
   };
 }
 
@@ -92,7 +92,7 @@ export default async function CityPage({ params }: PageProps) {
                 name: t.doctorsIn(label),
                 path: `/${city.slug}`,
               }),
-              breadcrumbJsonLd([{ name: 'Sehaty', path: '/' }, { name: label }]),
+              breadcrumbJsonLd([{ name: 'Snaptle', path: '/' }, { name: label }]),
             ),
           ),
         }}

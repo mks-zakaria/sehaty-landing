@@ -15,12 +15,12 @@ interface LegalContent {
 const fr: LegalContent = {
   title: 'Politique de confidentialité',
   intro:
-    'Comment Sehaty collecte, utilise et protège vos données personnelles.',
+    'Comment Snaptle collecte, utilise et protège vos données personnelles.',
   lastUpdated: '15 juillet 2026',
   body: (
     <>
       <p>
-        Sehaty accorde une grande importance à la protection de votre vie
+        Snaptle accorde une grande importance à la protection de votre vie
         privée. Cette politique décrit les données que nous traitons et vos
         droits. Elle s’inscrit dans l’esprit de la{' '}
         <strong>loi n° 09-08</strong> relative à la protection des personnes
@@ -36,7 +36,7 @@ const fr: LegalContent = {
       <h2>1. Responsable du traitement</h2>
       <p>
         Le responsable du traitement des données est <strong>Agrogo SARL</strong>,
-        société éditrice de Sehaty. Pour toute question
+        société éditrice de Snaptle. Pour toute question
         relative à vos données, contactez-nous à{' '}
         <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
@@ -99,7 +99,7 @@ const fr: LegalContent = {
 
       <h2 id="fiches-importees">4 bis. Fiches de médecins publiées sans inscription</h2>
       <p>
-        Une partie des fiches professionnelles publiées sur Sehaty a été
+        Une partie des fiches professionnelles publiées sur Snaptle a été
         constituée à partir d’<strong>annuaires professionnels publics</strong>{' '}
         (pages jaunes et annuaires médicaux en ligne), avant tout contact avec
         le médecin concerné. Ces fiches sont signalées comme{' '}
@@ -138,7 +138,7 @@ const fr: LegalContent = {
         Les données de santé bénéficient d’une protection renforcée. Leur accès
         est limité aux personnes qui en ont besoin dans le cadre du soin
         (principalement le médecin concerné et, sous sa responsabilité, son
-        assistant(e)). Sehaty ne vend jamais vos données et ne les utilise pas à
+        assistant(e)). Snaptle ne vend jamais vos données et ne les utilise pas à
         des fins publicitaires.
       </p>
 
@@ -588,7 +588,7 @@ export async function generateMetadata(
   return {
     title: c.title,
     description:
-      'La politique de confidentialité de Sehaty, conforme à l’esprit de la loi 09-08 relative à la protection des données personnelles et aux principes de la CNDP : données collectées, finalités, base légale, durée de conservation, sécurité et droits des personnes.',
+      'La politique de confidentialité de Snaptle, conforme à l’esprit de la loi 09-08 relative à la protection des données personnelles et aux principes de la CNDP : données collectées, finalités, base légale, durée de conservation, sécurité et droits des personnes.',
     alternates: { canonical: '/privacy' },
   };
 }

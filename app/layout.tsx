@@ -24,21 +24,23 @@ const cairo = Cairo({
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const title = `Sehaty — ${dict.hero.titleLead} ${dict.hero.titleHighlight}`;
+  const title = `Snaptle — ${dict.hero.titleLead} ${dict.hero.titleHighlight}`;
   const ogLocale = locale === 'fr' ? 'fr_MA' : 'ar_MA';
   return {
-    title: { default: title, template: '%s | Sehaty' },
+    title: { default: title, template: '%s | Snaptle' },
     description: dict.hero.subtitle,
     metadataBase: new URL(SITE_URL),
     openGraph: {
       type: 'website',
-      siteName: 'Sehaty',
+      siteName: 'Snaptle',
       locale: ogLocale,
       title,
       description: dict.hero.subtitle,
       url: '/',
     },
-    twitter: { card: 'summary', title, description: dict.hero.subtitle },
+    // `summary` renders a thumbnail beside the text; the share cards this site
+    // now generates are 1200x630 and only pay off in the large format.
+    twitter: { card: 'summary_large_image', title, description: dict.hero.subtitle },
   };
 }
 

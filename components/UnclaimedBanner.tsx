@@ -28,7 +28,7 @@ interface UnclaimedBannerProps {
  * answered; a form that posts into a queue nobody watches does not.
  */
 export function UnclaimedBanner({ slug, locale, labels }: UnclaimedBannerProps) {
-  const subject = encodeURIComponent(`Sehaty — ${slug}`);
+  const subject = encodeURIComponent(`Snaptle — ${slug}`);
   const claimHref = `mailto:${CONTACT_EMAIL}?subject=${subject}%20(revendication)`;
   const removalHref = `mailto:${CONTACT_EMAIL}?subject=${subject}%20(retrait)`;
 

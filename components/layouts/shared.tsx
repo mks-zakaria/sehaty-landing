@@ -12,7 +12,7 @@ import { UnclaimedBanner } from '@/components/UnclaimedBanner';
  *
  * A design decides arrangement: where the photo goes, how dense the page is, one
  * column or two. It does not decide what a patient is told. The claim notice, the
- * Sehaty footer line and the resolved strapline live here so that stays true.
+ * Snaptle footer line and the resolved strapline live here so that stays true.
  */
 
 export interface DoctorPageProps {
@@ -95,8 +95,8 @@ export function PoweredBy({ dict }: { dict: Dictionary }) {
   return (
     <p className="mt-6 text-center text-sm text-slate-400 dark:text-slate-500">
       {dict.doctor.poweredBy}{' '}
-      <span className="font-semibold text-brand dark:text-brand-light">Sehaty</span> —{' '}
-      {dict.footer.copyright.replace(/^Sehaty\s*[—–-]\s*/, '')}
+      <span className="font-semibold text-brand dark:text-brand-light">Snaptle</span> —{' '}
+      {dict.footer.copyright.replace(/^Snaptle\s*[—–-]\s*/, '')}
     </p>
   );
 }

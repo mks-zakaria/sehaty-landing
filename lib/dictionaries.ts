@@ -173,7 +173,7 @@ const fr: Dictionary = {
   features: {
     heading: 'Tout pour prendre soin de vous',
     subheading:
-      'De la recherche du bon spécialiste jusqu’au rappel de votre rendez-vous, Sehaty s’occupe de tout.',
+      'De la recherche du bon spécialiste jusqu’au rappel de votre rendez-vous, Snaptle s’occupe de tout.',
     items: [
       {
         title: 'Trouvez le bon médecin',
@@ -204,11 +204,11 @@ const fr: Dictionary = {
   },
   closing: {
     heading: 'Prêt à prendre rendez-vous ?',
-    subtitle: 'Rejoignez les patients qui réservent leurs consultations en ligne avec Sehaty.',
+    subtitle: 'Rejoignez les patients qui réservent leurs consultations en ligne avec Snaptle.',
     cta: 'Prendre rendez-vous',
   },
   footer: {
-    copyright: 'Sehaty — votre santé, simplement.',
+    copyright: 'Snaptle — votre santé, simplement.',
     legalNav: 'Liens légaux',
   },
   legalLinks: {
@@ -263,7 +263,7 @@ const fr: Dictionary = {
     approximateLocation:
       'Emplacement approximatif — appelez le cabinet pour l’adresse exacte.',
     sharePage: 'Partagez cette page',
-    qrHint: 'Scannez ou affichez ce QR code pour ouvrir votre page Sehaty.',
+    qrHint: 'Scannez ou affichez ce QR code pour ouvrir votre page Snaptle.',
     qrAlt: 'QR code vers cette page',
     poweredBy: 'Propulsé par',
     verified: 'Vérifié',

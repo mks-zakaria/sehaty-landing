@@ -58,18 +58,18 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticle(slug);
-  if (!article) return { title: 'Sehaty' };
+  if (!article) return { title: 'Snaptle' };
 
   const canonical = `/blog/${article.slug}`;
   const description =
     article.summary?.trim() || `${article.body.slice(0, 155).trim()}…`;
 
   return {
-    title: `${article.title} | Sehaty`,
+    title: `${article.title} | Snaptle`,
     description,
     alternates: { canonical, languages: languageAlternates(article) },
     openGraph: {
-      title: `${article.title} | Sehaty`,
+      title: `${article.title} | Snaptle`,
       description,
       type: 'article',
       url: canonical,
@@ -162,7 +162,7 @@ export default async function ArticlePage({ params }: PageProps) {
               // rather than merely indexed.
               faqJsonLd(article.body),
               breadcrumbJsonLd([
-                { name: 'Sehaty', path: '/' },
+                { name: 'Snaptle', path: '/' },
                 { name: t.heading, path: '/blog' },
                 { name: article.title },
               ]),
