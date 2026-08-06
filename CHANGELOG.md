@@ -1,3 +1,10 @@
+# [1.17.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.16.0...v1.17.0) (2026-08-06)
+
+
+### Features
+
+* **distribution:** mint non-expiring Page tokens without business verification ([#31](https://github.com/mks-zakaria/sehaty-landing/issues/31)) ([1f1476b](https://github.com/mks-zakaria/sehaty-landing/commit/1f1476b00e5f4cc99e376b7160118456bf07f0ae))
+
 # [1.16.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.15.0...v1.16.0) (2026-08-06)
 
 
