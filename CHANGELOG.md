@@ -1,3 +1,10 @@
+# [1.15.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.14.0...v1.15.0) (2026-08-06)
+
+
+### Features
+
+* **i18n:** add English as a fourth locale, negotiated from Accept-Language ([#29](https://github.com/mks-zakaria/sehaty-landing/issues/29)) ([808eb6d](https://github.com/mks-zakaria/sehaty-landing/commit/808eb6d9d03c549bcd54c257faa04c574337453d))
+
 # [1.14.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.13.0...v1.14.0) (2026-08-06)
 
 
