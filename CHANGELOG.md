@@ -1,3 +1,10 @@
+# [1.13.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.12.0...v1.13.0) (2026-08-06)
+
+
+### Features
+
+* **config:** serve the landing site correctly at snaptle.com ([#26](https://github.com/mks-zakaria/sehaty-landing/issues/26)) ([187d0b6](https://github.com/mks-zakaria/sehaty-landing/commit/187d0b60cdbe50d245f6822fe2bb2cbc16dc9b5b))
+
 # [1.12.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.11.3...v1.12.0) (2026-08-01)
 
 
