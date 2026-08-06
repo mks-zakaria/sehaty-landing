@@ -105,9 +105,28 @@ The [Graph API Explorer](https://developers.facebook.com/tools/explorer/) hands
 you a *user* token that dies in about an hour. That is enough for `--check` and
 useless for anything scheduled, and a user token posts to a profile rather than
 the Page — which is why `--check` warns when the token's id and `FB_PAGE_ID`
-disagree. For automation, create a System User in
-[Business settings](https://business.facebook.com/settings/system-users), assign
-it the Page, and generate a token there; those do not expire.
+disagree.
+
+`--exchange` turns it into something permanent, and needs **no business
+verification** — only that you administer the Page:
+
+```bash
+FB_APP_ID=… FB_APP_SECRET=… FB_SHORT_TOKEN=<from the Explorer> \
+  npm run post:fb -- --exchange
+```
+
+It prints `FB_PAGE_ID` and `FB_PAGE_TOKEN` for every Page you administer.
+
+Two hops happen, and the second is the one people miss: the exchange yields a
+long-lived *user* token, still only ~60 days, but the **Page** tokens read off
+`/me/accounts` while holding it inherit no expiry at all. Stopping after hop one
+is why so many integrations quietly die two months in. The command confirms this
+per Page via `debug_token` rather than asserting it.
+
+A System User token in
+[Business settings](https://business.facebook.com/settings/system-users) is the
+tidier answer for a team, but it requires a verified business — `--exchange`
+gets you the same durability without that queue.
 
 ## Mock API
 
