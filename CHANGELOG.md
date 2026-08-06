@@ -1,3 +1,10 @@
+# [1.19.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.18.0...v1.19.0) (2026-08-06)
+
+
+### Features
+
+* **blog:** name the editor as author, keep Physician for doctors only ([#34](https://github.com/mks-zakaria/sehaty-landing/issues/34)) ([92a8b9d](https://github.com/mks-zakaria/sehaty-landing/commit/92a8b9da8666ab80fe2006f2e52ad6bd05f4d8e5))
+
 # [1.18.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.17.0...v1.18.0) (2026-08-06)
 
 
