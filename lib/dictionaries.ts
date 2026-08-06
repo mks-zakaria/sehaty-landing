@@ -44,6 +44,7 @@ export interface Dictionary {
     empty: string;
     /** "Validé par" — introduces the doctors who put their name to the article. */
     validatedBy: string;
+    writtenBy: string;
     author: string;
     validated: string;
     rectified: string;
@@ -224,6 +225,7 @@ const fr: Dictionary = {
     readMore: 'Lire',
     empty: 'Aucun article publié pour le moment.',
     validatedBy: 'Validé par',
+    writtenBy: 'Écrit par',
     author: 'Auteur',
     validated: 'A validé',
     rectified: 'A corrigé',
@@ -393,6 +395,7 @@ const en: Dictionary = {
     readMore: 'Read',
     empty: 'No articles published yet.',
     validatedBy: 'Reviewed by',
+    writtenBy: 'Written by',
     author: 'Author',
     validated: 'Approved',
     rectified: 'Corrected',
@@ -552,6 +555,7 @@ const ar: Dictionary = {
     readMore: 'اقرأ',
     empty: 'لا توجد مقالات منشورة حالياً.',
     validatedBy: 'صادق عليه',
+    writtenBy: 'كتبه',
     author: 'الكاتب',
     validated: 'صادق',
     rectified: 'صحّح',
@@ -709,6 +713,7 @@ const ary: Dictionary = {
     readMore: 'قرا',
     empty: 'مازال ماكاينش مقالات منشورة.',
     validatedBy: 'صادق عليه',
+    writtenBy: 'كتبو',
     author: 'الكاتب',
     validated: 'صادق',
     rectified: 'صحّح',

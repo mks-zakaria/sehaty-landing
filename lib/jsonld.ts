@@ -3,6 +3,7 @@ import { faqPairs } from './markdown';
 import type { Doctor } from './doctors';
 import type { DirectoryRow } from './cities';
 import { landingUrl, SITE_URL } from './env';
+import { EDITOR } from './editorial';
 
 /**
  * schema.org structured data.
@@ -180,13 +181,15 @@ export function articleJsonLd(article: Article): Json {
   };
 
   if (article.summary) data.description = article.summary;
-  if (article.author_slug && article.author_name) {
-    data.author = {
-      '@type': 'Physician',
-      name: article.author_name,
-      url: `${base}/dr/${article.author_slug}`,
-    };
-  }
+  // A doctor who wrote the article is a Physician and links to their own page.
+  // Everything else was written from the literature by the editor, who is a
+  // Person: typing a non-clinician as a Physician borrows a credential he does
+  // not hold, on precisely the content where that claim gets checked. The
+  // medicine is vouched for by `reviewedBy`, never by the byline.
+  data.author =
+    article.author_slug && article.author_name
+      ? { '@type': 'Physician', name: article.author_name, url: `${base}/dr/${article.author_slug}` }
+      : { '@type': 'Person', name: EDITOR.name, url: `${base}${EDITOR.url}` };
   if (reviewers.length) data.reviewedBy = reviewers;
   if (article.sources.length) {
     data.citation = article.sources.map((source) =>
