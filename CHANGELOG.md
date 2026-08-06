@@ -1,3 +1,10 @@
+# [1.18.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.17.0...v1.18.0) (2026-08-06)
+
+
+### Features
+
+* **distribution:** generate a Pinterest pin and worksheet per article ([#33](https://github.com/mks-zakaria/sehaty-landing/issues/33)) ([857946c](https://github.com/mks-zakaria/sehaty-landing/commit/857946c08ad7bd8fdd608107c746259706204785))
+
 # [1.17.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.16.0...v1.17.0) (2026-08-06)
 
 
