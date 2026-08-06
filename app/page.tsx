@@ -11,14 +11,14 @@ function LogoMark({ className = 'h-8 w-8' }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 32 32" fill="none" className={className}>
       <rect width="32" height="32" rx="9" fill="#2b73b3" />
+      {/* A pin, not a heart: what the directory promises is a doctor *near
+          you*, and a pin silhouette still reads at 32px where a heart with a
+          small cross on top collapses into a blob. Mirrors app/icon.svg. */}
       <path
-        d="M16 23.5c-.3 0-.6-.1-.8-.3-2.5-2.1-6.7-6-6.7-9.4 0-2.3 1.8-4.1 4-4.1 1.4 0 2.6.7 3.5 1.9.9-1.2 2.1-1.9 3.5-1.9 2.2 0 4 1.8 4 4.1 0 3.4-4.2 7.3-6.7 9.4-.2.2-.5.3-.8.3Z"
+        d="M16 5c-4.42 0-8 3.58-8 8 0 6 7 13.5 7.71 14.25.16.16.42.16.58 0C17 26.5 24 19 24 13c0-4.42-3.58-8-8-8Z"
         fill="#ffffff"
       />
-      <path
-        d="M15.1 13h1.8v2.1H19v1.8h-2.1V19h-1.8v-2.1H13v-1.8h2.1V13Z"
-        fill="#34b3a0"
-      />
+      <path d="M14.5 7h3v4h4v3h-4v4h-3v-4h-4v-3h4V7Z" fill="#34b3a0" />
     </svg>
   );
 }
@@ -108,10 +108,10 @@ export default async function HomePage() {
           aria-label={t.nav.home}
           className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6"
         >
-          <Link href="/" className="flex items-center gap-2.5" aria-label={`Sehaty — ${t.nav.home}`}>
+          <Link href="/" className="flex items-center gap-2.5" aria-label={`Snaptle — ${t.nav.home}`}>
             <LogoMark />
             <span className="text-lg font-bold tracking-tight text-brand-dark dark:text-white">
-              Sehaty
+              Snaptle
             </span>
           </Link>
           <div className="hidden items-center gap-8 text-sm font-medium text-slate-600 sm:flex dark:text-slate-300">

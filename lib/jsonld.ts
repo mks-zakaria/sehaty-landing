@@ -176,7 +176,7 @@ export function articleJsonLd(article: Article): Json {
     // Both dates are the publication: an article edited after the fact keeps its
     // original `published_at`, so claiming a later modification would be a guess.
     datePublished: article.published_at ?? undefined,
-    publisher: { '@type': 'Organization', name: 'Sehaty', url: base },
+    publisher: { '@type': 'Organization', name: 'Snaptle', url: base },
   };
 
   if (article.summary) data.description = article.summary;

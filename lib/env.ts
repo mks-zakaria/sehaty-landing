@@ -7,7 +7,7 @@
 export const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.snaptle.com';
 
-/** Base URL of the public Sehaty API — the source of doctor data. */
+/** Base URL of the public Snaptle API — the source of doctor data. */
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? 'https://api.snaptle.com';
 

@@ -71,13 +71,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const specialtyName = citySpecialtyLabel(specialty, locale);
   const title = dict.city.specialtyIn(specialtyName, label);
   const canonical = `/${city.slug}/${specialty.slug}`;
-  const description = `${dict.city.doctorCount(specialty.doctor_count)} — ${title}. Consultez les horaires, les tarifs et prenez rendez-vous sur Sehaty.`;
+  const description = `${dict.city.doctorCount(specialty.doctor_count)} — ${title}. Consultez les horaires, les tarifs et prenez rendez-vous sur Snaptle.`;
 
   return {
     title,
     description,
     alternates: { canonical },
-    openGraph: { title: `${title} | Sehaty`, description, url: canonical },
+    openGraph: { title: `${title} | Snaptle`, description, url: canonical },
   };
 }
 
@@ -112,11 +112,11 @@ export default async function CitySpecialtyPage({ params }: PageProps) {
                 name: t.specialtyIn(specialtyName, label),
                 path: `/${city.slug}/${specialty.slug}`,
               }),
-              // The trail a local result prints under it: Sehaty > Casablanca >
+              // The trail a local result prints under it: Snaptle > Casablanca >
               // Dentistes. It is also what tells a crawler the city page is the
               // parent of this one, rather than a sibling competing with it.
               breadcrumbJsonLd([
-                { name: 'Sehaty', path: '/' },
+                { name: 'Snaptle', path: '/' },
                 { name: label, path: `/${city.slug}` },
                 { name: specialtyName },
               ]),
