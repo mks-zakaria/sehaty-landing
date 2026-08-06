@@ -74,6 +74,41 @@ Copy `.env.example` to `.env.local` and adjust as needed:
 | `NEXT_PUBLIC_APP_URL`  | `https://app.snaptle.com` | Booking app (where CTAs point)   |
 | `NEXT_PUBLIC_API_URL`  | `https://api.snaptle.com` | Public API (doctor data source)  |
 
+## Posting to Facebook
+
+`npm run post:fb` shares a published article on the Page.
+**Nothing publishes without `--publish`** — the default is a dry run that prints
+the exact caption that would be sent.
+
+```bash
+npm run post:fb -- --check                 # does the token work, and for which Page
+npm run post:fb -- --latest                # dry run of the newest article
+npm run post:fb -- my-slug --publish       # actually post
+```
+
+| Variable | Purpose |
+| ---------------- | ------------------------------------------------ |
+| `FB_PAGE_ID`     | Numeric Page id (`--check` prints it)            |
+| `FB_PAGE_TOKEN`  | Page access token                                |
+| `FB_GRAPH_VERSION` | Defaults to `v21.0`; match your App dashboard  |
+| `SEHATY_API_URL` | Article source, e.g. `https://api.snaptle.com`   |
+| `SITE_URL`       | Defaults to `https://snaptle.com`                |
+
+### Getting the token
+
+Meta issues no static API key. Create a **Business** app at
+[developers.facebook.com/apps](https://developers.facebook.com/apps/) and grant
+`pages_manage_posts`, `pages_read_engagement` and `pages_show_list` — on a Page
+you administer these work immediately in Development mode, with no App Review.
+
+The [Graph API Explorer](https://developers.facebook.com/tools/explorer/) hands
+you a *user* token that dies in about an hour. That is enough for `--check` and
+useless for anything scheduled, and a user token posts to a profile rather than
+the Page — which is why `--check` warns when the token's id and `FB_PAGE_ID`
+disagree. For automation, create a System User in
+[Business settings](https://business.facebook.com/settings/system-users), assign
+it the Page, and generate a token there; those do not expire.
+
 ## Mock API
 
 Doctor data lives in [`lib/doctors.ts`](lib/doctors.ts). `getDoctor(slug)` is an
