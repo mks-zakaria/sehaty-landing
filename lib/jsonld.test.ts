@@ -150,7 +150,7 @@ describe('faqJsonLd', () => {
 describe('breadcrumbJsonLd', () => {
   it('numbers the trail and leaves the current page unlinked', () => {
     const crumbs = breadcrumbJsonLd([
-      { name: 'Sehaty', path: '/' },
+      { name: 'Snaptle', path: '/' },
       { name: 'Casablanca', path: '/casablanca' },
       { name: 'Dentistes' },
     ]) as Record<string, any>;

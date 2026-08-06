@@ -73,7 +73,7 @@ export async function generateMetadata({
     doctor.bio?.trim() ||
     `Prenez rendez-vous en ligne avec ${doctor.full_name}${
       specialties ? `, ${specialties}` : ''
-    }${where} sur Sehaty.`;
+    }${where} sur Snaptle.`;
   const canonical = `/dr/${doctor.slug}`;
 
   return {
@@ -81,15 +81,15 @@ export async function generateMetadata({
     description,
     alternates: { canonical },
     openGraph: {
-      title: `${title} | Sehaty`,
+      title: `${title} | Snaptle`,
       description,
       type: 'profile',
       url: canonical,
       images: doctor.photo_url ? [{ url: doctor.photo_url }] : undefined,
     },
     twitter: {
-      card: 'summary',
-      title: `${title} | Sehaty`,
+      card: 'summary_large_image',
+      title: `${title} | Snaptle`,
       description,
     },
   };
@@ -129,7 +129,7 @@ export default async function DoctorPage({
             graph(
               physicianJsonLd(doctor, rating),
               breadcrumbJsonLd([
-                { name: 'Sehaty', path: '/' },
+                { name: 'Snaptle', path: '/' },
                 ...(doctor.city ? [{ name: doctor.city, path: `/${encodeURIComponent(doctor.city.toLowerCase())}` }] : []),
                 { name: doctor.full_name },
               ]),

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Snaptle">
+  <rect width="512" height="512" rx="115" fill="#2b73b3"/>
+  <path
+    d="M256 80c-70.7 0-128 57.3-128 128 0 96 112 216 123.4 228 2.5 2.6 6.7 2.6 9.2 0C272 424 384 304 384 208c0-70.7-57.3-128-128-128Z"
+    fill="#ffffff"/>
+  <path d="M232 112h48v64h64v48h-64v64h-48v-64h-64v-48h64v-64Z" fill="#34b3a0"/>
+</svg>

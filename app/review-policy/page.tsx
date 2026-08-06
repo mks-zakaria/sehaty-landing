@@ -21,7 +21,7 @@ const fr: LegalContent = {
   body: (
     <>
       <p>
-        Sehaty propose un système d’avis à double sens&nbsp;: après un
+        Snaptle propose un système d’avis à double sens&nbsp;: après un
         rendez-vous, le patient peut évaluer le médecin et le médecin peut
         évaluer le patient. Cette politique explique comment ces avis
         fonctionnent et ce qui est autorisé.
@@ -281,7 +281,7 @@ export async function generateMetadata(
   return {
     title: c.title,
     description:
-      'La politique des avis de Sehaty : avis réservés aux rendez-vous honorés, un avis par rendez-vous, modération avant publication, contenus interdits et procédure de signalement.',
+      'La politique des avis de Snaptle : avis réservés aux rendez-vous honorés, un avis par rendez-vous, modération avant publication, contenus interdits et procédure de signalement.',
     alternates: { canonical: '/review-policy' },
   };
 }

@@ -15,19 +15,19 @@ interface LegalContent {
 
 const fr: LegalContent = {
   title: 'Conditions d’utilisation',
-  intro: 'Les règles qui encadrent l’utilisation de la plateforme Sehaty.',
+  intro: 'Les règles qui encadrent l’utilisation de la plateforme Snaptle.',
   lastUpdated: '15 juillet 2026',
   body: (
     <>
       <p>
         Ces conditions d’utilisation (les «&nbsp;Conditions&nbsp;») régissent
-        l’accès et l’utilisation de la plateforme Sehaty (le
+        l’accès et l’utilisation de la plateforme Snaptle (le
         «&nbsp;Service&nbsp;»), accessible via ce site et l’application. En
-        utilisant Sehaty, vous acceptez ces Conditions. Si vous ne les acceptez
+        utilisant Snaptle, vous acceptez ces Conditions. Si vous ne les acceptez
         pas, veuillez ne pas utiliser le Service.
       </p>
 
-      <h2>1. Qui peut utiliser Sehaty</h2>
+      <h2>1. Qui peut utiliser Snaptle</h2>
       <p>Le Service s’adresse à trois types d’utilisateurs&nbsp;:</p>
       <ul>
         <li>
@@ -49,15 +49,15 @@ const fr: LegalContent = {
         médecins peuvent faire l’objet d’une vérification.
       </p>
 
-      <h2>2. Ce qu’est Sehaty (et ce qu’il n’est pas)</h2>
+      <h2>2. Ce qu’est Snaptle (et ce qu’il n’est pas)</h2>
       <p>
-        Sehaty est une <strong>marketplace</strong> qui met en relation des
+        Snaptle est une <strong>marketplace</strong> qui met en relation des
         patients et des médecins. Notre rôle se limite à faciliter la mise en
         relation et la prise de rendez-vous.
       </p>
       <p>
         <strong>
-          Sehaty ne fournit aucun conseil, diagnostic ni traitement médical.
+          Snaptle ne fournit aucun conseil, diagnostic ni traitement médical.
         </strong>{' '}
         Les informations disponibles sur la plateforme ne remplacent pas une
         consultation avec un professionnel de santé. En cas d’urgence, contactez
@@ -66,8 +66,8 @@ const fr: LegalContent = {
 
       <h2>3. Rendez-vous entre patient et médecin</h2>
       <p>
-        Un rendez-vous pris via Sehaty constitue un engagement{' '}
-        <strong>directement entre le patient et le médecin</strong>. Sehaty
+        Un rendez-vous pris via Snaptle constitue un engagement{' '}
+        <strong>directement entre le patient et le médecin</strong>. Snaptle
         n’est pas partie à la relation de soin. Le médecin reste seul
         responsable de l’acte médical, de sa disponibilité et de la qualité des
         soins prodigués. Le patient est responsable de l’exactitude des
@@ -76,16 +76,16 @@ const fr: LegalContent = {
 
       <h2>4. Abonnements et paiements</h2>
       <p>
-        Les éventuels abonnements des médecins à Sehaty sont{' '}
+        Les éventuels abonnements des médecins à Snaptle sont{' '}
         <strong>encaissés hors ligne, en espèces</strong>, dans le cadre d’un
         accord distinct.{' '}
-        <strong>Sehaty ne traite aucun paiement en ligne</strong> et n’intervient
+        <strong>Snaptle ne traite aucun paiement en ligne</strong> et n’intervient
         pas dans le règlement des consultations, qui se fait directement entre le
         patient et le médecin selon les modalités propres au cabinet.
       </p>
 
       <h2>5. Usage acceptable</h2>
-      <p>En utilisant Sehaty, vous vous engagez à ne pas&nbsp;:</p>
+      <p>En utilisant Snaptle, vous vous engagez à ne pas&nbsp;:</p>
       <ul>
         <li>publier des informations fausses, trompeuses ou usurpées&nbsp;;</li>
         <li>
@@ -103,7 +103,7 @@ const fr: LegalContent = {
 
       <h2>6. Avis et contenus publiés</h2>
       <p>
-        Les avis publiés sur Sehaty sont soumis à notre{' '}
+        Les avis publiés sur Snaptle sont soumis à notre{' '}
         <Link href="/review-policy">politique des avis</Link> et à un droit de réponse
         décrit dans notre <Link href="/right-of-reply">page dédiée</Link>. Vous êtes
         responsable des contenus que vous publiez.
@@ -121,7 +121,7 @@ const fr: LegalContent = {
       <h2>8. Limitation de responsabilité</h2>
       <p>
         Le Service est fourni «&nbsp;en l’état&nbsp;». Dans les limites permises
-        par la loi, Sehaty n’est pas responsable&nbsp;: des actes, décisions ou
+        par la loi, Snaptle n’est pas responsable&nbsp;: des actes, décisions ou
         omissions des médecins ou des patients&nbsp;; de la qualité ou du
         résultat des soins&nbsp;; des rendez-vous manqués ou annulés&nbsp;; ni
         des dommages indirects résultant de l’utilisation du Service. Rien dans
@@ -407,7 +407,7 @@ export async function generateMetadata(
   return {
     title: c.title,
     description:
-      'Les conditions d’utilisation de Sehaty : qui peut utiliser la plateforme, la nature de la marketplace, l’absence de conseil médical, les paiements hors ligne, l’usage acceptable et le droit applicable.',
+      'Les conditions d’utilisation de Snaptle : qui peut utiliser la plateforme, la nature de la marketplace, l’absence de conseil médical, les paiements hors ligne, l’usage acceptable et le droit applicable.',
     alternates: { canonical: '/terms' },
   };
 }

@@ -21,7 +21,7 @@ const fr: LegalContent = {
   body: (
     <>
       <p>
-        Les avis sur Sehaty vont dans les deux sens et sont publics. Pour
+        Les avis sur Snaptle vont dans les deux sens et sont publics. Pour
         garantir l’équité, toute personne évaluée dispose d’un droit de réponse
         et d’une voie de contestation. Cette page décrit comment les exercer.
       </p>
@@ -35,7 +35,7 @@ const fr: LegalContent = {
 
       <h2>2. Comment soumettre une réponse</h2>
       <ul>
-        <li>Ouvrez l’avis concerné depuis votre espace sur Sehaty.</li>
+        <li>Ouvrez l’avis concerné depuis votre espace sur Snaptle.</li>
         <li>Sélectionnez l’option «&nbsp;Répondre&nbsp;».</li>
         <li>Rédigez votre réponse, puis soumettez-la.</li>
       </ul>
@@ -265,7 +265,7 @@ export async function generateMetadata(
   return {
     title: c.title,
     description:
-      'Le droit de réponse sur Sehaty : toute personne évaluée (médecin ou patient) peut répondre à un avis la concernant, le signaler ou le contester, avec une procédure de retrait et des délais indicatifs.',
+      'Le droit de réponse sur Snaptle : toute personne évaluée (médecin ou patient) peut répondre à un avis la concernant, le signaler ou le contester, avec une procédure de retrait et des délais indicatifs.',
     alternates: { canonical: '/right-of-reply' },
   };
 }

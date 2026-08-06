@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 /**
- * The slim Sehaty bar above every doctor page.
+ * The slim Snaptle bar above every doctor page.
  *
  * Deliberately identical across all four designs. Someone who has just scanned a
  * QR code in a waiting room needs one thing answered first — *did I land
@@ -12,7 +12,7 @@ export function DoctorTopBar({ officialPage }: { officialPage: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-brand-dark/5 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-ink-950/70">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="Sehaty — accueil">
+        <Link href="/" className="flex items-center gap-2" aria-label="Snaptle — accueil">
           <svg aria-hidden viewBox="0 0 32 32" fill="none" className="h-7 w-7">
             <rect width="32" height="32" rx="9" fill="#2b73b3" />
             <path
@@ -25,7 +25,7 @@ export function DoctorTopBar({ officialPage }: { officialPage: string }) {
             />
           </svg>
           <span className="font-bold tracking-tight text-brand-dark dark:text-white">
-            Sehaty
+            Snaptle
           </span>
         </Link>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-mint/30 bg-brand-mint/10 px-3 py-1 text-xs font-semibold text-brand-mint-deep dark:border-brand-mint/25 dark:bg-brand-mint/15 dark:text-brand-mint">

@@ -141,7 +141,7 @@ export interface RatingSummary {
 }
 
 /**
- * Fetch a single public doctor by slug from the Sehaty API.
+ * Fetch a single public doctor by slug from the Snaptle API.
  *
  * Runs server-side (SSR) — `fetch` in a server component is the correct Next.js
  * data-loading primitive here. Returns `null` when the slug is unknown (404) or

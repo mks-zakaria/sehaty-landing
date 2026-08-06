@@ -32,11 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   return {
-    title: `${dict.blog.heading} | Sehaty`,
+    title: `${dict.blog.heading} | Snaptle`,
     description: dict.blog.subtitle,
     alternates: { canonical: '/blog' },
     openGraph: {
-      title: `${dict.blog.heading} | Sehaty`,
+      title: `${dict.blog.heading} | Snaptle`,
       description: dict.blog.subtitle,
       type: 'website',
       url: '/blog',
