@@ -1,0 +1,113 @@
+﻿osm_type,osm_id,name,category,speciality,city,street,phone,website,opening_hours,lat,lon,source
+way,789265232,Dispensaire,hospital,,Ait Ouqabli,,,,,32.3494626,-6.0118387,openstreetmap
+way,789284471,Dispensaire Ait Tamlil,hospital,,Ait Tamlil,,,,,31.4820331,-6.9419983,openstreetmap
+node,10683955341,Centre de Santé Rural Niveau 2,clinic,,Anergui,,,,,32.0673879,-5.9354204,openstreetmap
+node,4232878964,dentiste,doctors,,Azilal,avenue Hassan II,+212 5 23 45 94 47,,,31.9604446,-6.5701150,openstreetmap
+node,4232915408,docteur Kabir Fatima Zahra,dentist,,Azilal,avenue Marrakech,+212 5 23 45 94 89,,,31.9555929,-6.5778237,openstreetmap
+node,4232647193,Délégation de la santé Azilal,clinic,,Azilal,delegation de la santé quartier administratif,+212 5 23 45 81 98,,,31.9667638,-6.5671914,openstreetmap
+way,789266247,hopital haut Atlas central,hospital,,Azilal,avenue mohammed VI,+212 5 23 45 86 76,,,31.9623723,-6.5655573,openstreetmap
+node,4232848268,laboratoire dentaire,clinic,,Azilal,avenue hassan II,+212 6 67 90 06 28,,,31.9609680,-6.5695142,openstreetmap
+node,4232906411,médecin géneral,doctors,,Azilal,avenue Marrakech,+212 6 03 45 99 41,,,31.9589518,-6.5722876,openstreetmap
+node,4231695341,bentoumi Taher,doctors,spicialistes des maladies et chiruregie des yeux,Beni Mellal,Avenue Mohammed V,+212 5 23 48 44 22,,,32.3328990,-6.3616509,openstreetmap
+node,4230570830,Cabinet medical Abdelaziz El Hassani,doctors,,Beni Mellal,Avenue hassan II premier étage quartier al ramz,+212 5 23 48 63 81,,,32.3382289,-6.3668988,openstreetmap
+node,4231881988,Cabinet Medical ABDENBAOUI Said,doctors,,Beni Mellal,"Avenue Mohammed V, 1 ère étage",+212 5 23 48 16 72,,,32.3332227,-6.3615882,openstreetmap
+node,4234010799,Cabinet Medical Aicha ZOUHAIR,doctors,,Beni Mellal,"Avenue Mohammed V, 1 ère étage",+212 5 23 48 11 02,,,32.3330252,-6.3621547,openstreetmap
+node,4234120867,Cabinet medical BADIR Ahmed,doctors,,Beni Mellal,"Avenue Hassan II, 2 ème étage",+212 5 23 48 79 76,,,32.3335973,-6.3634468,openstreetmap
+node,4234123989,Cabinet medical BOUKILI Hassan,doctors,,Beni Mellal,"Avenue Hassan II, 1 ère étage",+212 5 23 48 68 85,,,32.3335894,-6.3634418,openstreetmap
+node,4234548895,Cabinet Medical FARES Mouhamed,doctors,GENERLISTE,Beni Mellal,"Avenue Hassan II , 1ere étage",+212 5 23 48 99 00,,,32.3347602,-6.3643170,openstreetmap
+node,4230087700,Cabinet medical Fatima zahra Afif;Docteur Fatima zahra Afif,doctors,spécialité : NEURO-PSYCHIATRE,Beni Mellal,Avenue Mohammed V route marrekech quartier a adarissa,+212 5 23 42 15 35,,,32.3322995,-6.3643001,openstreetmap
+node,4230584651,Cabinet medical Gamouh Mohamed,doctors,Spécialité : Oto-rhino-laryngologie,Beni Mellal,Avenue achabbi lotissement Naima,,,,32.3356998,-6.3633181,openstreetmap
+node,4234548894,Cabinet medical Hanaa MANSOR,doctors,ORTOPHONISTE,Beni Mellal,"Avenue Hassan II , 2eme étage",+212 6 48 87 10 09,,,32.3341481,-6.3638672,openstreetmap
+node,4233978880,Cabinet Medical Jarti Fouade GHALI,dentist,,Beni Mellal,"Avenue Mohammed V, 2 ème étage",+212 5 23 48 31 82,,,32.3331643,-6.3617579,openstreetmap
+node,4230434375,Cabinet medical Jebbar Tahar,doctors,spécialité : géneraliste,Beni Mellal,Avenue Mohammed V,+212 523482741,,,32.3324061,-6.3640515,openstreetmap
+node,4234130195,Cabinet medical JESSOUS Touria,doctors,,Beni Mellal,"Avenue Hassan II, 1 ère étage",+212 5 23 48 68 86,,,32.3336054,-6.3634518,openstreetmap
+node,4232109133,Cabinet medical KABIRI Ahmed,doctors,,Beni Mellal,"Chawki 1, 1 ère étage",+212 5 40 14 16 23; +212 6 71 38 98 80,,,32.3340601,-6.3629152,openstreetmap
+node,4230587004,Cabinet medical Khadija Farid,doctors,Spécialité : Généraliste,Beni Mellal,Avenue Al motanabi deuxiéme étage,+212 523480805,,,32.3356476,-6.3634683,openstreetmap
+node,4230392901,Cabinet Medical KIRAMI Rachid,doctors,,Beni Mellal,Avenue Mohammed V,+212 523487630,,,32.3332300,-6.3615714,openstreetmap
+node,4230451502,Cabinet medical Mohamed Al idrissi,doctors,Spécialité : Neurologue,Beni Mellal,Avenue Ibn khaldoun premier étage ouled hamdane,+212 5 23 48 48 71,,,32.3354928,-6.3653229,openstreetmap
+node,4230428442,Cabinet medical Mustapha Draissi,doctors,spécialité : Gastro-entrologue et Hepatologue,Beni Mellal,Avenue Mohammed V quartier al adarissa,+212 5 23 48 94 29,,,32.3323154,-6.3642607,openstreetmap
+node,4230558161,Cabinet medical Quasm Donyaoui,doctors,Spécialité : OPHTALMOLOGISTE,Beni Mellal,Avenue Ibn khaldoun premier étage ouled hamdane,+212 5 23 42 46 47,,,32.3357473,-6.3665072,openstreetmap
+node,4230462482,Cabinet medical Salima Khallaayoune,doctors,Spécialité : généraliste,Beni Mellal,Avenue Ibn khaldoun deuxiéme étage ouled hamdane,+212 523480637,,,32.3355721,-6.3657118,openstreetmap
+node,4230043406,Cabinet medical Sqalli Hossini Khalid,doctors,spécialité : NEURO-PSYCHIATRE,Beni Mellal,Avenue Hassan II quartier al adarissa,,,,32.3350894,-6.3650680,openstreetmap
+node,4230577484,Cabinet medical Zineb Bougadoum,doctors,Spécialité : Echo-Examen,Beni Mellal,Avenue Echabbi lotissement Naima premier étage quartier al ramz,+212 523485277,,,32.3379728,-6.3655523,openstreetmap
+node,4235527850,Centre ARREDA -dr.Mehdi Asanhaji Elghazi,doctors,Reeducateur,Beni Mellal,,+212 5 23 42 40 70,,,32.3310080,-6.3601743,openstreetmap
+node,13184480156,Centre dentaire Zaki,dentist,dentist,Beni Mellal,avenue ibn khaldoun lot massouada bureau 2 imm ouled hamdan,,,Mo-Sa 09:00-20:00,32.3365551,-6.3699369,openstreetmap
+node,4228604166,Clinique Achifa,clinic,,Beni Mellal,Avenue Hassan II,+212 5 23 48 35 45; +212 5 23 48 68 41; +212 6 61 23 16 80,,,32.3316620,-6.3618831,openstreetmap
+node,4231979046,Clinique Al adarissa,clinic,,Beni Mellal,Rue de Fès quartier Al adarissa,0523420242 - 0523420516,,,32.3341465,-6.3647335,openstreetmap
+node,4235527854,Clinique Alamal,clinic,Clinique médecine -chirurgie-accouchement,Beni Mellal,Rue Taif Quartier Moderne,+212 5 23 48 98 88; +212 5 23 48 97 80; +212 6 68 63 72 93,,,32.3321594,-6.3597022,openstreetmap
+node,4235527853,clinique Assalam,clinic,Spécialiste en oto-rhino-laryngologie chirurgie cervo Faciale,Beni Mellal,Quartier Administratif Rue Taif,+212 5 23 48 64 38; +212 5 23 48 64 39,,,32.3320732,-6.3609307,openstreetmap
+node,4235527849,Clinique Atlas,clinic,"Radiologue , pluridisciplinaire",Beni Mellal,Avenue Hassan II,+212 5 23 48 87 25,,,32.3307633,-6.3606517,openstreetmap
+node,4231966889,Clinique les oliviers,clinic,"Spécialité : Chirurgie,Echographie , Coeliochirurgie",Beni Mellal,Avenue Hassan II quartier al adarissa,+212 5 23 48 36 29,,,32.3338066,-6.3639932,openstreetmap
+node,8629745864,Dental Center Dr. Sabir,dentist,,Beni Mellal,,+212 523 48 80 20,https://www.facebook.com/Dr.sabirmohamed1,,32.3325925,-6.3612349,openstreetmap
+node,4228671143,Dentiste,dentist,,Beni Mellal,"Angle Avenue Hassan 2 & Avenue MED 5, Résidence OUTMANE 2éme étage N°100",+212 5 23 42 41 35,,,32.3323962,-6.3630190,openstreetmap
+node,4230327478,Dentiste,dentist,,Beni Mellal,Avenue Mohammed V N°508,+212 5 23 42 24 44,,,32.3319210,-6.3641319,openstreetmap
+node,4230595021,Dentiste,dentist,,Beni Mellal,"Résidense BOUJAAFAR ,1ére étage APP 3",+212 5 23 42 08 15,,,32.3316370,-6.3624184,openstreetmap
+node,4234021397,Dentiste BENLAMLIH Souad,dentist,,Beni Mellal,"Avenue Mohammed V, 2 ème étage",+212 5 23 48 49 77,,,32.3330385,-6.3621322,openstreetmap
+node,4232144215,Dentiste CHAHID Fatima Ezzahra,dentist,,Beni Mellal,Chawki 1,+212 5 23 42 43 33,,,32.3348136,-6.3607681,openstreetmap
+node,4234077196,Dentiste CHAHID Mouhamed,dentist,,Beni Mellal,"Avenue Mohammed V, 2 ème étage",+212 5 23 48 02 03,,,32.3328450,-6.3626804,openstreetmap
+node,4230367389,Dentiste HAMRI Karim,dentist,,Beni Mellal,Avenue Mohammed V,+212 523424513,,,32.3332515,-6.3615049,openstreetmap
+node,4242829299,Dentiste Ilham Argabi,dentist,,Beni Mellal,Avenue Ibn khaldoune deuxieme étage ouled hamdane,+212 5 23 42 40 08,,,32.3357426,-6.3664454,openstreetmap
+node,4233975640,Dentiste KABBAJ Amina,dentist,,Beni Mellal,"Avenue Mohammed V, 1 ère étage",+212 5 23 48 48 60,,,32.3332068,-6.3616485,openstreetmap
+node,4232074226,Dentiste KHATOUF Aziz,dentist,,Beni Mellal,"Jabaliya, Bloc 2",+212 5 23 42 17 11,,,32.3341938,-6.3632505,openstreetmap
+node,4228858574,Dentiste Lamia Aachibate,dentist,,Beni Mellal,Avenue Hassan II deuxieme etage al adarissa,+212 5 23 42 02 33,,,32.3346254,-6.3646027,openstreetmap
+node,4232152405,Dentiste Messa Dent,dentist,,Beni Mellal,"Mimouna, Bloc 3",+212 5 23 48 39 19,,,32.3338992,-6.3607775,openstreetmap
+node,4230338173,Dentiste MOUFJI Mouhamed,dentist,,Beni Mellal,Avenue Mohammed V,+212 523486269,,,32.3337167,-6.3601995,openstreetmap
+node,4234127606,Dentiste Nadia BAALA,dentist,,Beni Mellal,Avenue Hassan II,+212 523429687,,,32.3336155,-6.3634562,openstreetmap
+node,4234096689,Dentiste OUIZZOU Mouhamed,dentist,,Beni Mellal,Avenue Hassan II,+212 5 23 48 91 06,,,32.3333257,-6.3632335,openstreetmap
+node,4234735220,Dentiste Soumia ZAHIR,dentist,CHIRURGIEN DENTISTE,Beni Mellal,"Avenue Hassan II , 2eme étage",+212 5 23 48 03 97,,,32.3341179,-6.3638379,openstreetmap
+node,4230332661,Dermato-vénéréologie,doctors,,Beni Mellal,"Angle Avenue Hassan 2 & Avenue MED 5, Résidence OUTMANE 1ére étage",+212 5 23 42 14 81,,,32.3323435,-6.3628921,openstreetmap
+node,4230059037,Docteur Abdelmajid Raji,doctors,spécialité : orthopedique et traumatologie,Beni Mellal,Avenue Hassan II quartier al adarissa,+212 5 23 42 96 09,,,32.3353942,-6.3660891,openstreetmap
+node,13256687239,Dr Sara Kechnaoui – Pneumologue à Béni Mellal,doctors,pulmonology;allergology,Beni Mellal,"1er étage, N°3 , Miftah",+212 5 23 46 30 40,https://pneumologuebenimellal.ma/,Mo-Fr 08:00-18:00; Sa 08:00-13:00,32.3289430,-6.3540362,openstreetmap
+node,4228622714,Dr. Fatiha BZAMI,doctors,Médecin PHOMATOLOGUE,Beni Mellal,,+212 5 23 48 83 00,,,32.3315925,-6.3625040,openstreetmap
+node,4228604144,Dr. Granne abdeljalil,doctors,specialiste en traumatologie orthopedie,Beni Mellal,"Rue smara,Quartier moderne,Db mohammed V",+212 6 61 30 33 70; +212 5 23 42 30 70,grane01@gmail.com,,32.3332949,-6.3587195,openstreetmap
+node,4228604162,Dr.benlahcen abdelhamid,doctors,cabinet de pediatre,Beni Mellal,"App N°6,Imm A 1er étage,Avenue Hassan II",+212 5 23 48 71 91,,,32.3322603,-6.3622761,openstreetmap
+node,4228604157,Dr.Derkaoui,doctors,médecine générale,Beni Mellal,Avenue Mohammed V,+212 5 23 48 90 43,,,32.3329526,-6.3614097,openstreetmap
+node,4228604161,Dr.Ghalloudi Abdelwahed,doctors,spécialiste en gynécologie obstétrique,Beni Mellal,"app N°6 Imm A,Avenue Hassan II",+212 5 23 48 76 67; +212 6 10 19 46 19,A.Ghalloudi@gmail.com,,32.3322705,-6.3622868,openstreetmap
+node,4228604155,Dr.Haddadi Mohammed,doctors,pédiatre,Beni Mellal,"résidence yasmine,1er étage,",+212 5 23 48 13 76,,,32.3330025,-6.3610275,openstreetmap
+node,4228803933,Dr.Hassan Smayni,doctors,spécialiste en gynécologie obstérique,Beni Mellal,"Avenue Tamagnounte,Quartier Moderne,3éme étage",+212 5 23 48 00 51; +212 6 78 31 81 74,,,32.3335657,-6.3566600,openstreetmap
+node,4228803931,Dr.Hayat Moukrim,dentist,chirurgien dentiste,Beni Mellal,"1er étage,Avenue Tamagnounte",+212 5 23 42 24 24,,,32.3335838,-6.3566332,openstreetmap
+node,4228803926,Dr.hormali,doctors,spécialiste en ophtalmologie,Beni Mellal,Avenue Tamagnounte,+212 5 23 42 00 02,,,32.3324779,-6.3556971,openstreetmap
+node,4228803932,Dr.Mourabit Soumiya,doctors,medecin orthoptiste,Beni Mellal,"2éme étage,Avenue Tamagnounte",+212 5 23 48 28 24,,,32.3336110,-6.3566868,openstreetmap
+node,4228604154,Dr.Sannouni Anisa,doctors,médecine générale,Beni Mellal,"residence yasmine,3éme étage,avenue mohammed V",,,,32.3329742,-6.3610423,openstreetmap
+node,4228604156,Dr.slimani,doctors,spécialiste en gastro-entrologie,Beni Mellal,residence younes quartier adminstratif avenue mohammed V,+212 5 23 48 18 32; +212 6 63 89 87 00,,,32.3326852,-6.3610785,openstreetmap
+node,4228604148,Dr.smail abdelwahed,doctors,specialiste churirgie générale,Beni Mellal,"Quartier moderne avenue mohammed V 2éme étage,App N°2",+212 6 61 51 33 41,,,32.3334218,-6.3597065,openstreetmap
+node,4228604150,Dr.Tarik Sabir,dentist,,Beni Mellal,"Avenue Mohammed V,2éme étage",+212 5 23 48 17 60,,,32.3335283,-6.3598165,openstreetmap
+node,4228604153,Dr.zine abdelhakim,dentist,Esthétique dentaire,Beni Mellal,"residence yassmine,3éme étage,avenue mohammed V",+212 5 23 42 11 00,,,32.3329708,-6.3610235,openstreetmap
+node,4228626091,Drs. CHABBAK Abdllatif et ESSAIH Merouane,doctors,Médecin en gastro-entérologi,Beni Mellal,"Résidense BOUJAAFAR ,2éme étage Avenue HASSAN 2",+212 5 23 42 22 63,,,32.3316115,-6.3624633,openstreetmap
+node,12750592192,Gastroentérologue beni mellal docteur Marj-Zohour Haida,doctors,gastroenterology,Beni Mellal,Avenue Mohammed V شارع محمد الخامس,+212 5 23 42 46 79,https://gastrobenimellal.ma/,Mo-Sa 08:30-17:00,32.3320405,-6.3651051,openstreetmap
+node,4726012492,Hamdani,doctors,,Beni Mellal,,,,,32.3282040,-6.3834443,openstreetmap
+node,4230313822,Laboratoire Central D'Analyses Médicales du Tadla,hospital,,Beni Mellal,"Avenue Mohammed V, 1 ère étage",+212 5 23 48 64 48,,,32.3336887,-6.3602737,openstreetmap
+node,4232148156,Laboratoire de Protese Dentaire,dentist,,Beni Mellal,Chawki 1,+212 5 23 48 04 12,,,32.3345496,-6.3593264,openstreetmap
+way,789802004,Pharmacie Achorouk صيدلية الشروق,hospital,,Beni Mellal,"Lotissement Ikhlasse, Route Ait tislite",,,,32.3210018,-6.3689134,openstreetmap
+node,4228811235,Safrani Mustapha,dentist,,Beni Mellal,ibn khaldoun deuxieme étage,+212 5 23 48 33 66,,,32.3355064,-6.3653229,openstreetmap
+node,9452866331,المستشفى البلدي الحي المحمدي,clinic,,Beni Mellal,,,,,32.3461616,-6.3545658,openstreetmap
+node,7135280214,مستشفى,clinic,,Beni Mellal,,,,,32.3553519,-6.3613516,openstreetmap
+way,789180918,,hospital,,Beni Mellal,,,,,32.3291203,-6.3530775,openstreetmap
+node,4231695340,,doctors,docteur,Beni Mellal,Avenue Mohammed V,,,,32.3329330,-6.3615677,openstreetmap
+node,10695530469,Centre de Santé Rural Niveau 1 Boutferda,clinic,,Boutferda,,,,,32.3551321,-5.8320130,openstreetmap
+way,789230838,Hôpital,hospital,,Fkih Ben Salah,,,,,32.5038088,-6.6843872,openstreetmap
+way,1226126460,dispensaire مستوصف,hospital,,Had Boumoussa,,,,,32.2213838,-6.8909044,openstreetmap
+way,1075549119,,hospital,,Imlil,,,,,31.7597955,-7.0103501,openstreetmap
+way,255672185,مولاي إسماعيل,hospital,,Kasba Tadla,,,,,32.5881458,-6.2587470,openstreetmap
+way,183451845,,hospital,,Kasba Tadla,,,,,32.5994368,-6.2705770,openstreetmap
+way,256581793,,hospital,,Kasba Tadla,,,,,32.5940641,-6.2642989,openstreetmap
+way,259583568,,clinic,,Kasba Tadla,,,,,32.5874822,-6.2593859,openstreetmap
+node,13741152992,Centre Dentaire,dentist,dentist,Khenifra,,+212 5 35 38 38 48,,,32.9337415,-5.6691897,openstreetmap
+node,13741152990,Dental Clinic Khénifra,dentist,dentist,Khenifra,,+212 5 35 38 36 56,,,32.9339502,-5.6692835,openstreetmap
+way,592872447,,hospital,,Khenifra,,,,,32.9336006,-5.6715077,openstreetmap
+node,13364022301,Centre Dentaire Benichou,dentist,dentist,Khouribga,,+212 5 21 09 47 09,https://dentisto.ma/rendez-vous/docteurs/benichou-mohamed-amine-2320,Mo-Fr 09:00-13:00 16:00-19:00     Sat 09:00-13:00,32.8908553,-6.9099220,openstreetmap
+node,11702318984,HOPITAL DE JOUR,hospital,general,Khouribga,,,,,32.8917963,-6.9052170,openstreetmap
+way,400838908,Hopital polyclinique cheikh zaid المركزالاستشفائي الشيخ زايد,hospital,,Khouribga,,,,24/7,32.8814293,-6.9073947,openstreetmap
+way,312980511,Hôpital Hassan II,hospital,,Khouribga,,,,,32.8925762,-6.9060318,openstreetmap
+way,781164241,laboratoire avicenne-khouribgaمختبر ابن سينا-خريبكة,laboratory,,Khouribga,Rue Marrakech,+212 5 23 49 40 04,,Mo-Fr 08:00-18:00,32.8814201,-6.9128216,openstreetmap
+node,11702318985,Service des urgences,hospital,emergency,Khouribga,,,,,32.8924455,-6.9055456,openstreetmap
+node,11746843793,hopital de douar,hospital,,Moha Ou Hammou Zayani,,,,,32.9124129,-5.7064525,openstreetmap
+way,789800483,Hopital provincial,hospital,,Ouaouizaght,,,,,32.1570053,-6.3554656,openstreetmap
+way,591440921,Hopital Mohamed 5,hospital,,Oued Zem,,,,,32.8582311,-6.5563640,openstreetmap
+way,591443010,,hospital,,Oued Zem,,,,,32.8616633,-6.5745951,openstreetmap
+way,591443017,,hospital,,Oued Zem,,,,,32.8620130,-6.5753414,openstreetmap
+way,789802407,Hôpital Ouled Said Le Oued مستشفى أولاد سعيد الوادي ⴰⵙⴳⵏⴰⴼ ⵏ ⵡⵍⴰⴷ ⵙⵄⵉⴷ ⵍⵡⴰⴷ,hospital,,Oulad Said l'Oued,,,,,32.5515621,-6.3721224,openstreetmap
+node,8114172346,Hôpital Privé Al Khiraoui,hospital,,Oulad Said l'Oued,,,,,32.5464322,-6.3693369,openstreetmap
+node,10680035851,Unité d'Accouchement Tagleft,yes,,Tagleft,,,,,32.2381943,-6.1202596,openstreetmap
+node,12927386601,Dr Saâd Monib,doctors,,Tighassaline,,,,,32.7825426,-5.6539188,openstreetmap
+node,10673497239,Centre de Santé Rural,clinic,,Zaouiat Ahansal,,,,,31.8338898,-6.1065020,openstreetmap
