@@ -1,3 +1,10 @@
+# [1.20.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.19.0...v1.20.0) (2026-08-07)
+
+
+### Features
+
+* **data:** Béni Mellal-Khénifra extract, and a transform into the importer ([#35](https://github.com/mks-zakaria/sehaty-landing/issues/35)) ([82358f0](https://github.com/mks-zakaria/sehaty-landing/commit/82358f0ff7eef8d21fb3d94ae70128cca6342f12))
+
 # [1.19.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.18.0...v1.19.0) (2026-08-06)
 
 
