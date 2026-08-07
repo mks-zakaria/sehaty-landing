@@ -1,3 +1,10 @@
+# [1.21.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.20.0...v1.21.0) (2026-08-07)
+
+
+### Features
+
+* **sales:** field-visit sheet, routed by walking order ([#36](https://github.com/mks-zakaria/sehaty-landing/issues/36)) ([c7740fa](https://github.com/mks-zakaria/sehaty-landing/commit/c7740fadb34df2cfed7ef5cd51534cd10473eef1))
+
 # [1.20.0](https://github.com/mks-zakaria/sehaty-landing/compare/v1.19.0...v1.20.0) (2026-08-07)
 
 
